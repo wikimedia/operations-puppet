@@ -22,14 +22,4 @@ class bigtop::hadoop::master (
     }
 
     class { 'bigtop::hadoop::historyserver': }
-
-    # Install a check_active_namenode script, this can be run
-    # from any Hadoop client, but we will only run it from master nodes.
-    # This script is useful for nagios/icinga checks.
-    file { '/usr/local/bin/check_hdfs_active_namenode':
-        source => 'puppet:///modules/bigtop/hadoop/check_hdfs_active_namenode.py',
-        owner  => 'root',
-        group  => 'hdfs',
-        mode   => '0555',
-    }
 }

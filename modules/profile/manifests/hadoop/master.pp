@@ -65,7 +65,6 @@ class profile::hadoop::master (
             require profile::kerberos::client
             $kerberos_prefix = "${profile::kerberos::client::run_command_script} hdfs "
             $nagios_kerberos_sudo_privileges = [
-                "ALL = NOPASSWD: ${profile::kerberos::client::run_command_script} hdfs /usr/local/bin/check_hdfs_active_namenode",
                 "ALL = NOPASSWD: ${profile::kerberos::client::run_command_script} hdfs /usr/local/lib/nagios/plugins/check_hdfs_topology"
             ]
         } else {
@@ -74,12 +73,11 @@ class profile::hadoop::master (
         }
 
         $nagios_sudo_privileges = [
-            'ALL = NOPASSWD: /usr/local/bin/check_hdfs_active_namenode',
             'ALL = NOPASSWD: /usr/local/lib/nagios/plugins/check_hdfs_topology'
         ]
 
-        # Allow nagios to run some scripts as hdfs user.
-        sudo::user { 'nagios-check_hdfs_active_namenode':
+        # Allow nagios to run the topology check as the hdfs user.
+        sudo::user { 'nagios-check_hdfs_topology':
             user       => 'nagios',
             privileges => $nagios_sudo_privileges + $nagios_kerberos_sudo_privileges,
         }
@@ -92,19 +90,6 @@ class profile::hadoop::master (
             retries        => 2,
             contact_group  => 'team-data-platform',
             notes_url      => 'https://wikitech.wikimedia.org/wiki/Analytics/Systems/Cluster/Hadoop/Alerts#HDFS_topology_check',
-            migration_task => 'T407138',
-        }
-        # Alert if there is no active NameNode
-        nrpe::monitor_service { 'hadoop-hdfs-active-namenode':
-            ensure         => 'absent',
-            description    => 'At least one Hadoop HDFS NameNode is active',
-            nrpe_command   => "/usr/bin/sudo ${kerberos_prefix}/usr/local/bin/check_hdfs_active_namenode",
-            contact_group  => 'team-data-platform',
-            notes_url      => 'https://wikitech.wikimedia.org/wiki/Analytics/Systems/Cluster/Hadoop/Alerts#No_active_HDFS_Namenode_running',
-            require        => [
-                Class['bigtop::hadoop::master'],
-                Sudo::User['nagios-check_hdfs_active_namenode'],
-            ],
             migration_task => 'T407138',
         }
     }
