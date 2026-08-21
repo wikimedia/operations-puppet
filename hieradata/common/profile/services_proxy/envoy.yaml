@@ -579,6 +579,16 @@ profile::services_proxy::envoy::listeners:
     keepalive: "4s"
     timeout: "120s"
     xfp: https
+    splits: &testwiki-pretrain
+      # T427666: Divert testwiki traffic to pretrain.
+      - name: testwiki-pretrain
+        host_regex: "test[.]wikipedia[.]org"
+        service: mw-pretrain
+        upstream: mw-pretrain.discovery.wmnet
+        keepalive: 4s
+        sets_sni: true
+        # MediaWiki must observe the original Host in order to infer the wiki.
+        sni_rewrites_host_header: false
   - name: mwapi  # MediaWiki-internal requests (T288848)
     port: 6501
     service: "mw-api-int"
@@ -586,6 +596,7 @@ profile::services_proxy::envoy::listeners:
     keepalive: "4s"
     timeout: "60s"
     xfp: https
+    splits: *testwiki-pretrain
   - name: mw-api-int-async  # mw-on-k8s api for long-lasting async requests (T333120)
     port: 6500  # NOTE: re-use "mwapi-async" port to make the transition easier
     service: "mw-api-int"
@@ -593,6 +604,7 @@ profile::services_proxy::envoy::listeners:
     keepalive: "4s"
     timeout: "120s"
     xfp: https
+    splits: *testwiki-pretrain
   - name: mw-api-int  # mw-on-k8s internal requests (T333120)
     port: 6501  # NOTE: re-use "mwapi" port to make the transition easier
     service: "mw-api-int"
@@ -600,6 +612,7 @@ profile::services_proxy::envoy::listeners:
     keepalive: "4s"
     timeout: "60s"
     xfp: https
+    splits: *testwiki-pretrain
   - name: mw-api-int-async-ro  # mw-on-k8s api for long-lasting async requests (T333120)
     port: 6500  # NOTE: re-use "mwapi-async" port to make the transition easier
     service: "mw-api-int"
@@ -610,6 +623,7 @@ profile::services_proxy::envoy::listeners:
     retry:  # -ro should be safe to retry on
       retry_on: "5xx"
       num_retries: 1
+    splits: *testwiki-pretrain
   - name: restbase-for-services # applications that have call loops with restbase
     port: 6503
     service: restbase-https
