@@ -8,7 +8,8 @@ class profile::arclamp::redis() {
         settings => {
             maxmemory                   => '2Mb',
             stop_writes_on_bgsave_error => 'no',
-            bind                        => '0.0.0.0',
+            bind                        => '0.0.0.0 ::',
+            protected_mode              => 'no',
         },
     }
 
