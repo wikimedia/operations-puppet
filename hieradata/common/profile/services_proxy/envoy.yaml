@@ -687,6 +687,12 @@ profile::services_proxy::envoy::listeners:
     idle_timeout: "1800s"
     keepalive: "4s"
     sets_sni: true
+  - name: tool-server
+    port: 6523
+    service: tool-server
+    timeout: "30s"
+    keepalive: "4s"
+    sets_sni: true
   - name: wikifunctions-python-evaluator-staging
     port: 6512
     service: wikifunctions-python-evaluator-staging
