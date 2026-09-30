@@ -661,6 +661,22 @@ profile::services_proxy::envoy::listeners:
     # connections that may traverse LVS, start keepalive early (5m).
     tcp_keepalive:
       keepalive_time: 300
+    splits:
+      # T427666: Divert testwiki traffic to pretrain.
+      - name: testwiki-pretrain
+        host_regex: "test[.]wikipedia[.]org"
+        service: mw-pretrain
+        upstream: mw-pretrain-jobrunner.discovery.wmnet
+        keepalive: 4s
+        tcp_keepalive:
+          keepalive_time: 300
+        sets_sni: true
+        # Unlike Pretrain diversion for mw-api-int, we actively want envoy to
+        # rewrite the host header. This allows Pretrain jobrunner traffic to
+        # traverse a separate ingress config from that for general / external
+        # traffic, and is made possible by the fact that the MediaWiki Job
+        # payload contains the target wiki (database).
+        sni_rewrites_host_header: true  # true is also the implicit default
   - name: mw-misc
     port: 6508
     service: mw-misc
