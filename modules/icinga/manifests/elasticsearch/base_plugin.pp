@@ -10,14 +10,10 @@ class icinga::elasticsearch::base_plugin {
             mode  => '0755',
         ;
         '/usr/lib/nagios/plugins/check_elasticsearch':
-            source => 'puppet:///modules/icinga/elasticsearch/check_elasticsearch',
+            ensure => absent,
         ;
-        # new version, can do more fine-grained checks
         '/usr/lib/nagios/plugins/check_elasticsearch.py':
             source => 'puppet:///modules/icinga/elasticsearch/check_elasticsearch.py',
-        ;
-        '/usr/lib/nagios/plugins/check_elasticsearch_shard_size.py':
-            ensure => absent,
         ;
         '/usr/lib/nagios/plugins/check_elasticsearch_unassigned_shards.py':
             source => 'puppet:///modules/icinga/elasticsearch/check_elasticsearch_unassigned_shards.py',

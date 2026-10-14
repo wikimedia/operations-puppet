@@ -128,7 +128,4 @@ class icinga::plugins(
         owner      => $icinga_user,
         group      => $icinga_group,
     }
-
-    # Include elasticsearch checks
-    include ::icinga::elasticsearch::base_plugin
 }

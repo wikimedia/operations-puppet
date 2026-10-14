@@ -478,27 +478,6 @@ define command {
 }
 
 # end percona mysql checks
-# Elasticsearch Checks
-define command {
-    command_name    check_elasticsearch
-    command_line    $USER1$/check_elasticsearch -H $HOSTADDRESS$ -P $ARG1$
-}
-
-define command {
-    command_name    check_elasticsearch_shards_threshold
-    command_line    $USER1$/check_elasticsearch.py --ignore-status --url $ARG1$://$HOSTNAME$:$ARG2$ --shards-inactive "$ARG3$" --timeout $ARG4$
-}
-
-define command {
-    command_name    check_elasticsearch_shard_size
-    command_line    $USER1$/check_elasticsearch_shard_size.py --url $ARG1$://$HOSTNAME$:$ARG2$ --shard-size-warning $ARG3$ --shard-size-critical $ARG4$ --timeout $ARG5$
-}
-
-define command {
-    command_name    check_elasticsearch_unassigned_shards
-    command_line    $USER1$/check_elasticsearch_unassigned_shards.py --url $ARG1$://$HOSTNAME$:$ARG2$ --timeout $ARG3$
-}
-
 # Analytics Cluster Checks
 
 define command {

@@ -28,10 +28,6 @@ class profile::icinga(
     Integer[1]                    $logs_keep_days        = lookup('profile::icinga::logs_keep_days'),
     Hash[String, String]          $mgmt_parents          = lookup('profile::icinga::mgmt_parents'),
     Boolean                       $stub_contactgroups    = lookup('profile::icinga::stub_contactgroups', {'default_value' => false}),
-    Integer                       $shard_size_warning    = lookup('profile::elasticsearch::monitor::shard_size_warning', {'default_value' => 110}),
-    Integer                       $shard_size_critical   = lookup('profile::elasticsearch::monitor::shard_size_critical', {'default_value' => 140}),
-    String                        $threshold             = lookup('profile::elasticsearch::monitor::threshold', {'default_value' => '>=0.2'}),
-    Integer                       $timeout               = lookup('profile::elasticsearch::monitor::timeout', {'default_value' => 4}),
     Hash                          $wikimedia_clusters    = lookup('wikimedia_clusters'),
 ){
     $is_passive = !($facts['networking']['fqdn'] == $active_host)
@@ -67,13 +63,6 @@ class profile::icinga(
         path               => '/wiki/Main_Page',
         body_regex_matches => ['Picture of the day'],
         severity           => 'page',
-    }
-
-    class { 'icinga::monitor::elasticsearch::cirrus_cluster_checks':
-        shard_size_warning  => $shard_size_warning,
-        shard_size_critical => $shard_size_critical,
-        timeout             => $timeout,
-        threshold           => $threshold,
     }
 
     # Experimental load-balancer monitoring for cloudelastic service using service-checker
