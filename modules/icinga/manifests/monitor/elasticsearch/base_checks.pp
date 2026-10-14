@@ -16,6 +16,7 @@ define icinga::monitor::elasticsearch::base_checks(
         if !$use_nrpe {
             monitoring::service {
                 default:
+                    ensure         => absent,
                     host           => $host,
                     critical       => false,
                     contact_group  => 'team-data-platform,team-discovery',
@@ -39,6 +40,7 @@ define icinga::monitor::elasticsearch::base_checks(
 
             nrpe::monitor_service {
                 default:
+                    ensure         => absent,
                     critical       => false,
                     contact_group  => 'team-data-platform,team-discovery',
                     notes_url      => 'https://wikitech.wikimedia.org/wiki/Search#Administration',
