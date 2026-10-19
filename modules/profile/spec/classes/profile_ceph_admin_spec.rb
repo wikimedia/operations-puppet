@@ -116,6 +116,28 @@ describe 'profile::ceph::admin' do
             expect(jobs.size).to eq(1)
           end
         end
+
+        describe 'daily plan check' do
+          it do
+            is_expected.to contain_file('/usr/local/sbin/tofu-plan-check')
+              .with_source('puppet:///modules/profile/ceph/admin/tofu-plan-check.sh')
+          end
+          it do
+            is_expected.to contain_file('/var/lib/tofu-plan-check').with(
+              ensure: 'directory', owner: 'root', group: 'root', mode: '0700'
+            )
+          end
+          it do
+            is_expected.to contain_systemd__timer__job('tofu-plan-check').with(
+              command: '/usr/local/sbin/tofu-plan-check',
+              user: 'root',
+              interval: { 'start' => 'OnCalendar', 'interval' => '*-*-* 04:30:00' },
+              max_runtime_seconds: 7200,
+              environment: { 'TF_IN_AUTOMATION' => '1' },
+              team: 'Data Platform'
+            )
+          end
+        end
       end
 
       context 'on the codfw administration host' do

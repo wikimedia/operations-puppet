@@ -183,4 +183,36 @@ class profile::ceph::admin (
     # Back up the snapshots of all the sites with Bacula - See #T440891
     include profile::backup::host
     backup::set { 'srv-tofu-state-snapshots': }
+
+    # Check every day that the state, the configuration and the cluster agree - See #T440891
+    $plan_check_command = '/usr/local/sbin/tofu-plan-check'
+    $plan_output_dir = '/var/lib/tofu-plan-check'
+
+    file { $plan_check_command:
+        ensure => file,
+        source => 'puppet:///modules/profile/ceph/admin/tofu-plan-check.sh',
+        owner  => 'root',
+        group  => 'root',
+        mode   => '0555',
+    }
+
+    file { $plan_output_dir:
+        ensure => directory,
+        owner  => 'root',
+        group  => 'root',
+        mode   => '0700',
+    }
+
+    # Changes do not fail the unit. An alert in operations/alerts uses the exported metrics.
+    systemd::timer::job { 'tofu-plan-check':
+        ensure              => present,
+        description         => 'Plan each OpenTofu root module and export the results',
+        command             => $plan_check_command,
+        user                => 'root',
+        interval            => {'start' => 'OnCalendar', 'interval' => '*-*-* 04:30:00'},
+        max_runtime_seconds => 7200,
+        environment         => {'TF_IN_AUTOMATION' => '1'},
+        team                => 'Data Platform',
+        require             => File[$plan_check_command, $plan_output_dir],
+    }
 }
