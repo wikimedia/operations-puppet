@@ -29,7 +29,8 @@ backup_type=$1
 
 backup_timer_wrapper() {
     start_time=$(date +%s)
-    /usr/bin/gitlab-backup $*
+    # If the backup fails, exit with its status. Do not send metrics for a failed backup.
+    /usr/bin/gitlab-backup $* || exit
     end_time=$(date +%s)
 
     duration=$(( ${end_time} - ${start_time} ))
