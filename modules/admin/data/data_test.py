@@ -348,6 +348,28 @@ class DataTest(unittest.TestCase):
                 )
             )
 
+    def test_require_fido_enforced_keys(self):
+        # TODO: should we include more sk-* key types?
+        security_key_types = {
+            b'sk-ecdsa-sha2-nistp256@openssh.com',
+            b'sk-ssh-ed25519@openssh.com',
+        }
+        for group, attrs in self.admins["groups"].items():
+            users_with_soft_keys = set()
+            if attrs.get("require_fido", False):
+                for username in attrs.get("members", []):
+                    user_attrs = self.admins["users"][username]
+                    for key in user_attrs.get("ssh_keys", []):
+                        sshKey = sshpubkeys.SSHKey(key, strict=True)
+                        sshKey.parse()
+                        if sshKey.key_type not in security_key_types:
+                            users_with_soft_keys.add(
+                                f"{username}: {sshKey.key_type}"
+                            )
+            assert_msg = f"Group '{group}' requires hardware security keys, "
+            assert_msg += f"but has users with soft keys: {users_with_soft_keys}"
+            self.assertEqual(len(users_with_soft_keys), 0, assert_msg)
+
     def test_deprecated_groups_have_no_members(self):
         """Ensure deprecated groups have no members"""
         deprecated = {
