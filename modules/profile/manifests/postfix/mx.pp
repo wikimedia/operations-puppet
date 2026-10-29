@@ -37,7 +37,7 @@
 #     Hash of username to hashed password for SMTP plain authenticated relaying,
 #     protected by TLS.
 # @param trusted_networks
-#     List of CIDRs to skip spam checking and relay checks.
+#     List of Lists of CIDRs to skip spam checking and relay checks.
 # @param mail_aliases
 #     Config for script to send wikipedia.org mail aliases to ITS for review
 # @param verp_config
@@ -72,7 +72,19 @@ class profile::postfix::mx (
     Array[String[1]]                         $rspamd_sender_discards       = lookup('profile::postfix::mx::rspamd_sender_discards', {'default_value' => []}),
     Array[Stdlib::IP::Address]               $rspamd_network_discards      = lookup('profile::postfix::mx::rspamd_network_discards', {'default_value' => []}),
     Hash[Stdlib::Email, String[1]]           $plain_auth_logins            = lookup('profile::postfix::mx::plain_auth_logins', {'default_value' => {}}),
-    Array[Stdlib::IP::Address]               $trusted_networks             = lookup('profile::postfix::mx::trusted_networks', {'default_value' => $::network::constants::aggregate_networks}),
+    # lint:ignore:wmf_styleguide
+    Optional[
+        Array[Array[Stdlib::IP::Address]]
+    ]                                        $trusted_networks             = lookup(
+                                                                                'profile::postfix::mx::trusted_networks',
+                                                                                {
+                                                                                    'default_value' => [
+                                                                                        $network::constants::production_networks,
+                                                                                        $network::constants::frack_networks,
+                                                                                    ]
+                                                                                }
+                                                                            ),
+    # lint:endignore
     Optional[Profile::Postfix::Mail_aliases] $mail_aliases                 = lookup('profile::postfix::mx::mail_aliases', {'default_value' => undef}),
     Optional[Profile::Postfix::Verp]         $verp_config                  = lookup('profile::postfix::mx::verp_config', {'default_value' => undef}),
     Profile::Postfix::Mta_mode               $mta_mode                     = lookup('profile::postfix::mx::mta_mode', {'default_value' => 'null-client'}),
@@ -97,9 +109,14 @@ class profile::postfix::mx (
         "${data['type']}:${data['path']}"
     }
 
+    # Trust localhost and the other network lists supplied
+    $flat_trusted_networks = $trusted_networks.reduce(['127.0.0.0/8', '::1/128']) |$memo, $v| {
+        $memo + $v
+    }
+
     # Postfix style with ipv6 networks surrounded by square braces
     $agg_nets = regsubst(
-        $trusted_networks,
+        $flat_trusted_networks,
         '^([a-f0-9:]+)(\/.*)',
         '[\1]\2',
     )
@@ -611,7 +628,7 @@ class profile::postfix::mx (
     file { '/var/lib/rspamd/trusted_networks.map':
         ensure  => present,
         mode    => '0444',
-        content => $trusted_networks.reduce('') |$memo, $v| {
+        content => $flat_trusted_networks.reduce('') |$memo, $v| {
             "${memo}${v}\n"
         },
         # needed to create the /var/lib/rspamd dir
@@ -628,7 +645,7 @@ class profile::postfix::mx (
 
     $rspamd_override_config_base =  {
         'options.inc' => {
-            'local_addrs' => $trusted_networks,
+            'local_addrs' => $flat_trusted_networks,
         }
     }
 
