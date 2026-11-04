@@ -7,6 +7,7 @@ class profile::wmcs::waf::hiddenparma (
   String[1]        $db_name                  = lookup('profile::wmcs::waf::hiddenparma::db_name', {default_value => 'hiddenparma'}),
   String[1]        $db_user                  = lookup('profile::wmcs::waf::hiddenparma::db_user', {default_value => 'hiddenparma'}),
   String[1]        $db_pass                  = lookup('profile::wmcs::waf::hiddenparma::db_pass'),
+  String[1]        $root_token               = lookup('profile::wmcs::waf::hiddenparma::root_token'),
   String[1]        $csrf_shared_secret       = lookup('profile::wmcs::waf::hiddenparma::csrf_shared_secret'),
   String[1]        $api_token_encryption_key = lookup('profile::wmcs::waf::hiddenparma::api_token_encryption_key'),
   String[1]        $session_secret_key       = lookup('profile::wmcs::waf::hiddenparma::session_secret_key'),
@@ -48,6 +49,7 @@ class profile::wmcs::waf::hiddenparma (
       'WEB_AUTH_BACKEND'         => 'native_cas',
       'API_AUTH_BACKEND'         => 'api_token_from_db',
       'API_TOKEN_ENCRYPTION_KEY' => $api_token_encryption_key,
+      'API_ROOT_TOKEN'           => $root_token,
       'CAS_SERVER_URL'           => $apereo_cas['production']['login_url'],
       'CAS_SERVICE_URL'          => "https://${domain}/cas/callback",
       'CAS_USER_ATTRIBUTE'       => 'username',
@@ -80,5 +82,12 @@ class profile::wmcs::waf::hiddenparma (
     group   => $group,
     mode    => '0440',
     content => $known_fingerprints.stdlib::to_yaml(),
+  }
+
+  # provision the CLI tools as well
+  class { 'profile::conftool::requestctl_client':
+    base_url     => "https://${domain}",
+    root_token   => $root_token,
+    admin_groups => $authorized_groups.map |String[1] $ldap_group| { $ldap_group.regsubst('^cn=([^,]+),.*$', '\1') },
   }
 }
