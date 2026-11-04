@@ -2,9 +2,11 @@
 # @summary profile to install conftool requestctl plugin
 # @param root_token the root token to use for requestctl
 # @param admin_groups the groups whose members should have requestctl credentials installed in their home directories. Defaults to ['ops'].
+# @param base_url System-wide default requestctl url
 class profile::conftool::requestctl_client (
-    String $root_token = lookup('profile::conftool::hiddenparma::root_token'),
-    Array[String[1]] $admin_groups = lookup('profile::conftool::requestctl_client::admin_groups', { 'default_value' => ['ops'] }),
+    String                     $root_token   = lookup('profile::conftool::hiddenparma::root_token'),
+    Array[String[1]]           $admin_groups = lookup('profile::conftool::requestctl_client::admin_groups', { 'default_value' => ['ops'] }),
+    Optional[Stdlib::HTTPSUrl] $base_url     = lookup('profile::conftool::requestctl_client::base_url', { 'default_value' => undef }),
 ) {
     require profile::conftool::client
 
@@ -21,6 +23,18 @@ class profile::conftool::requestctl_client (
         owner  => 'root',
         mode   => '0555',
         source => 'puppet:///modules/profile/conftool/requestctl_checkip.py',
+    }
+
+    if $base_url {
+        $env = {'REQUESTCTL_BASE_URL' => $base_url}
+    } else {
+        $env = {}
+    }
+
+    if !$env.empty() {
+        systemd::environment { 'requestctl':
+            variables => $env,
+        }
     }
 
     ## Credentials management
@@ -56,6 +70,7 @@ class profile::conftool::requestctl_client (
     systemd::timer::job { 'requestctl-credential-refresh':
         ensure      => stdlib::ensure(!$admin_groups.empty()),
         description => 'Refresh requestctl API credentials for all users',
+        environment => $env,
         interval    => { 'start' => 'OnUnitInactiveSec', 'interval' => '1h' },
         command     => "/usr/local/bin/generate-requestctl-credentials --ldap-base ${ldap_base} --ldap-server ${ldap_server} ${group_args}",
         user        => 'root',
