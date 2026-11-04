@@ -1,14 +1,10 @@
 # SPDX-License-Identifier: Apache-2.0
 # @summary profile to install conftool requestctl plugin
-# @param conftool_prefix the conftool prefix
 # @param root_token the root token to use for requestctl
 # @param admin_groups the groups whose members should have requestctl credentials installed in their home directories. Defaults to ['ops'].
-# @param username_overrides a hash mapping of real names to ldap cns, which are the username you find in HP's api token system
 class profile::conftool::requestctl_client (
-    String $conftool_prefix = lookup('conftool_prefix'),
     String $root_token = lookup('profile::conftool::hiddenparma::root_token'),
-    Array[String] $admin_groups = lookup('profile::conftool::requestctl_client::admin_groups', { 'default_value' => ['ops'] }),
-    Hash[String, String] $username_overrides = lookup('profile::conftool::requestctl_client::username_overrides', { 'default_value' => {} }),
+    Array[String[1]] $admin_groups = lookup('profile::conftool::requestctl_client::admin_groups', { 'default_value' => ['ops'] }),
 ) {
     require profile::conftool::client
 
@@ -29,28 +25,11 @@ class profile::conftool::requestctl_client (
 
     ## Credentials management
 
-    # Ensure everyone in the admin groups group has their api token in their home directory.
-    # If even one user in the groups doesn't have an api token, puppet will fail.
-    # While this might seem harsh, it's the only way to ensure people get onboarded correctly.
-    $admin_module_path = get_module_path('admin')
-    $admin_data = loadyaml("${admin_module_path}/data/data.yaml")
-    $admin_group_data = $admin_data['groups']
-
-    $admin_users = $admin_data['users']
-    # Create a set of shell username => realname pairs, to use in downloading the credentials.
-    $all_users = $admin_groups.reduce([]) |$acc, $grp| {
-        unless $grp in $admin_group_data {
-            fail("${grp}, declared in profile::conftool::requestctl_client::admin_groups, does not exist.")
-        }
-        $admin_group_data[$grp]['members'] + $acc
-    }.unique()
+    # TODO: remove after a Puppet cycle
     file { '/etc/conftool/requestctl_credentials.json':
-        ensure  => file,
-        mode    => '0600',
-        owner   => 'root',
-        group   => 'root',
-        content => stdlib::to_json($all_users),
+        ensure => absent,
     }
+
     # A lot of people probably still have the muscle memory of using "sudo" when running requestctl. We need that to keep
     # working. We might want a better solution later.
     file { '/root/.requestctl':
@@ -71,13 +50,14 @@ class profile::conftool::requestctl_client (
 
     $ldap_base   = 'ou=people,dc=wikimedia,dc=org'
     $ldap_server = "ldap://ldap-ro.${::site}.wikimedia.org"
+    $group_args  = $admin_groups.map |String[1] $group| { "--group ${group}" }.join(' ')
     stdlib::ensure_packages(['python3-ldap3'])
 
     systemd::timer::job { 'requestctl-credential-refresh':
-        ensure      => present,
+        ensure      => stdlib::ensure(!$admin_groups.empty()),
         description => 'Refresh requestctl API credentials for all users',
         interval    => { 'start' => 'OnUnitInactiveSec', 'interval' => '1h' },
-        command     => "/usr/local/bin/generate-requestctl-credentials --ldap-base ${ldap_base} --ldap-server ${ldap_server} /etc/conftool/requestctl_credentials.json",
+        command     => "/usr/local/bin/generate-requestctl-credentials --ldap-base ${ldap_base} --ldap-server ${ldap_server} ${group_args}",
         user        => 'root',
         group       => 'root',
         require     => File['/etc/conftool/requestctl_credentials.json', '/usr/local/bin/generate-requestctl-credentials'],

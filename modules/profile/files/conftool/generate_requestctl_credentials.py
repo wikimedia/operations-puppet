@@ -8,11 +8,11 @@ Reads a JSON file mapping shell names to usernames and, for each pair, runs
 """
 
 import argparse
-import json
+import grp
 import os
-import pathlib
 import subprocess
 import sys
+from pathlib import Path
 
 from ldap3 import ALL, Connection, Server
 from ldap3.utils.conv import escape_filter_chars
@@ -21,10 +21,6 @@ from ldap3.utils.conv import escape_filter_chars
 def parse_args():
     """Parse command-line arguments."""
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument(
-        "input",
-        help="JSON file containing a mapping of shell_name to username",
-    )
     parser.add_argument(
         "--ldap-server",
         required=True,
@@ -35,6 +31,11 @@ def parse_args():
         required=True,
         help="LDAP base DN for searches",
         default="ou=people,dc=wikimedia,dc=org",
+    )
+    parser.add_argument(
+        "--group",
+        nargs="+",
+        help="System group name to include users for",
     )
     return parser.parse_args()
 
@@ -60,19 +61,29 @@ def main():
     if os.geteuid() != 0:
         print("This script must be run as root.", file=sys.stderr)
         return 1
-    all_users = json.loads(pathlib.Path(args.input).read_text(encoding="utf-8"))
+
+    all_users = set()
+    for group in args.group:
+        # https://docs.python.org/library/grp.html
+        all_users.update(grp.getgrnam(group).gr_mem)
+
+    home = Path("/home")
 
     failures = 0
     for shell_name in all_users:
+        if not (home / shell_name).exists():
+            # Cloud VPS user where the user has not logged in
+            continue
+
         is_failed = True
-        output = f"/home/{shell_name}/.requestctl"
+        output = home / shell_name / ".requestctl"
         for username in get_ldap_cn_from_uid(shell_name, args.ldap_server, args.ldap_base):
             # TODO: find out why some people have a lowercase username in HP.
             # This is just a nasty workaround.
             for u in [username, username.lower()]:
                 try:
                     subprocess.run(
-                        ["requestctl", "get-api-token", "-o", output, u],
+                        ["requestctl", "get-api-token", "-o", str(output), u],
                         check=True,
                     )
                     is_failed = False
