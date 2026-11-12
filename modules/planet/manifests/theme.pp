@@ -8,12 +8,6 @@ define planet::theme {
         mode  => '0644',
     }
 
-    # use different CSS for Arabic (right-to-left)
-    $css_file = $title ? {
-        'ar'    => 'planet-ar.css',
-        default => 'planet.css',
-    }
-
     file { "/etc/rawdog/theme/wikimedia/${title}":
         ensure  => directory,
     }
