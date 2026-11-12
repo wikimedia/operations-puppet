@@ -1,13 +1,12 @@
 # SPDX-License-Identifier: Apache-2.0
 # = Class: codesearch
 #
-# This class sets up the basics needed for MediaWiki code search
-# hosted at codesearch.wmcloud.org
+# This class sets up MediaWiki code search, codesearch.wmcloud.org on
+# Cloud VPS and codesearch.wikimedia.org in production.
 #
 class codesearch(
-    Optional[Stdlib::Unixpath] $base_dir = undefined,
-    Hash[String, Integer] $ports = undefined,
-    Integer $lock_file_min_age = undefined,
+    Hash[String, Integer] $ports,
+    Integer $lock_file_min_age,
     String[1] $frontend_image = 'codesearch-frontend',
     String[1] $hound_image = 'docker-registry.wikimedia.org/wikimedia/labs-codesearch:hound',
     Enum['latest', 'present'] $clone_ensure = 'latest',
@@ -22,8 +21,9 @@ class codesearch(
     # where the hound gitconfig is mounted in the containers
     Stdlib::Unixpath $hound_gitconfig_path = '/root/.gitconfig',
 ){
-    $hound_dir  = "${base_dir}/hound"
-    $clone_dir  = "${base_dir}/codesearch"
+    # labs/codesearch hardcodes both (write_config.py, app.py)
+    $hound_dir  = '/srv/hound'
+    $clone_dir  = '/srv/codesearch'
     # only index repos hosted by Wikimedia, no external code hosts
     $write_config_args = $wmf_only ? {
         true    => '--restart --wmf-only',
@@ -39,7 +39,6 @@ class codesearch(
     } else {
         $write_config_env = {}
     }
-
 
     stdlib::ensure_packages([
         'gunicorn',

@@ -1,4 +1,3 @@
-profile::codesearch::base_dir: '/srv'
 profile::codesearch::ports:
     search: 6080
     extensions: 6081

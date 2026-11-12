@@ -1,6 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
 class profile::codesearch (
-    Stdlib::Unixpath $base_dir = lookup('profile::codesearch::base_dir'),
     Hash[String, Integer] $ports = lookup('profile::codesearch::ports'),
     Integer $lock_file_min_age = lookup('profile::codesearch::lock_file_min_age'),
     Boolean $tls_proxy = lookup('profile::codesearch::tls_proxy', {'default_value' => false}),
@@ -39,7 +38,6 @@ class profile::codesearch (
     }
 
     class { '::codesearch':
-        base_dir             => $base_dir,
         ports                => $ports,
         lock_file_min_age    => $lock_file_min_age,
         frontend_image       => $frontend_image,
