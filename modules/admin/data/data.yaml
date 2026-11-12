@@ -1181,7 +1181,7 @@ groups:
   #   system: true
   #   members: []
   # Placeholder to reserve the uid/gid.
-  # This service system user is managed by puppet in profile::doc::user
+  # This service system user is managed by puppet in profile::doc
   # The 'doc' configuration requires rsync. More info in T319477.
   # doc-uploader:
   #   gid: 922

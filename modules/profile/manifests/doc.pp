@@ -6,12 +6,7 @@ class profile::doc (
     Stdlib::Unixpath    $wmf_doc_path = lookup('profile::doc::wmf_doc_path', { 'default_value' => '/srv/doc' }),
     Array[Stdlib::Host] $contint_hosts = lookup('jenkins_controller_hosts'),
 ) {
-    if debian::codename::lt('bookworm') {
-        include profile::ci::php
-        $php_version = $profile::ci::php::php_version
-    } else {
-        $php_version = wmflib::debian_php_version()
-    }
+    $php_version = wmflib::debian_php_version()
 
     $deploy_user = 'deploy-ci-docroot'
 
