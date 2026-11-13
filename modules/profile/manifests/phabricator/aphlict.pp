@@ -4,10 +4,6 @@
 class profile::phabricator::aphlict (
     Wmflib::Ensure $ensure = lookup('profile::phabricator::aphlict::ensure', { 'default_value' => absent }),
     Stdlib::Unixpath $base_dir = lookup('aphlict_base_dir', { 'default_value' => '/srv/aphlict' }),
-    Boolean $aphlict_ssl = lookup('phabricator_aphlict_enable_ssl', { 'default_value' => false }),
-    Optional[Stdlib::Unixpath] $aphlict_cert  = lookup('phabricator_aphlict_cert', { 'default_value' => undef }),
-    Optional[Stdlib::Unixpath] $aphlict_key   = lookup('phabricator_aphlict_key', { 'default_value' => undef }),
-    Optional[Stdlib::Unixpath] $aphlict_chain = lookup('phabricator_aphlict_chain', { 'default_value' => undef }),
     String $deploy_target = lookup('phabricator_deploy_target', { 'default_value' => 'phabricator/deployment'}),
     Optional[String] $deploy_user = lookup('phabricator_deploy_user', { 'default_value' => 'phab-deploy' }),
     Boolean $manage_scap_user = lookup('profile::phabricator::main::manage_scap_user', { 'default_value' => true }),
@@ -22,10 +18,6 @@ class profile::phabricator::aphlict (
 
     class { '::phabricator::aphlict':
         ensure        => $ensure,
-        enable_ssl    => $aphlict_ssl,
-        sslcert       => $aphlict_cert,
-        sslkey        => $aphlict_key,
-        sslchain      => $aphlict_chain,
         basedir       => $base_dir,
         client_port   => $client_port,
         client_listen => $client_listen,

@@ -16,19 +16,6 @@
 # [*basedir*]
 #   Phabricator base directory
 #
-# [*enable_ssl*]
-#   should ssl be enabled on the client port. Set to true to terminate
-#   tls in aphlict, set to false if tls is terminated in envoy.
-#
-# [*sslcert*]
-#   path to the ssl cert for aphlict
-#
-# [*sslkey*]
-#   path to the ssl certificate private key
-#
-# [*sslchain*]
-#   path to the ssl certificate chain file
-#
 # [*client_port*]
 #   port used for aphlict client connections (default: 22280)
 #
@@ -46,10 +33,6 @@ class phabricator::aphlict (
     String $user = 'aphlict',
     String $group = 'aphlict',
     Stdlib::Unixpath $basedir = '/srv/phab',
-    Boolean $enable_ssl = false,
-    Optional[Stdlib::Unixpath] $sslcert = undef,
-    Optional[Stdlib::Unixpath] $sslkey = undef,
-    Optional[Stdlib::Unixpath] $sslchain = undef,
     Stdlib::Port $client_port = 22280,
     Stdlib::IP::Address $client_listen = '0.0.0.0',
     Stdlib::Port $admin_port = 22281,

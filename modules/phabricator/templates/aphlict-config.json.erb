@@ -4,12 +4,6 @@
       "type": "client",
       "port": <%= @client_port %>,
       "listen": "<%= @client_listen %>"
-<% if @enable_ssl -%>
-      ,
-      "ssl.key": "<%= @sslkey %>",
-      "ssl.cert": "<%= @sslcert %>",
-      "ssl.chain": "<%= @sslchain %>"
-<%- end %>
     },
     {
       "type": "admin",

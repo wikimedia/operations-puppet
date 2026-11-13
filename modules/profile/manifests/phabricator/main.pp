@@ -59,14 +59,6 @@ class profile::phabricator::main (
                                                       { 'default_value' => undef }),
     Array[Stdlib::Fqdn]         $passive_servers     = lookup('phabricator_passive_servers',
                                                       { 'default_value' => undef }),
-    Boolean                     $aphlict_ssl        = lookup('phabricator_aphlict_enable_ssl',
-                                                      { 'default_value' => false }),
-    Optional[Stdlib::Unixpath]  $aphlict_cert       = lookup('phabricator_aphlict_cert',
-                                                      { 'default_value' => undef }),
-    Optional[Stdlib::Unixpath]  $aphlict_key        = lookup('phabricator_aphlict_key',
-                                                      { 'default_value' => undef }),
-    Optional[Stdlib::Unixpath]  $aphlict_chain      = lookup('phabricator_aphlict_chain',
-                                                      { 'default_value' => undef }),
     Hash                        $rate_limits        = lookup('profile::phabricator::main::rate_limits',
                                                       { 'default_value' => {
                                                             'request' => 0,
@@ -402,13 +394,9 @@ class profile::phabricator::main (
     }
 
     class { '::phabricator::aphlict':
-        ensure     => 'absent',
-        basedir    => $phab_root_dir,
-        enable_ssl => $aphlict_ssl,
-        sslcert    => $aphlict_cert,
-        sslkey     => $aphlict_key,
-        sslchain   => $aphlict_chain,
-        require    => Class[phabricator],
+        ensure  => 'absent',
+        basedir => $phab_root_dir,
+        require => Class[phabricator],
     }
 
     profile::auto_restarts::service { 'envoyproxy': }

@@ -3,9 +3,3 @@ profile::phabricator::main::dump_enabled: false
 
 phabricator::mysql::master: "m3-master.codfw.wmnet"
 phabricator::mysql::slave: "m3-slave.codfw.wmnet"
-
-phabricator_aphlict_enable_ssl: false
-# phabricator_aphlict_cert: "/path/to/cert"
-# phabricator_aphlict_key: "/path/to/key"
-# phabricator_aphlict_chain: "/path/to/chain"
-
