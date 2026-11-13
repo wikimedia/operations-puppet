@@ -1,18 +1,4 @@
-# different system user gerrit2 -> gerrit (T338470)
 profile::gerrit::migration::daemon_user: 'gerrit'
-profile::gerrit::daemon_user: 'gerrit'
-
-profile::gerrit::mask_service: false
-profile::gerrit::enable_monitoring: true
-
-# TODO: test if Gerrit replication works nowadays without setting this to false (T315942)
-profile::ssh::server::disable_nist_kex: true
-
-# This prevents the gerrit service IP from being bound on the network interface.
-# It is still used in firewall rules etc but won't actually be activated.
-# This prevents causing duplicate IPs on the network (bad!) or having to request
-# additional service IPs just to test and bring up a new Gerrit machine. (T372804)
-profile::gerrit::bind_service_ip: true
 
 # FIXME - before production change this to service IP
 # profile::gerrit::ipv4: '208.80.153.116'
@@ -20,5 +6,3 @@ profile::gerrit::bind_service_ip: true
 
 profile::gerrit::ipv4: '208.80.153.111'
 profile::gerrit::ipv6: '2620:0:860:4:208:80:153:111'
-
-profile::gerrit::backups_enabled: true
