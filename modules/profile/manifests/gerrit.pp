@@ -46,19 +46,10 @@ class profile::gerrit(
         ],
     }
 
-    $repl_base = deep_merge($replication, {
-            'replica' => {
-                'url' => "${daemon_user}@${replica_host}:/srv/gerrit/git/\${name}.git",
-            },
-    })
-
+    # the replica/spare URLs are built in hiera from daemon_user and the hosts
     $repl = $spare_replication_enabled ? {
-        true    => deep_merge($repl_base, {
-            'spare' => {
-                'url' => "${daemon_user}@${spare_host}:/srv/gerrit/git/\${name}.git",
-            },
-        }),
-        default => $repl_base.filter |$k, $v| { $k != 'spare' },
+        true    => $replication,
+        default => $replication.filter |$k, $v| { $k != 'spare' },
     }
 
     $local_lfs_replica_sync = ($fqdn == $spare_host and !$spare_replication_enabled) ? {
