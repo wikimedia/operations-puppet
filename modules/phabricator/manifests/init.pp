@@ -101,18 +101,6 @@ class phabricator (
     #per stdlib merge the dynamic settings will take precedence for conflicts
     $phab_settings = stdlib::merge($fixed_settings, $library_settings, $settings)
 
-    if empty($mysql_admin_user) {
-        $storage_user = $phab_settings['mysql.user']
-    } else {
-        $storage_user = $mysql_admin_user
-    }
-
-    if empty($mysql_admin_pass) {
-        $storage_pass = $phab_settings['mysql.pass']
-    } else {
-        $storage_pass = $mysql_admin_pass
-    }
-
     # First installs can trip without this
     exec {'apt_update_php':
         command     => '/usr/bin/apt-get update',
@@ -145,8 +133,8 @@ class phabricator (
         deploy_target      => $deploy_target,
         manage_scap_user   => $manage_scap_user,
         config_deploy_vars => $config_deploy_vars,
-        storage_user       => $storage_user,
-        storage_pass       => $storage_pass,
+        storage_user       => $mysql_admin_user,
+        storage_pass       => $mysql_admin_pass,
     }
 
     #default location for phabricator tracked repositories
