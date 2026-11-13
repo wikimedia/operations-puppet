@@ -78,20 +78,6 @@ class vrts::mail(
         require => Class['exim4'],
     }
 
-    # Training is managed by profile::mail::vrts::training so that SpamAssassin
-    # and Rspamd can consume the same VRTS mbox spool without racing.
-    file { '/usr/local/bin/train_spamassassin':
-        ensure => absent,
-    }
-
-    systemd::timer::job { 'vrts_train_spamassassin':
-        ensure      => absent,
-        user        => 'root',
-        description => 'VRTS - train spamassassin filters',
-        command     => '/usr/local/bin/train_spamassassin',
-        interval    => {'start' => 'OnCalendar', 'interval' => '*-*-* *:05:00'},
-    }
-
     file { '/var/spool/spam':
         ensure => directory,
         owner  => 'otrs',
