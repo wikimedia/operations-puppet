@@ -15,8 +15,6 @@ profile::gerrit::replica_hosts:
 profile::gerrit::spare_hosts:
     - 'gerrit-spare.wikimedia.org'
 
-profile::gerrit::migration::data_dir: '/srv/gerrit'
-
 profile::gerrit::lfs_replica_sync: true
 profile::gerrit::lfs_sync_dest:
     - "%{lookup('profile::gerrit::replica_host')}"
@@ -32,8 +30,6 @@ profile::gerrit::use_acmechief: true
 ## Deployment
 profile::gerrit::daemon_user: 'gerrit'
 profile::gerrit::daemon_user_dir: "/srv/%{lookup('profile::gerrit::daemon_user')}"
-# internal gerrit user, differentiated from SSH
-profile::gerrit::service_account: 'gerrit2'
 profile::gerrit::gerrit_site: "/srv/gerrit/site_path/review_site"
 profile::gerrit::scap_user: 'gerrit-deploy'
 profile::gerrit::manage_scap_user: true
@@ -49,7 +45,6 @@ profile::gerrit::git_dir: '/srv/gerrit/git'
 profile::gerrit::ssh_host_keys:
   - 'ssh_host_ed25519_key'
 
-profile::gerrit::spare_replication_enabled: true
 profile::gerrit::replication::settings:
     replica-settings: &REPLICA_SETTINGS
         mirror: true
