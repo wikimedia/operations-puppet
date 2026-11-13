@@ -6,7 +6,6 @@ profile::phabricator::aphlict::client_listen: "%{facts.networking.ip6}"
 profile::phabricator::aphlict::client_port: 22280
 profile::phabricator::aphlict::admin_port: 22281
 profile::phabricator::aphlict::admin_listen: "%{facts.networking.ip6}"
-profile::phabricator::aphlict::puppet_controlled_phabricator_config: true
 
 profile::tlsproxy::envoy::ssl_provider: 'cfssl'
 profile::tlsproxy::envoy::global_cert_name: "aphlict.discovery.wmnet"
