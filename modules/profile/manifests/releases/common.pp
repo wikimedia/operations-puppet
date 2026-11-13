@@ -1,18 +1,10 @@
 # all things common to Wikimedia releases* servers
 class profile::releases::common(
     Stdlib::Fqdn $sitename = lookup('profile::releases::mediawiki::sitename'),
-    Stdlib::Host $deployment_server = lookup('deployment_server'),
     Stdlib::Fqdn $primary_server = lookup('releases_server'),
     Array[Stdlib::Fqdn] $secondary_servers = lookup('releases_servers_failover'),
     String $server_admin = lookup('profile::releases::mediawiki::server_admin'),
 ){
-
-    # T205037
-    # $motd_ensure = mediawiki::state('primary_dc') ? {
-    #     $::site => 'absent',
-    #     default => 'present',
-    # }
-
     # when there is more than one releases server per DC
     # we can't rely on primary_dc alone
     $secondary_ensure = $primary_server ? {
