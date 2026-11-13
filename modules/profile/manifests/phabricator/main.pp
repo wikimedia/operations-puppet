@@ -59,9 +59,6 @@ class profile::phabricator::main (
                                                       { 'default_value' => undef }),
     Array[Stdlib::Fqdn]         $passive_servers     = lookup('phabricator_passive_servers',
                                                       { 'default_value' => undef }),
-    Boolean                     $local_aphlict_enabled =
-                                                      lookup('phabricator_aphlict_enabled',
-                                                      { 'default_value' => false }),
     Boolean                     $aphlict_ssl        = lookup('phabricator_aphlict_enable_ssl',
                                                       { 'default_value' => false }),
     Optional[Stdlib::Unixpath]  $aphlict_cert       = lookup('phabricator_aphlict_cert',
@@ -122,11 +119,6 @@ class profile::phabricator::main (
     # "phabricator_active_server" defined in Hiera
     if $facts['networking']['fqdn'] == $active_server {
         $firewall_ensure = 'present'
-        if $local_aphlict_enabled {
-            $aphlict_ensure = 'present'
-        } else {
-            $aphlict_ensure = 'absent'
-        }
         $mysql_host = $mysql_master
         $mysql_port = $mysql_master_port
         systemd::unmask { 'phd.service': }
@@ -134,7 +126,6 @@ class profile::phabricator::main (
         $phd_service_enable = true
     } else {
         $firewall_ensure = 'absent'
-        $aphlict_ensure = 'absent'
         $mysql_host = $mysql_slave
         $mysql_port = $mysql_slave_port
         $phd_service_ensure = 'stopped'
@@ -151,41 +142,23 @@ class profile::phabricator::main (
         src_sets => $http_srange,
     }
 
-    if $local_aphlict_enabled {
-        $notification_servers = [
-            {
-                'type'      => 'client',
-                'host'      => $domain,
-                'port'      => 22280,
-                'protocol'  => 'https',
-            },
-            {
-                'type'      => 'admin',
-                'host'      => 'localhost',
-                'port'      => 22281,
-                'protocol'  => 'http',
-            }
-        ]
-
-    } else {
-        # As of writing, client requests are routed through the public Phab/Phorge name. Our Apache Traffic Server then
-        # redirects to the remote aphlict:
-        # https://gerrit.wikimedia.org/r/plugins/gitiles/operations/puppet/+/5e2613eed44b788348c223c7bb62d5089d7a2352/hieradata/common/profile/trafficserver/backend.yaml#153
-        $notification_servers = [
-            {
-                'type'      => 'client',
-                'host'      => $domain,
-                'port'      => 443,
-                'protocol'  => 'https',
-            },
-            {
-                'type'      => 'admin',
-                'host'      => $remote_aphlict_domain,
-                'port'      => $remote_aphlict_admin_port,
-                'protocol'  => 'http',
-            }
-        ]
-    }
+    # As of writing, client requests are routed through the public Phab/Phorge name. Our Apache Traffic Server then
+    # redirects to the remote aphlict:
+    # https://gerrit.wikimedia.org/r/plugins/gitiles/operations/puppet/+/5e2613eed44b788348c223c7bb62d5089d7a2352/hieradata/common/profile/trafficserver/backend.yaml#153
+    $notification_servers = [
+        {
+            'type'      => 'client',
+            'host'      => $domain,
+            'port'      => 443,
+            'protocol'  => 'https',
+        },
+        {
+            'type'      => 'admin',
+            'host'      => $remote_aphlict_domain,
+            'port'      => $remote_aphlict_admin_port,
+            'protocol'  => 'http',
+        }
+    ]
 
     if $phab_app_user == undef {
         $app_user = $passwords::mysql::phabricator::app_user
@@ -429,7 +402,7 @@ class profile::phabricator::main (
     }
 
     class { '::phabricator::aphlict':
-        ensure     => $aphlict_ensure,
+        ensure     => 'absent',
         basedir    => $phab_root_dir,
         enable_ssl => $aphlict_ssl,
         sslcert    => $aphlict_cert,
@@ -502,14 +475,6 @@ class profile::phabricator::main (
         port   => 22,
         proto  => 'tcp',
         srange => [$active_server] + $passive_servers,
-    }
-
-    if $local_aphlict_enabled {
-        firewall::service { 'notification_server':
-            ensure => $firewall_ensure,
-            proto  => 'tcp',
-            port   => 22280,
-        }
     }
 
     # Ship apache error logs to ELK - T141895
