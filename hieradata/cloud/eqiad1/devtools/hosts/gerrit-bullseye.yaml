@@ -1,2 +1,0 @@
-profile::gerrit::ipv4: '185.15.56.70'
-gerrit::heap_limit: 1500M

@@ -58,13 +58,8 @@
     RequestHeader unset X-Forwarded-For
 
     SSLEngine on
-    <%- if @use_acmechief -%>
     SSLCertificateFile /etc/acmecerts/gerrit/live/ec-prime256v1.chained.crt
     SSLCertificateKeyFile /etc/acmecerts/gerrit/live/ec-prime256v1.key
-    <%- else -%>
-    SSLCertificateFile /etc/letsencrypt/live/gerrit.devtools.wmflabs.org/fullchain.pem
-    SSLCertificateKeyFile /etc/letsencrypt/live/gerrit.devtools.wmflabs.org/privkey.pem
-    <%- end -%>
     <%= @ssl_settings.join("\n    ") %>
 
     # T268260

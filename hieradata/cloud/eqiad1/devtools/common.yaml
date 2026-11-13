@@ -124,72 +124,18 @@ jenkins_agent_username: "jenkins-deploy"
 
 mediawiki::sites: []
 
-# Gerrit
-
-profile::gerrit::host: 'gerrit.devtools.wmcloud.org'
-
-profile::gerrit::mask_service: true
-profile::gerrit::enable_monitoring: false
-
-profile::gerrit::ssh_allowed_hosts:
-- gerrit-bullseye.devtools.eqiad1.wikimedia.cloud
-
-profile::gerrit::replica_hosts: []
-
-profile::gerrit::lfs_replica_sync: false
-
-# FIXME: have a service IP in devtools
-# profile::gerrit::ipv4: ~
-
-# No IPv6 in cloud
-profile::gerrit::ipv6: '::1'
-
-# No replication to github from cloud
-profile::gerrit::replication: {}
-
-profile::gerrit::git_dir: /srv/gerrit/git
-profile::gerrit::ssh_host_keys:
-  - 'ssh_host_key'
-
-## Java
-profile::gerrit::java_home: /usr/lib/jvm/java-17-openjdk-amd64
-profile::gerrit::proxy::keepalive_toggle: true
-profile::gerrit::proxy::max_keepalive_requests: 0
-profile::gerrit::proxy::keepalive_timeout: 122
-
 ## Deployment
 scap::wmflabs_master: deploy-1008.devtools.eqiad1.wikimedia.cloud
-profile::gerrit::daemon_user: 'gerrit'
-profile::gerrit::gerrit_site: "/var/lib/gerrit/review_site"
-profile::gerrit::scap_user: 'gerrit-deploy'
-profile::gerrit::manage_scap_user: true
-profile::gerrit::scap_key_name: 'gerrit'
 profile::ssh::server::authorized_keys_file:
   - '/etc/ssh/userkeys/%u'
   - '/etc/ssh/userkeys/%u.d/cumin'
   - '/etc/ssh/userkeys/%u.d/gerrit-scap'
 
 ## TLS
-## to get certificates from LE we use acmechief in production and certbot in cloud
-profile::gerrit::use_acmechief: false
 profile::tlsproxy::envoy::header_key_format: 'proper_case'
 profile::pki::client::ensure: present
 profile::tlsproxy::envoy::ssl_provider: cfssl
 sslcert::certificate::skip_private: true
-
-## Backups
-profile::gerrit::backups_enabled: false
-profile::gerrit::backup_set: 'gerrit-repo-data'
-
-profile::gerrit::active_host: 'gerrit-bullseye.devtools.eqiad1.wikimedia.cloud'
-profile::gerrit::bind_service_ip: false
-profile::gerrit::lfs_replica_sync: false
-profile::gerrit::lfs_sync_dest:
- - 'doesnotexist.example.org'
-
-## data for server migration
-profile::gerrit::migration::daemon_user: gerrit
-profile::gerrit::migration::data_dir: /srv/gerrit
 
 # Cache Proxy
 cache::nodes:

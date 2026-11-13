@@ -1,7 +1,6 @@
 # sets up a TLS proxy for Gerrit
 class profile::gerrit::proxy(
     Stdlib::Fqdn                      $host                        = lookup('profile::gerrit::host'),
-    Boolean                           $use_acmechief               = lookup('profile::gerrit::use_acmechief'),
     Optional[Array[Stdlib::Fqdn]]     $replica_hosts               = lookup('profile::gerrit::replica_hosts'),
     Stdlib::Fqdn                      $replica_host                = lookup('profile::gerrit::replica_host'),
     Optional[Array[Stdlib::Fqdn]]     $spare_hosts                 = lookup('profile::gerrit::spare_hosts'),

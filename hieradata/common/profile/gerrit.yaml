@@ -24,9 +24,6 @@ profile::gerrit::lfs_sync_dest:
 profile::gerrit::backups_enabled: true
 profile::gerrit::backup_set: 'gerrit-repo-data'
 
-# SSL/TLS certs
-profile::gerrit::use_acmechief: true
-
 ## Deployment
 profile::gerrit::daemon_user: 'gerrit'
 profile::gerrit::daemon_user_dir: "/srv/%{lookup('profile::gerrit::daemon_user')}"

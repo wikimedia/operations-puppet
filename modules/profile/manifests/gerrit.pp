@@ -9,7 +9,6 @@ class profile::gerrit(
     Boolean                           $backups_enabled              = lookup('profile::gerrit::backups_enabled'),
     String                            $backup_set                   = lookup('profile::gerrit::backup_set'),
     Array[Stdlib::Fqdn]               $ssh_allowed_hosts            = lookup('profile::gerrit::ssh_allowed_hosts'),
-    Boolean                           $use_acmechief                = lookup('profile::gerrit::use_acmechief'),
     Optional[String]                  $daemon_user                  = lookup('profile::gerrit::daemon_user'),
     Optional[Stdlib::Unixpath]        $daemon_user_dir              = lookup('profile::gerrit::daemon_user_dir', {default_value => '/var/lib/gerrit'}),
     Stdlib::Unixpath                  $gerrit_site                  = lookup('profile::gerrit::gerrit_site'),
@@ -134,20 +133,9 @@ class profile::gerrit(
         }
     }
 
-    if $use_acmechief {
-        class { 'sslcert::dhparam': }
-        acme_chief::cert { 'gerrit':
-            puppet_svc => 'apache2',
-        }
-    } else {
-        stdlib::ensure_packages('certbot')
-        systemd::timer::job { 'certbot-renew':
-            ensure      => present,
-            user        => 'root',
-            description => 'renew TLS certificate using certbot',
-            command     => "/usr/bin/certbot -q renew --post-hook \"systemctl reload apache\"",
-            interval    => {'start' => 'OnCalendar', 'interval' => '*-*-* 04:04:00'},
-        }
+    class { 'sslcert::dhparam': }
+    acme_chief::cert { 'gerrit':
+        puppet_svc => 'apache2',
     }
 
     class { 'gerrit':
