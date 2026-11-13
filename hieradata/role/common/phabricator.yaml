@@ -23,10 +23,6 @@ profile::phabricator::main::rate_limits:
 
 phabricator_phd_taskmasters: 4
 
-# In our prod setup aphlict is running on a separate dedicated VM.
-# But it can also run on the main Phabricator server by enabling it here.
-profile::phabricator::aphlict::ensure: absent
-
 profile::tlsproxy::envoy::global_cert_name: "phabricator.discovery.wmnet"
 profile::tlsproxy::envoy::ssl_provider: 'cfssl'
 profile::tlsproxy::envoy::firewall_src_sets:
@@ -45,9 +41,6 @@ profile::tlsproxy::envoy::cfssl_label: 'discovery2026'
 
 profile::phabricator::main::http_srange:
   - DEPLOYMENT_HOSTS
-
-# dump disabled per T417824
-phabricator::tools::dump: false
 
 profile::phabricator::main::dumps_rsync_clients:
   - "%{lookup('phabricator_active_server')}"
