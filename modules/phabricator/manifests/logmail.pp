@@ -56,8 +56,8 @@ define phabricator::logmail (
     Stdlib::Unixpath $basedir  = '/usr/local/bin',
     Optional[Integer] $hour = 0,
     Optional[Integer] $minute = 0,
-    Optional[Variant[String, Integer]] $month = undef,
-    Optional[Integer] $monthday = undef,
+    Variant[String, Integer] $month = '*',
+    Variant[Integer, Enum['*']] $monthday = '*',
     Optional[Systemd::Timer::Weekday] $weekday = undef,
     Wmflib::Ensure $ensure = 'present',
 ) {
@@ -86,23 +86,11 @@ define phabricator::logmail (
         $real_weekday = "${weekday} "
     }
 
-    if $monthday == undef {
-        $real_monthday = '*'
-    } else {
-        $real_monthday = $monthday
-    }
-
-    if $month == undef {
-        $real_month = '*'
-    } else {
-        $real_month = $month
-    }
-
     systemd::timer::job { "phabricator_stats_job_${title}":
         ensure      => $ensure,
         user        => 'root',
         description => "phabricator statistics mail - ${title}",
         command     => "${basedir}/${title}.sh",
-        interval    => {'start' => 'OnCalendar', 'interval' => "${real_weekday}*-${real_month}-${real_monthday} ${hour}:${minute}:00"},
+        interval    => {'start' => 'OnCalendar', 'interval' => "${real_weekday}*-${month}-${monthday} ${hour}:${minute}:00"},
     }
 }
