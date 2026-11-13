@@ -54,13 +54,35 @@ class profile::stewards (
     }
 
     # pull users DB from gitlab (T369430)
+    # Git reads the token from a file through a credential helper that only
+    # answers 'get'. git-credential-store is not used: it rewrites its file
+    # as 0600.
+    $gitlab_credentials = "${conf_dir}/gitlab-credentials"
+    file { $gitlab_credentials:
+        ensure    => file,
+        owner     => 'root',
+        group     => $group_owner,
+        mode      => '0440',
+        content   => "username=stewards\npassword=${userdb_gitlab_token}\n",
+        show_diff => false,
+    }
+
+    git::systemconfig { 'stewards-gitlab-credentials':
+        settings => {
+            'credential "https://gitlab.wikimedia.org"' => {
+                # double quotes: a ; outside of them starts a comment in gitconfig
+                'helper' => "\"!f() { test \$1 = get && cat ${gitlab_credentials}; }; f\"",
+            },
+        },
+    }
+
     git::clone { 'repos/stewards/users':
         ensure    => 'present',
         source    => 'gitlab',
-        origin    => "https://stewards:${userdb_gitlab_token}@gitlab.wikimedia.org/repos/stewards/users.git",
         group     => $group_owner,
         shared    => true,
         directory => $userdb_dir,
+        require   => [File[$gitlab_credentials], Exec['update-gitconfig']],
     }
 
     git::systemconfig { 'safe.directory-userdb_dir':
