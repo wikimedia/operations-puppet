@@ -10,10 +10,6 @@
 # [*phabdir*]
 #    The path on disk to clone the needed repositories
 #
-# [*timezone*]
-#     A php.ini compatible timezone
-#     http://www.php.net//manual/en/datetime.configuration.php
-#
 # [*settings*]
 #     A hash of configuration options for the local settings json file.
 #     https://secure.phabricator.com/book/phabricator/article/advanced_configuration/#configuration-sources
@@ -45,9 +41,6 @@
 # [*deploy_target*]
 #     The name of the scap3 deployment repo, e.g. phabricator/deployment
 #
-# [*opcache_validate*]
-#     Allows you to enable opcache revalidation.
-#
 
 # === Examples
 #
@@ -63,7 +56,6 @@
 class phabricator (
     Stdlib::Unixpath        $phabdir            = '/srv/phab',
     Stdlib::Unixpath        $confdir            = '/srv/phab/phabricator/conf',
-    String                  $timezone           = 'UTC',
     Array                   $trusted_proxies    = [],
     Array                   $libraries          = [],
     Hash                    $settings           = {},
@@ -74,7 +66,6 @@ class phabricator (
     Array                   $serveraliases      = [],
     String                  $deploy_user        = undef,
     String                  $deploy_target      = 'phabricator/deployment',
-    Integer                 $opcache_validate   = 0,
     Stdlib::Ensure::Service $phd_service_ensure = running,
     Boolean                 $phd_service_enable = true,
     Boolean                 $manage_scap_user   = undef,
