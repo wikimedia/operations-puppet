@@ -11,8 +11,6 @@ class profile::phabricator::datasync (
                         { 'default_value' => '/srv/homes' }),
 ){
 
-    $phabricator_servers = [ $active_server ] + $passive_servers
-
     $dumps_rsync_clients_ = $dumps_rsync_clients + $passive_servers
 
     # Allow dumps servers to pull dump files.

@@ -5,17 +5,11 @@ class profile::phabricator::httpd (
     Boolean $enable_forensic_log = lookup('profile::phabricator::httpd::enable_forensic_log', {'default_value' => false}),
 ) {
 
-    $httpd_base_modules = [ 'headers', 'rewrite', 'remoteip' ]
-
     $php_version = wmflib::debian_php_version()
     $php_lib = "php${php_version}-fpm"
 
-    $httpd_extra_modules = [ 'proxy', 'proxy_fcgi' ]
-
-    $httpd_modules = concat($httpd_base_modules, $httpd_extra_modules)
-
     class { 'httpd':
-        modules => $httpd_modules,
+        modules => ['headers', 'rewrite', 'remoteip', 'proxy', 'proxy_fcgi'],
         require => Package[$php_lib],
     }
 
