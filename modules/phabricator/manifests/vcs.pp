@@ -5,25 +5,15 @@
 # Much of this logic is based on the Diffusion setup guide
 # https://secure.phabricator.com/book/phabricator/article/diffusion_hosting/
 #
-# [listen_addresses]
-#  Array of IP's to listen for SSH
-#
-# [ssh_port]
-#  Port SSH should listen on
-#
 class phabricator::vcs (
-    Stdlib::Unixpath $basedir               = '/srv/phab',
-    Stdlib::Unixpath $phd_log_dir           = '/var/log/phd',
-    String $phd_user                        = 'phd',
-    String $vcs_user                        = 'vcs',
-    Array $listen_addresses                 = [],
-    Integer $ssh_port                       = 22,
-    String $proxy                           = "http://urldownloader.svc.${::site}.wmnet:8080",
-    Wmflib::Ensure $ssh_phab_service_ensure = absent,
+    Stdlib::Unixpath $basedir     = '/srv/phab',
+    Stdlib::Unixpath $phd_log_dir = '/var/log/phd',
+    String $phd_user              = 'phd',
+    String $vcs_user              = 'vcs',
+    String $proxy                 = "http://urldownloader.svc.${::site}.wmnet:8080",
 ) {
 
     $ssh_hook_path = '/usr/libexec/phabricator-ssh-hook.sh'
-    $sshd_config = '/etc/ssh/sshd_config.phabricator'
 
     systemd::sysuser { $vcs_user:
         ensure            => present,
@@ -106,6 +96,4 @@ class phabricator::vcs (
         ],
         require    => File['/usr/local/bin/git-http-backend'],
     }
-
-
 }
