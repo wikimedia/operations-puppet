@@ -14,13 +14,6 @@ profile::resolving::domain_search:
   - eqiad.wmnet
   - codfw.wmnet
 
-profile::phabricator::main::rate_limits:
-# Number of requests per minute for logged out users (per client IP)
-# logged in users are permitted 4x the request rate of logged-out users
-  request: 0
-# This is the number of concurrent connections per client IP:
-  connection: 0
-
 phabricator_phd_taskmasters: 4
 
 profile::tlsproxy::envoy::global_cert_name: "phabricator.discovery.wmnet"

@@ -21,13 +21,6 @@ profile::phabricator::main::http_srange:
   - DEPLOYMENT_HOSTS
   - CACHES
 
-profile::phabricator::main::rate_limits:
-# Number of requests per minute for logged out users (per client IP)
-# logged in users are permitted 4x the request rate of logged-out users
-  request: 0
-# This is the number of concurrent connections per client IP:
-  connection: 0
-
 phabricator_active_server: phabricator-bullseye.devtools.eqiad1.wikimedia.cloud
 phabricator_phd_taskmasters: 4
 phabricator_domain: phabricator.wmcloud.org
