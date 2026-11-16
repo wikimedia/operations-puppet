@@ -63,10 +63,8 @@ class profile::monitoring (
     }
 
     class { 'nrpe':
-        allowed_hosts => $monitoring_hosts.join(','),
+        allowed_hosts => $monitoring_hosts,
     }
-    # the nrpe class installs monitoring-plugins-* which creates the following directory
-    contain nrpe  # lint:ignore:wmf_styleguide
 
     if ! $facts['is_virtual'] {
         include profile::prometheus::nic_saturation_exporter

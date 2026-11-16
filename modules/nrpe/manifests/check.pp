@@ -28,6 +28,10 @@ define nrpe::check(
     Optional[String] $sudo_user = undef,
     Wmflib::Ensure   $ensure    = 'present'
 ) {
+    if $ensure == 'present' {
+        Nrpe::Daemon <| |>
+    }
+
     $title_safe  = regsubst($title, '[\W]', '-', 'G')
 
     if $ensure == 'present' and !$command {
