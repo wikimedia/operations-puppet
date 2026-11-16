@@ -43,7 +43,7 @@ in-target apt-get update
 # openssh-server: to make the machine accessible
 # lldpd: announce the machine on the network
 # puppet: will be needed soon
-apt-install openssh-server lldpd puppet
+apt-install openssh-server lldpd puppet-agent
 
 # nvme-cli: on machines with NVMe drives, this allows late_command to change
 # LBA format below
