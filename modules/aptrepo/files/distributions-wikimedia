@@ -206,6 +206,7 @@ Update:
  node20
  thirdparty/ceph-reef
  thirdparty/ceph-squid
+ thirdparty/docker-bookworm
  thirdparty/gitlab-bookworm
  thirdparty/gitlab-runner
  thirdparty/haproxy28
@@ -287,6 +288,7 @@ Update:
  node24
  node26
  routinator-trixie
+ thirdparty/docker-trixie
  thirdparty/haproxy32
  thirdparty/haproxy32-awslc
  thirdparty/kubeadm-k8s-1-34

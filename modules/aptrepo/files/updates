@@ -100,6 +100,24 @@ Architectures: amd64
 VerifyRelease: 7EA0A9C3F273FCD8
 ListShellHook: grep-dctrl -e -P '^docker-ce|docker-ce-cli|containerd\.io|docker-buildx-plugin|docker-compose-plugin$' || [ $? -eq 1 ]
 
+Name: thirdparty/docker-bookworm
+Method: https://download.docker.com/linux/debian/
+Suite: bookworm
+Components: stable>thirdparty/docker
+UDebComponents:
+Architectures: amd64
+VerifyRelease: 7EA0A9C3F273FCD8
+ListShellHook: grep-dctrl \( -X -P docker-ce -a -FVersion --ge 5:29.10 \) -o \( -X -P containerd.io -a -FVersion --ge 2.4.2 \) -o \( -X -P docker-ce-cli -a -FVersion --ge 5:29.10 \) -o \( -X -P docker-buildx-plugin -a -FVersion --ge 0.39 \) -o \( -X -P docker-compose-plugin -a -FVersion --ge 5.7 \) || [ $? -eq 1 ]
+
+Name: thirdparty/docker-trixie
+Method: https://download.docker.com/linux/debian/
+Suite: trixie
+Components: stable>thirdparty/docker
+UDebComponents:
+Architectures: amd64
+VerifyRelease: 7EA0A9C3F273FCD8
+ListShellHook: grep-dctrl \( -X -P docker-ce -a -FVersion --ge 5:29.10 \) -o \( -X -P containerd.io -a -FVersion --ge 2.4.2 \) -o \( -X -P docker-ce-cli -a -FVersion --ge 5:29.10 \) -o \( -X -P docker-buildx-plugin -a -FVersion --ge 0.39 \) -o \( -X -P docker-compose-plugin -a -FVersion --ge 5.7 \) || [ $? -eq 1 ]
+
 Name: amd-rocm54
 Method: http://repo.radeon.com/rocm/apt/5.4/
 Suite: focal
