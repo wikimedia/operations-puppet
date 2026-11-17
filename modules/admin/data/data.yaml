@@ -3666,7 +3666,8 @@ users:
     gid: 500
     name: mneisler
     realname: Megan Neisler
-    ssh_keys: []
+    ssh_keys:
+      - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIPPk8ZFIPZcJEhm4JtMGqP9PJY/EHpkZYAMuCC6ncXFAAAAABHNzaDo= yubi_primary
     uid: 18650
     email: mneisler@wikimedia.org
     krb: present
