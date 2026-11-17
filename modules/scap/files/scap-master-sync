@@ -47,17 +47,24 @@ if [[ $EUID -ne 0 ]]; then
     exit 2
 fi
 
+# Usage: rsync_from_master MODULE DEST [RSYNC_ARG...]
+function rsync_from_master {
+    local module=$1 dest=$2
+    shift 2
+    /usr/bin/rsync \
+        --archive --delete-delay --delay-updates --compress --new-compress --delete \
+        --exclude="*.swp" \
+        "$@" \
+        "${MASTER}::${module}" "$dest"
+}
+
 if [[ "$include_cdbs" ]]; then
     cdb_exclude=()
 else
     cdb_exclude=(--exclude="**/cache/l10n/*.cdb")
 fi
 
-/usr/bin/rsync \
-    --archive --delete-delay --delay-updates --compress --new-compress --delete \
-    "${cdb_exclude[@]}" \
-    --exclude="*.swp" \
-    "${MASTER}::common" /srv/mediawiki-staging
+rsync_from_master common /srv/mediawiki-staging "${cdb_exclude[@]}"
 
 # Clean up cruft
 for dir in /srv/mediawiki-staging/php-*; do
@@ -68,15 +75,9 @@ for dir in /srv/mediawiki-staging/php-*; do
     fi
 done
 
-/usr/bin/rsync \
-    --archive --delete-delay --delay-updates --compress --new-compress --delete \
-    --exclude="*.swp" \
-    "${MASTER}::patches" /srv/patches
+rsync_from_master patches /srv/patches
 
 # /etc/helmfile-defaults/mediawiki/release only exists in production environments
 if [[ -d /etc/helmfile-defaults/mediawiki/release ]]; then
-    /usr/bin/rsync \
-        --archive --delete-delay --delay-updates --compress --new-compress --delete \
-        --exclude="*.swp" \
-        "${MASTER}::releases" /etc/helmfile-defaults/mediawiki/release
+    rsync_from_master releases /etc/helmfile-defaults/mediawiki/release
 fi
