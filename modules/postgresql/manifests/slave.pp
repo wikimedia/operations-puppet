@@ -68,6 +68,12 @@ class postgresql::slave(
         target => '/usr/local/bin/pg-resync-replica',
     }
 
+    file { '/usr/local/bin/pg-replication':
+        ensure => $ensure,
+        mode   => '0755',
+        source => 'puppet:///modules/postgresql/replication.sh',
+    }
+
     file { "/etc/postgresql/${_pgversion}/main/slave.conf":
         ensure  => $ensure,
         mode    => '0444',
