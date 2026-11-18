@@ -13,11 +13,8 @@ find $MW_LOG_DIRECTORY/archive -mtime +90 -delete
 # the disk of mwlog hosts if left for 180 days
 find $MW_LOG_DIRECTORY/archive -name api.log-\* -mtime +30 -delete
 
-# Remove XFF logs before the CheckUser expiry time
-find $MW_LOG_DIRECTORY/archive -name xff.log-\* -mtime +88 -delete
-
 # Remove any zero-length log files if they are not touched for a week.
-# If MW stops writing to a file, logrotate truncates it to zero size and then 
+# If MW stops writing to a file, logrotate truncates it to zero size and then
 # leaves it there forever.
 find $MW_LOG_DIRECTORY -maxdepth 1 -name \*.log -mtime +7 -size 0c -delete
 
