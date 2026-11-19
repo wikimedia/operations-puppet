@@ -1230,6 +1230,10 @@ profile::kubernetes::deployment_server::services:
       usernames:
         - name: redioscope
         - name: redioscope-deploy
+    sbom-scanner:
+      usernames:
+        - name: sbom-scanner
+        - name: sbom-scanner-deploy
     sophroid:
       usernames:
         - name: sophroid
