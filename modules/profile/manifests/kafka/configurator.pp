@@ -64,38 +64,59 @@ class profile::kafka::configurator (
 
     $config_dir  = '/etc/kafka-configurator'
     $config_file = "${config_dir}/config.yaml"
-
-    # Client identity: the broker's own PKI certificate, whose CN is
-    # already in the cluster's super.users, so no ACL has to exist
-    # before the tool can read anything. When it's time to run this
-    # in production rather than the cloud test bed, provision a
-    # dedicated PKI client certificate (T276088). broker.pp only
-    # obtains a certificate when ssl_enabled, so a plaintext-only
-    # broker gets a plaintext-only client.
-    #
-    # librdkafka will not present a bare leaf (it silently connects
-    # with no client identity), so this is the chained file
-    if $profile::kafka::broker::ssl_enabled {
-        $ssl_cert = $profile::kafka::broker::ssl_cert
-        $cluster  = {
-            'bootstrap' => pick($bootstrap, "${facts['networking']['fqdn']}:${profile::kafka::broker::ssl_port}"),
-            'ssl'       => {
-                'ca'          => '/etc/ssl/certs/wmf-ca-certificates.crt',
-                'certificate' => $ssl_cert['chained'],
-                'key'         => $ssl_cert['key'],
-            },
-        }
-    } else {
-        $cluster = {
-            'bootstrap' => pick($bootstrap, "${facts['networking']['fqdn']}:${profile::kafka::broker::plaintext_port}"),
-        }
-    }
+    $user        = 'kafka-configurator'
 
     # Installed on every broker, not just the runner, so moving
     # runner_host doesn't depend on a package install
     stdlib::ensure_packages('kafka-configurator')
+    systemd::sysuser { $user: }
 
     if $runner_host == $facts['networking']['fqdn'] {
+
+        # The following block requests the tool's dedicated PKI cert
+        #
+        # Its cert makes its Kafka principal User:CN=kafka-configurator
+        #
+        # That principal is not in super.users, so the tool can only do what the
+        # cluster's ACLs (profile::kafka::broker::acls) grant it
+        #
+        # Without Describe allowed on a given topic the broker hides it,
+        # thus the tool skips it as nonexistent
+        #
+        # broker.pp only sets up PKI when ssl_enabled,
+        # so a plaintext-only broker gets a plaintext-only client
+        #
+        # The key is owned by the kafka-configurator system user, which
+        # can't read the broker's key. The broker's certificate is a
+        # superuser
+        #
+        # librdkafka will not present a bare leaf (it silently connects
+        # with no client identity), so this is the chained file
+        if $profile::kafka::broker::ssl_enabled {
+            # Under $config_dir because /etc/cfssl, the default, is
+            # only readable by root. That also means removing
+            # $config_dir from a former runner removes the key
+            $ssl_cert = profile::pki::get_cert('kafka', $user, {
+                'outdir'  => "${config_dir}/ssl",
+                'owner'   => $user,
+                'profile' => 'kafka_11',
+                'require' => Systemd::Sysuser[$user],
+            })
+            $cluster  = {
+                'bootstrap' => pick($bootstrap, "${facts['networking']['fqdn']}:${profile::kafka::broker::ssl_port}"),
+                'ssl'       => {
+                    'ca'          => '/etc/ssl/certs/wmf-ca-certificates.crt',
+                    'certificate' => $ssl_cert['chained'],
+                    'key'         => $ssl_cert['key'],
+                },
+            }
+            $cert_files = [File[$ssl_cert['chained']]]
+        } else {
+            $cluster = {
+                'bootstrap' => pick($bootstrap, "${facts['networking']['fqdn']}:${profile::kafka::broker::plaintext_port}"),
+            }
+            $cert_files = []
+        }
 
         $config = {
             'cluster'  => $cluster,
@@ -124,16 +145,14 @@ class profile::kafka::configurator (
 
         $dry_run_flag = $dry_run.bool2str(' --dry-run', '')
 
-        # The broker's private key is 0440 and owned by the kafka user,
-        # so kafka is the least privilege that can read it
         systemd::timer::job { 'kafka-configurator':
             ensure          => present,
             description     => 'Converge Kafka topic configuration to Puppet-declared state',
             command         => "${tool} --config ${config_file}${dry_run_flag}",
-            user            => 'kafka',
+            user            => $user,
             interval        => {'start' => 'OnCalendar', 'interval' => $interval},
             logging_enabled => true,
-            require         => [File[$config_file], Package['kafka-configurator']],
+            require         => [File[$config_file], Package['kafka-configurator'], Systemd::Sysuser[$user]],
             # dry_run and the tool path live in the unit's command line,
             # not in config.yaml, so a change to them rewrites only the
             # unit. Run the reconciliation now rather than leaving the
@@ -144,7 +163,9 @@ class profile::kafka::configurator (
         exec { 'kafka-configurator reconcile':
             command     => '/bin/systemctl start kafka-configurator.service',
             refreshonly => true,
-            require     => Systemd::Timer::Job['kafka-configurator'],
+            # On a new runner the certificate has to exist
+            # before the first run
+            require     => [Systemd::Timer::Job['kafka-configurator']] + $cert_files,
         }
     } else {
         # A moved runner_host or a disabled cluster must tear down the
@@ -154,8 +175,11 @@ class profile::kafka::configurator (
             ensure      => absent,
             description => 'Converge Kafka topic configuration to Puppet-declared state',
             command     => "${tool} --config ${config_file}",
-            user        => 'kafka',
+            user        => $user,
             interval    => {'start' => 'OnCalendar', 'interval' => $interval},
+            # Even when absent, the job's log directory names $user as
+            # its owner, and Puppet fails on an owner that doesn't exist
+            require     => Systemd::Sysuser[$user],
         }
 
         file { $config_dir:
