@@ -13,6 +13,15 @@ profile::base::certificates::include_bundle_jks: true
 
 profile::kafka::broker::auth_acls_enabled: true
 
+# These values replace the default list in
+# hieradata/common/profile/kafka/broker.yaml instead of adding to it,
+# so the first three lines repeat that list
+profile::kafka::broker::acls:
+- "kafka acls --add --allow-principal User:ANONYMOUS --operation Read --operation Describe --group '*'"
+- "kafka acls --add --allow-principal User:ANONYMOUS --operation Read --operation DescribeConfigs --operation Describe --operation Write --topic '*'"
+- "kafka acls --add --allow-principal User:ANONYMOUS --operation Create --operation IdempotentWrite --operation Describe --operation DescribeConfigs --cluster"
+- "kafka acls --add --allow-principal User:CN=kafka-configurator --operation Describe --operation DescribeConfigs --operation AlterConfigs --operation Alter --topic '*'"
+
 profile::kafka::broker::log_retention_hours: 24
 
 profile::kafka::broker::monitoring_enabled: true
