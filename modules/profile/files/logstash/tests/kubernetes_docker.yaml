@@ -153,7 +153,7 @@ testcases:
           "time": "2025-01-10T21:31:29.436164487Z"
         }
   - expected:
-    - __target_index: ecs-k8s-1-1.11.0-N-weekly
+    - __target_index: ecs-default-1-1.11.0-N-weekly
       ecs:
         version: 8.10.0
       host:
@@ -229,7 +229,7 @@ testcases:
         }
 
   - expected:
-    - __target_index: ecs-k8s-1-1.11.0-N-weekly
+    - __target_index: ecs-default-1-1.11.0-N-weekly
       ecs:
         version: 8.10.0
       host:

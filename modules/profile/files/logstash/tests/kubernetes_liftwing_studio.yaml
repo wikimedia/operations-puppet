@@ -27,7 +27,7 @@ testcases:
       - >
         {"rsyslog.timereported": "2026-10-06T12:00:00.000000000Z", "msg": "2026-10-06T12:00:00.000000000Z stdout F {\"level\":\"info\",\"message\":\"Server readiness checks passing.\",\"timestamp\":\"2026-10-06T12:03:23.456Z\"}", "kubernetes": {"namespace_name": "liftwing-studio", "master_url": "https://dse-k8s-ctrl.svc.eqiad.wmnet:6443", "host": "dse-k8s-worker1009.eqiad.wmnet", "labels": {"app": "liftwing-studio", "release": "production", "routed_via": "production", "pod-template-hash": "7745c58569"}, "pod_name": "liftwing-studio-production-7745c58569-v6vtz", "container_name": "liftwing-studio-production"}}
     expected:
-    - __target_index: "ecs-k8s-1-1.11.0-N-weekly"
+    - __target_index: "ecs-default-1-1.11.0-N-weekly"
       host:
         name: "dse-k8s-worker1009"
       labels:
@@ -65,7 +65,7 @@ testcases:
         stack_trace: "Traceback (most recent call last):\n  File \"x.py\", line 1, in f\nValueError: boom"
       service:
         type: "litellm"
-    - __target_index: "ecs-k8s-1-1.11.0-N-weekly"
+    - __target_index: "ecs-default-1-1.11.0-N-weekly"
       host:
         name: "dse-k8s-worker1009"
       labels:
@@ -99,7 +99,7 @@ testcases:
       message: "Uvicorn running on http://0.0.0.0:4000 (Press CTRL+C to quit)"
       service:
         type: "litellm"
-    - __target_index: "ecs-k8s-1-1.11.0-N-weekly"
+    - __target_index: "ecs-default-1-1.11.0-N-weekly"
       host:
         name: "dse-k8s-worker1009"
       labels:
@@ -135,7 +135,7 @@ testcases:
         id: "0123456789abcdef01234567"
       service:
         type: "librechat"
-    - __target_index: "ecs-k8s-1-1.11.0-N-weekly"
+    - __target_index: "ecs-default-1-1.11.0-N-weekly"
       host:
         name: "dse-k8s-worker1009"
       labels:
