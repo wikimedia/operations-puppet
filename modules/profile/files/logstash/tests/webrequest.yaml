@@ -46,7 +46,7 @@ testcases:
         }
 
     expected:
-      - __target_index: "ecs-default-1-1.11.0-N-weekly"
+      - __target_index: "ecs-webrequest-1-1.11.0-N-weekly"
         host:
           name: "cp3058.esams.wmnet"
         labels:
@@ -158,7 +158,7 @@ testcases:
           "tls":"vers=TLSv1.3;keyx=UNKNOWN;auth=ECDSA;ciph=AES-256-GCM-SHA384;prot=h2;sess=new"
         }
     expected:
-      - __target_index: "ecs-default-1-1.11.0-N-weekly"
+      - __target_index: "ecs-webrequest-1-1.11.0-N-weekly"
         host:
           name: "cp1000.eqiad.wmnet"
         labels:

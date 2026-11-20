@@ -24,7 +24,7 @@ testcases:
           "logsource": "puppetmaster2001"
         }
     expected:
-      - __target_index: "ecs-default-1-1.11.0-N-weekly"
+      - __target_index: "ecs-default-2-1.11.0-N-daily"
         destination:
           ip: "::1"
           domain: "localhost"
@@ -76,7 +76,7 @@ testcases:
           "logsource": "mw1307"
         }
     expected:
-      - __target_index: "ecs-default-1-1.11.0-N-weekly"
+      - __target_index: "ecs-default-2-1.11.0-N-daily"
         destination:
           ip: "127.0.0.1"
           domain: "localhost"
@@ -128,7 +128,7 @@ testcases:
           "logsource": "mw1307"
         }
     expected:
-      - __target_index: "ecs-default-1-1.11.0-N-weekly"
+      - __target_index: "ecs-default-2-1.11.0-N-daily"
         destination:
           ip: "127.0.0.1"
           domain: "localhost"

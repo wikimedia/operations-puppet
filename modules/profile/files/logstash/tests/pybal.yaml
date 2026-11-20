@@ -24,7 +24,7 @@ testcases:
           "message": "[ldap-ro-ssl_636] INFO: Server ldap-replica2006.wikimedia.org (enabled/partially up/not pooled) is up"
         }
     expected:
-      - __target_index: "ecs-default-1-1.11.0-N-weekly"
+      - __target_index: "ecs-default-2-1.11.0-N-daily"
         message: "[ldap-ro-ssl_636] INFO: Server ldap-replica2006.wikimedia.org (enabled/partially up/not pooled) is up"
         host:
           name: "lvs2008"

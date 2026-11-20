@@ -42,7 +42,7 @@ testcases:
       "process": 157222
       }
     expected:
-      - __target_index: "ecs-default-1-1.11.0-N-weekly"
+      - __target_index: "ecs-default-2-1.11.0-N-daily"
         message: "Started rsync common"
         normalized:
           message: "started rsync common"
@@ -98,7 +98,7 @@ testcases:
         "process": 10857
         }
     expected:
-      - __target_index: "ecs-default-1-1.11.0-N-weekly"
+      - __target_index: "ecs-default-2-1.11.0-N-daily"
         message: "Finished scap: beta-scap-sync-world (build #54832) (duration: 01m 05s)"
         normalized:
           message: "finished scap: beta-scap-sync-world (build #54832) (duration: 01m 05s)"
@@ -142,7 +142,7 @@ testcases:
           "user": { "name": "theuser" }
         }
     expected:
-        - __target_index: "ecs-default-1-1.11.0-N-weekly"
+        - __target_index: "ecs-default-2-1.11.0-N-daily"
           message: "This should bypass 15-filter_scap_migration.conf."
           log:
             level: "INFO"

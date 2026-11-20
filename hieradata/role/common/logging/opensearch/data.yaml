@@ -292,6 +292,23 @@ profile::opensearch::logstash::curator_jobs:
           unit: days
           unit_count: 70
 
+    '15':
+      description: 'ecs-default policy rev 2: delete older than 91 days'
+      action: delete_indices
+      options:
+        ignore_empty_list: true
+        timeout_override: 120
+      filters:
+        - filtertype: pattern
+          kind: prefix
+          value: 'ecs-default-2-'
+        - filtertype: age
+          source: name
+          direction: older
+          timestring: '%Y.%m.%d'
+          unit: days
+          unit_count: 91
+
     '20':
       description: 'all: after 31 days set number of replicas to 1'
       action: replicas

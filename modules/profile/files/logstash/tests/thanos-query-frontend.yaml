@@ -22,7 +22,7 @@ testcases:
         }
     expected:
       - "@timestamp": "2026-04-17T09:56:27.157Z"
-        __target_index: ecs-default-1-1.11.0-N-weekly
+        __target_index: ecs-default-2-1.11.0-N-daily
         ecs:
           version: 1.11.0
         error:
@@ -54,7 +54,7 @@ testcases:
         }
     expected:
       - "@timestamp": "2026-03-27T21:11:49.055Z"
-        __target_index: ecs-default-1-1.11.0-N-weekly
+        __target_index: ecs-default-2-1.11.0-N-daily
         ecs:
           version: 1.11.0
         event:
@@ -103,7 +103,7 @@ testcases:
 
     expected:
       - '@timestamp': '2026-05-11T00:01:51.724Z'
-        __target_index: ecs-default-1-1.11.0-N-weekly
+        __target_index: ecs-default-2-1.11.0-N-daily
         ecs:
           version: 1.11.0
         event:
@@ -156,7 +156,7 @@ testcases:
 
     expected:
       - "@timestamp": "2026-03-28T08:46:35.239Z"
-        __target_index: ecs-default-1-1.11.0-N-weekly
+        __target_index: ecs-default-2-1.11.0-N-daily
         ecs:
           version: 1.11.0
         event:
@@ -205,7 +205,7 @@ testcases:
         }
     expected:
       - "@timestamp": "2026-03-30T15:10:55.048Z"
-        __target_index: ecs-default-1-1.11.0-N-weekly
+        __target_index: ecs-default-2-1.11.0-N-daily
         ecs:
           version: 1.11.0
         event:
@@ -254,7 +254,7 @@ testcases:
         }
     expected:
       - "@timestamp": "2026-04-28T06:20:57.618Z"
-        __target_index: ecs-default-1-1.11.0-N-weekly
+        __target_index: ecs-default-2-1.11.0-N-daily
         ecs:
           version: 1.11.0
         event:

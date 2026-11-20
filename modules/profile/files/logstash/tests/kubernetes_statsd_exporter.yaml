@@ -82,7 +82,7 @@ testcases:
         }
       }
   - expected:
-    - __target_index: "ecs-default-1-1.11.0-N-weekly"
+    - __target_index: "ecs-default-2-1.11.0-N-daily"
 #      '@timestamp': "2023-03-20T22:36:59.000Z"
       message: 'backtracking required because of match "thumbor.swift.original.*.miss", matching performance may be degraded'
       host:
@@ -115,7 +115,7 @@ testcases:
       ecs:
         version: "1.11.0"
 
-    - __target_index: "ecs-default-1-1.11.0-N-weekly"
+    - __target_index: "ecs-default-2-1.11.0-N-daily"
 #      '@timestamp': "2023-03-21T22:19:28.000Z"
       message: "backtracking required because of match \"*.heap.*\", matching performance may be degraded"
       host:
