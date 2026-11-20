@@ -1000,6 +1000,25 @@ profile::kubernetes::deployment_server::deploy_service::service_catalog:
             - commands:
                 - "sh /srv/deployment-charts/helmfile.d/dse-k8s-services/_flink-app_common_/check-flink-deployment.sh pageview-trending-relative-next dse-k8s-eqiad"
             - manual: Please verify application in Grafana (https://grafana.wikimedia.org/d/relative-trending-pipeline/relative-trending-pipeline)
+    lac-lambdas:
+      cluster_group: wikikube
+      namespaces:
+        # The lac-lambdas namespace can hold more than one lambda.
+        lac-lambdas:
+          environments:
+            - staging
+            - codfw
+            - eqiad
+      checks:
+        staging:
+          DEFAULT:
+            - manual: Please verify the staging service before continuing. Find the lambda being deployed in https://grafana.wikimedia.org/dashboards/f/eg79lu2czdurkd/lac-lambdas.
+        codfw:
+          DEFAULT:
+            - manual: Please monitor the production service in codfw and verify its health before continuing. Find the lambda being deployed in https://grafana.wikimedia.org/dashboards/f/eg79lu2czdurkd/lac-lambdas.
+        eqiad:
+          DEFAULT:
+            - manual: Please monitor the production service in eqiad and verify its health before continuing. Find the lambda being deployed in https://grafana.wikimedia.org/dashboards/f/eg79lu2czdurkd/lac-lambdas.
     shellbox:
       cluster_group: wikikube
       namespaces:

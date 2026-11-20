@@ -256,7 +256,7 @@ profile::services_proxy::envoy::listeners:
   - name: revision-feature-counts
     port: 6075
     service: revision-feature-counts
-    timeout: "10s"
+    timeout: "25s"
     sets_sni: true
     keepalive: "4s"
   # Non-discovery records
