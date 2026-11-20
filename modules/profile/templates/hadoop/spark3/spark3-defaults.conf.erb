@@ -73,7 +73,7 @@ spark.yarn.archive                                  hdfs:///user/spark/share/lib
 spark.driver.defaultJavaOptions                     -Djava.net.useSystemProxies=True
 spark.executor.defaultJavaOptions                   -Djava.net.useSystemProxies=True
 
-<% @extra_settings.sort.each do |key, value| -%>
+<% @spark_defaults_extra_settings.sort.each do |key, value| -%>
 <%= key %>   <%= value %>
 <% end -%>
 

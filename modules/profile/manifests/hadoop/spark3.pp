@@ -26,7 +26,8 @@
 #   Default: false
 #
 # [*extra_settings*]
-#   Map of key value pairs to add to spark3-defaults.conf
+#   Map of key value pairs to add to spark3-defaults.conf. These override the
+#   spark3_defaults_extra_properties of the hadoop cluster config.
 #   Default: {}
 #
 # [*driver_port*]
@@ -118,6 +119,13 @@ class profile::hadoop::spark3 (
             default => $profile::hadoop::common::hadoop_config['yarn_multi_spark_shuffler_versions'][$default_shuffler_version],
         }
     }
+
+    # Defaults for spark-defaults.conf on all hosts of this cluster. The extra_settings of a host override them.
+    $cluster_extra_settings = $profile::hadoop::common::hadoop_config['spark3_defaults_extra_properties'] ? {
+        undef   => {},
+        default => $profile::hadoop::common::hadoop_config['spark3_defaults_extra_properties'],
+    }
+    $spark_defaults_extra_settings = $cluster_extra_settings + $extra_settings
 
     # TODO: get spark_version from conda_analytics env and use it to create and upload spark assembly.
     # Get spark_version from facter. Use the default provided via hiera if not set.

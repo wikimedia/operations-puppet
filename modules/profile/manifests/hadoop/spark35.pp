@@ -89,6 +89,9 @@ class profile::hadoop::spark35 (
         }
     }
 
+    # spark3-defaults.conf.erb reads this variable. Only profile::hadoop::spark3 adds the cluster defaults to it.
+    $spark_defaults_extra_settings = $extra_settings
+
     # Reuse the spark3 templates — they are fully parameterised via @variable
     # and will render correctly with this class's variable bindings.
     file { '/etc/spark35/conf/spark-defaults.conf':

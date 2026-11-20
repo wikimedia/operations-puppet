@@ -1092,6 +1092,12 @@ hadoop_clusters:
       '3.4': 7339
       '3.5': 7340
 
+    # Defaults for /etc/spark3/conf/spark-defaults.conf (Spark 3.1) on all hosts of this cluster.
+    spark3_defaults_extra_properties:
+      # Limit the shuffle blocks that a reduce task fetches at the same time from one host.
+      # The Spark 3.1 shuffle service keeps a 32 KiB buffer for each queued block (T445683).
+      spark.reducer.maxBlocksInFlightPerAddress: 100
+
   analytics-hadoop:
     zookeeper_cluster_name: analytics-eqiad
     resourcemanager_hosts:
