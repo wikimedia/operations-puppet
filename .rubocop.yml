@@ -39,6 +39,11 @@ Naming/HeredocDelimiterNaming:
 Style/Alias:
   Enabled: false
 
+# netbase::merge
+# wmflib::secret
+Style/OptionalBooleanParameter:
+  Enabled: false
+
 # Let us whatever delimiters we want eg: %{One Two} or %r%/tmp%
 Style/PercentLiteralDelimiters:
   Enabled: false
@@ -49,11 +54,19 @@ Style/RedundantBegin:
 Style/RedundantReturn:
   Enabled: false
 
+# We do a lot require statements using .rb
+Style/RedundantFileExtensionInRequire:
+  Enabled: false
+
 Style/SignalException:
   Enabled: false
 
 Style/StringLiterals:
   EnforcedStyle: single_quotes
+
+# Conversion is unsafe and error prone
+Style/StringConcatenation:
+  Enabled: false
 
 Style/TrivialAccessors:
   ExactNameMatch: true
