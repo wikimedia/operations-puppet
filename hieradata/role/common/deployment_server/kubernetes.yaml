@@ -1017,6 +1017,59 @@ profile::kubernetes::deployment_server::deploy_service::service_catalog:
             - commands:
                 - "sh /srv/deployment-charts/helmfile.d/dse-k8s-services/_flink-app_common_/check-flink-deployment.sh webrequest-pageview dse-k8s-eqiad"
             - manual: Please verify application in Grafana (https://grafana.wikimedia.org/d/relative-trending-pipeline/relative-trending-pipeline)
+    # The internal and external endpoints share the wdqs namespace but deploy independently.
+    wdqs-internal:
+      cluster_group: dse-k8s
+      namespaces:
+        wdqs:
+          environments:
+            - dse-k8s-codfw:
+                releases:
+                  - scholarly-internal:
+                      stage: CANARY
+                  - main-internal
+            - dse-k8s-eqiad:
+                releases:
+                  - scholarly-internal:
+                      stage: CANARY
+                  - main-internal
+      checks:
+        dse-k8s-codfw:
+          CANARY:
+            - manual: Please verify wdqs scholarly-internal in codfw before continuing (https://grafana.wikimedia.org/d/gmq64rt/wdqsv2-ga?var-namespace=wdqs&var-release=scholarly-internal&var-datacenter=codfw&var-cluster=PA878A9FF693AE41E)
+          DEFAULT:
+            - manual: Please verify wdqs main-internal in codfw before continuing (https://grafana.wikimedia.org/d/gmq64rt/wdqsv2-ga?var-namespace=wdqs&var-release=main-internal&var-datacenter=codfw&var-cluster=PA878A9FF693AE41E)
+        dse-k8s-eqiad:
+          CANARY:
+            - manual: Please verify wdqs scholarly-internal in eqiad before continuing (https://grafana.wikimedia.org/d/gmq64rt/wdqsv2-ga?var-namespace=wdqs&var-release=scholarly-internal&var-datacenter=eqiad&var-cluster=P0AF0B00C3C579A2D)
+          DEFAULT:
+            - manual: Please verify wdqs main-internal in eqiad before continuing (https://grafana.wikimedia.org/d/gmq64rt/wdqsv2-ga?var-namespace=wdqs&var-release=main-internal&var-datacenter=eqiad&var-cluster=P0AF0B00C3C579A2D)
+    wdqs-external:
+      cluster_group: dse-k8s
+      namespaces:
+        wdqs:
+          environments:
+            - dse-k8s-codfw:
+                releases:
+                  - scholarly-external:
+                      stage: CANARY
+                  - main-external
+            - dse-k8s-eqiad:
+                releases:
+                  - scholarly-external:
+                      stage: CANARY
+                  - main-external
+      checks:
+        dse-k8s-codfw:
+          CANARY:
+            - manual: Please verify wdqs scholarly-external in codfw before continuing (https://grafana.wikimedia.org/d/gmq64rt/wdqsv2-ga?var-namespace=wdqs&var-release=scholarly-external&var-datacenter=codfw&var-cluster=PA878A9FF693AE41E)
+          DEFAULT:
+            - manual: Please verify wdqs main-external in codfw before continuing (https://grafana.wikimedia.org/d/gmq64rt/wdqsv2-ga?var-namespace=wdqs&var-release=main-external&var-datacenter=codfw&var-cluster=PA878A9FF693AE41E)
+        dse-k8s-eqiad:
+          CANARY:
+            - manual: Please verify wdqs scholarly-external in eqiad before continuing (https://grafana.wikimedia.org/d/gmq64rt/wdqsv2-ga?var-namespace=wdqs&var-release=scholarly-external&var-datacenter=eqiad&var-cluster=P0AF0B00C3C579A2D)
+          DEFAULT:
+            - manual: Please verify wdqs main-external in eqiad before continuing (https://grafana.wikimedia.org/d/gmq64rt/wdqsv2-ga?var-namespace=wdqs&var-release=main-external&var-datacenter=eqiad&var-cluster=P0AF0B00C3C579A2D)
     wdqs-next:
       cluster_group: dse-k8s
       namespaces:
