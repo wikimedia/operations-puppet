@@ -24,11 +24,12 @@ module Puppet::Parser::Functions
       type = args[1].to_i
     end
     nameserver = args[2] # Ruby returns nil if there's nothing there
-    if type == 4
+    case type
+    when 4
       source = Resolv::DNS::Resource::IN::A
-    elsif type == 6
+    when 6
       source = Resolv::DNS::Resource::IN::AAAA
-    elsif type == 'ptr'
+    when 'ptr'
       source = Resolv::DNS::Resource::IN::PTR
       # Transform the provided IP address in a PTR record
       case name

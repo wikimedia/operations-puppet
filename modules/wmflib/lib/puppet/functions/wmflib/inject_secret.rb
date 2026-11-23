@@ -11,11 +11,12 @@ Puppet::Functions.create_function(:'wmflib::inject_secret') do
     return_type 'Variant[Hash,Array,String]'
   end
   def inject_secret(data)
-    if data.is_a?Hash
+    case data
+    when Hash
       return data.inject({}) { |h, (k, v)| h[k] = inject_secret(v); h } # rubocop:disable Style/Semicolon
-    elsif data.is_a?Array
+    when Array
       return data.map{ |x| inject_secret(x)}
-    elsif data.is_a?String
+    when String
       matches = data.match(/^secret\((.*)\)$/)
       if matches
         return call_function('secret', matches.captures[0])
