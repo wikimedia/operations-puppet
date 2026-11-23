@@ -37,8 +37,9 @@ parser.add_argument('-o', '--outfile')
 args = parser.parse_args()
 registry = CollectorRegistry()
 
-# 1. get hosts' states
-gauge = Gauge('svc_host_pooled_status',
+# Even though we iterate through hosts for info, data is presented such that it
+# all comes from the same instance (the host that runs the exporter).
+gauge = Gauge('svc_pooled_status',
               'indicates pool/depool status for a service',
               ['tag_service', 'tag_dc', 'tag_hostname', 'tag_cluster'], registry=registry)
 for node in tc.entity.query(dict()):
@@ -50,7 +51,7 @@ for node in tc.entity.query(dict()):
     else:
         gauge.labels(svc, svc_site, node.name, cluster).set(float(0))
 
-# 2. print to stdout if no promfile, otherwise print to promfile
+# Print to stdout if no promfile passed, otherwise print to promfile
 if args.outfile is None:
     print(generate_latest(registry).decode('utf-8'))
     sys.exit(0)
