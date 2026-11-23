@@ -822,3 +822,13 @@ funnel	*wikithinkers.com	https://wikimediafoundation.org/news/2018/08/22/dont-pa
 rewrite	*wikipedia.ie	https://ga.wikipedia.org
 rewrite	*is-wikipedia.com	https://is.wikipedia.org
 funnel	*360wikiwriter.com	https://wikimediafoundation.org/news/2018/08/22/dont-pay-for-wikipedia-articles/
+rewrite	status.wikibooks.org	https://wikimediastatus.org
+rewrite	status.wikidata.org	https://wikimediastatus.org
+rewrite	status.wikifunctions.org	https://wikimediastatus.org
+rewrite	status.wikimedia.org	https://wikimediastatus.org
+rewrite	status.wikipedia.org	https://wikimediastatus.org
+rewrite	status.wikiquote.org	https://wikimediastatus.org
+rewrite	status.wikisource.org	https://wikimediastatus.org
+rewrite	status.wikiversity.org	https://wikimediastatus.org
+rewrite	status.wikivoyage.org	https://wikimediastatus.org
+rewrite	status.wiktionary.org	https://wikimediastatus.org
