@@ -17,11 +17,13 @@ describe 'profile::tlsproxy::envoy' do
           it { is_expected.to compile.with_all_deps }
           it do
             is_expected.to contain_envoyproxy__tls_terminator('4443').with_upstreams([
-              'server_names'  => ['*'],
-              'cert_path'     => nil,
-              'key_path'      => nil,
-              'upstream_port' => 80,
-              'upstream_addr' => facts[:networking]['fqdn'],
+              {
+                'server_names'  => ['*'],
+                'cert_path'     => nil,
+                'key_path'      => nil,
+                'upstream_port' => 80,
+                'upstream_addr' => facts[:networking]['fqdn'],
+              }
             ])
           end
         end
@@ -31,12 +33,14 @@ describe 'profile::tlsproxy::envoy' do
           it { is_expected.to compile.with_all_deps }
           it do
             is_expected.to contain_envoyproxy__tls_terminator('4443').with_upstreams([
-              'server_names'  => ['*'],
-              'cert_path'     => nil,
-              'key_path'      => nil,
-              'upstream_port' => 80,
-              'upstream_addr' => facts[:networking]['fqdn'],
-              'upstream_tls'  => true
+              {
+                'server_names'  => ['*'],
+                'cert_path'     => nil,
+                'key_path'      => nil,
+                'upstream_port' => 80,
+                'upstream_addr' => facts[:networking]['fqdn'],
+                'upstream_tls'  => true
+              }
             ])
           end
         end
@@ -50,11 +54,13 @@ describe 'profile::tlsproxy::envoy' do
             it { is_expected.to compile.with_all_deps }
             it do
               is_expected.to contain_envoyproxy__tls_terminator('4443').with_upstreams([
-                'server_names'  => ['*'],
-                'cert_path'     => nil,
-                'key_path'      => nil,
-                'upstream_port' => 80,
-                'upstream_addr' => valid
+                {
+                  'server_names'  => ['*'],
+                  'cert_path'     => nil,
+                  'key_path'      => nil,
+                  'upstream_port' => 80,
+                  'upstream_addr' => valid
+                }
               ])
             end
           end

@@ -73,8 +73,10 @@ class WMFConfig
   def self.test_on(min = 11, max = 13)
     {
       supported_os: [
-        'operatingsystem' => 'Debian',
-        'operatingsystemrelease' => (min.to_i..max.to_i).step(1).to_a.map(&:to_s),
+        {
+          'operatingsystem' => 'Debian',
+          'operatingsystemrelease' => (min.to_i..max.to_i).step(1).to_a.map(&:to_s),
+        }
       ]
     }
   end
