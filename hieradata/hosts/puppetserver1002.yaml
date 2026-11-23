@@ -1,1 +1,1 @@
-profile::puppetserver::enable_host_pool_exporter: true
+profile::puppetserver::enable_node_pooled_status: true

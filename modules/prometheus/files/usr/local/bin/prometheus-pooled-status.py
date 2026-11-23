@@ -30,7 +30,7 @@ tool_args = Namespace(config='/etc/conftool/config.yaml',
                       taglist='')
 tc = ToolCli(tool_args)
 
-parser = ArgumentParser(prog='svc-pool-status-exporter',
+parser = ArgumentParser(prog='prometheus-node-pooled-status',
                         description='Gets the pool/depool status of all confd hosts\
                         and writes the results to a promfile')
 parser.add_argument('-o', '--outfile')
