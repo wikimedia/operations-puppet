@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 require_relative '../../../../rake_modules/spec_helper'
 describe 'debian::codename::ge' do
-  on_supported_os(supported_os: ['operatingsystem' => 'Debian', 'operatingsystemrelease' => ['10']]).each do |os, os_facts|
+  on_supported_os(WMFConfig.test_on(10, 10)).each do |os, os_facts|
     context "on #{os}" do
       let(:facts) { os_facts }
       it { is_expected.to run.with_params('bullseye').and_return(false) }

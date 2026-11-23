@@ -2,7 +2,7 @@
 require_relative '../../../../rake_modules/spec_helper'
 
 describe 'debian::codename::require' do
-  on_supported_os(supported_os: ['operatingsystem' => 'Debian', 'operatingsystemrelease' => ['11']]).each do |os, os_facts|
+  on_supported_os(WMFConfig.test_on(11, 11)).each do |os, os_facts|
     context "on #{os}" do
       let(:facts) { os_facts }
       it { is_expected.to run.with_params('bullseye').and_return(nil) }
