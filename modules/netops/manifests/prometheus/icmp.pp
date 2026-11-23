@@ -6,6 +6,8 @@
 # $targets_file is the path to write the result to
 # $extra_labels is an hash to labels to attach to each target,
 # in addition to labels derived from the config (address family, address, etc)
+# Each target is also labelled with probe_scope: 'local' if the device is in
+# the same site as the probing host, 'remote' otherwise.
 define netops::prometheus::icmp (
   Wmflib::Infra::Devices $targets,
   String $targets_file,
@@ -15,6 +17,10 @@ define netops::prometheus::icmp (
   $out = $targets.reduce([]) |$memo, $el| {
     $name = $el[0]
     $config = $el[1]
+    $probe_scope = $config['site'] ? {
+      $::site => 'local',
+      default => 'remote',
+    }
 
     if 'ipv4' in $config {
       $v4_address = $config['ipv4']
@@ -25,7 +31,8 @@ define netops::prometheus::icmp (
           family      => 'ip4',
           target_site => $config['site'],
           role        => $config['role'],
-          address     => $v4_address
+          address     => $v4_address,
+          probe_scope => $probe_scope,
         } + $extra_labels,
       }
     } else {
@@ -41,7 +48,8 @@ define netops::prometheus::icmp (
           family      => 'ip6',
           target_site => $config['site'],
           role        => $config['role'],
-          address     => $v6_address
+          address     => $v6_address,
+          probe_scope => $probe_scope,
         } + $extra_labels,
       }
     } else {
