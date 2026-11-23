@@ -72,6 +72,7 @@ module PuppetX
 
       class Cached
         attr_accessor :dns
+
         def initialize(cache = nil, default_ttl = 300)
           @cache = cache || BasicTTLCache.new
           @default_ttl = default_ttl

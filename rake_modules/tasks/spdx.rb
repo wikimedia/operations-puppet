@@ -7,6 +7,7 @@ IGNORE_EXT_PATTERN = /\A\.(?:json|pem|key|csr|crt|txt|pub)\z/i
 IGNORE_FILE = ['README', 'CONTRIBUTOR', 'boot.txt', '.rspec']
 class UnknownExtensionError < StandardError
   attr_reader :filename
+
   def initialize(filename, msg = "Unknown Extension")
     @filename = filename
     super(msg)
