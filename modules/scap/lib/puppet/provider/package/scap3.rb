@@ -21,7 +21,7 @@ Puppet::Type.type(:package).provide(
 
   commands :scap => '/usr/bin/scap', :git => '/usr/bin/git'
 
-  BASE_PATH = '/srv/deployment'
+  self::BASE_PATH = '/srv/deployment'
 
   # This provider currently maintains no internal resources.
   #
@@ -123,9 +123,9 @@ Puppet::Type.type(:package).provide(
   end
 
   def target_path
-    path = File.expand_path(File.join(BASE_PATH, repo_path))
+    path = File.expand_path(File.join(self.class::BASE_PATH, repo_path))
 
-    unless path.start_with?(BASE_PATH)
+    unless path.start_with?(self.class::BASE_PATH)
       raise Puppet::Error, "Target path '#{path}' is invalid."
     end
 
