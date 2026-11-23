@@ -10,4 +10,4 @@ else
   web_server = ARGV[1]
 end
 parser = DomainRedirects::Parser.new(File.read(ARGV[0]), web_server)
-parser.parse_to(STDOUT)
+parser.parse_to($stdout)

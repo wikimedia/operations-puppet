@@ -46,7 +46,7 @@ def check_spdx_licence(file_list)
     begin
       missing_licence << filename unless File.foreach(filename).grep(/SPDX-License-Identifier:/).any?
     rescue ArgumentError => error
-      STDERR.puts "Error Could not read #{filename}: #{error}".red
+      $stderr.puts "Error Could not read #{filename}: #{error}".red
     end
   end
   missing_licence
