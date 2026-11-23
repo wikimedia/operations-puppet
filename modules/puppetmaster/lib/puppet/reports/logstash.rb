@@ -17,12 +17,6 @@ require 'syslog'
 Puppet::Reports.register_report(:logstash) do
   desc 'Send logs to a logstash instance'
 
-  # JRuby's Addrinfo.getaddrinfo is buggy, so continue to use the deprecated
-  # method, until the issues are resolved:
-  # 1. https://github.com/jruby/jruby/issues/8704
-  # 2. https://github.com/jruby/jruby/issues/8705
-  SERVER_NAME = Socket.gethostbyname(Socket.gethostname).first
-
   def process
     # Convert Puppet::Transaction::Report object to a logstash event
     case status
@@ -37,8 +31,16 @@ Puppet::Reports.register_report(:logstash) do
       event_type = 'info'
     end
 
-    # during testing server_used wasn't avalible
-    server_name = local_variables.include?(:server_used) ? server_used : SERVER_NAME
+    # During testing `server_used` wasn't available
+    if local_variables.include?(:server_used)
+        server_name = server_used
+    else
+        # JRuby's Addrinfo.getaddrinfo is buggy, so continue to use the deprecated
+        # method, until the issues are resolved:
+        # 1. https://github.com/jruby/jruby/issues/8704
+        # 2. https://github.com/jruby/jruby/issues/8705
+        server_name = Socket.gethostbyname(Socket.gethostname).first
+    end
 
     event = {
       '@timestamp' => logs.last.time.utc.iso8601,
