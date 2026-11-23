@@ -25,11 +25,9 @@ Puppet::Type.type(:package).provide(
 
   commands :docker => '/usr/bin/docker'
 
-  DOCKER_IMAGES_FORMAT_STRING = "{{.Repository}}\t{{.Tag}}\t{{.ID}}"
-
   def self.instances
     packages = []
-    docker('images', '--format', DOCKER_IMAGES_FORMAT_STRING).split("\n").each do |line|
+    docker('images', '--format', "{{.Repository}}\t{{.Tag}}\t{{.ID}}").split("\n").each do |line|
       repo, tag, _ = line.split "\t"
       package = {:ensure => tag, :name => repo,
               :provider => :docker}
