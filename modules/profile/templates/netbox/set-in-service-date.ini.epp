@@ -1,0 +1,16 @@
+<%#- SPDX-License-Identifier: Apache-2.0 -%>
+<%- | Stdlib::HTTPSUrl $puppetdb_url,
+      Stdlib::HTTPSUrl $netbox_url,
+      String[1] $netbox_rw_token
+| -%>
+# Managed by Puppet
+
+[general]
+start_date=2026-11-30
+
+[puppetdb]
+url=<%= $puppetdb_url %>
+
+[netbox]
+url=<%= $netbox_url %>
+token=<%= $netbox_rw_token %>

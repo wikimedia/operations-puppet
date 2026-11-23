@@ -260,6 +260,21 @@ class profile::netbox (
         directory => $netbox_extras_path,
     }
 
+    # Configuration for the Netbox set_in_service_date.py
+    file { '/etc/netbox/set-in-service-date.ini':
+        owner   => 'netbox',
+        group   => 'www-data',
+        mode    => '0400',
+        content => epp(
+            'profile/netbox/set-in-service-date.ini.epp',
+            {
+                'puppetdb_url'    => $puppetdb_api,
+                'netbox_url'      => $netbox_api,
+                'netbox_rw_token' => $rw_token,
+            }
+        ),
+    }
+
     # Configuration for the Netbox-Ganeti synchronizer
     file { '/etc/netbox/ganeti-sync.cfg':
         owner   => 'netbox',
@@ -364,6 +379,15 @@ class profile::netbox (
             'interval' => '*-*-* 3:10:00',
         },
         user        => 'netbox',
+    }
+
+    systemd::timer::job { 'netbox_set_in_service_date':
+        ensure          => $active_ensure,
+        description     => 'Set the In Service Date for servers in production',
+        command         => "${netbox_venv_path}/bin/python3 ${netbox_extras_path}/tools/set_in_service_date.py",
+        interval        => { 'start' => 'OnCalendar', 'interval' => 'daily' },
+        logging_enabled => true,
+        user            => 'netbox',
     }
 
     $ganeti_sync_profiles.each |Integer $prof_index, Hash $profile| {
