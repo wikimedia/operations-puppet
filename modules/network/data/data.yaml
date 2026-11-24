@@ -30,6 +30,29 @@ network::aggregate_networks:
   - 127.0.0.0/8 # localhost is always implicitly trusted
   - '::1/128'
 
+# "private" aggregate ranges covering all internal non-public subnets
+network::private:
+  - 10.0.0.0/8               # RFC1918 - covers WMF production IPv4 private use
+  - 172.16.0.0/12            # RFC1918 - covers WMCS VM ranges
+  - 192.168.0.0/16           # RFC1918 - limited use WMCS ceph
+  - 2001:df2:e500:100::/56   # WMF private eqsin
+  - 2620:0:860:100::/56      # WMF private codfw
+  - 2620:0:860:300::/56      # WMF k8s codfw
+  - 2620:0:860:babe::/63     # WMF k8s codfw staging legacy
+  - 2620:0:860:cabe::/63     # WMF k8s codfw legacy
+  - 2620:0:861:100::/56      # WMF private eqiad
+  - 2620:0:861:300::/56      # WMF k8s eqiad
+  - 2620:0:861:babe::/63     # WMF k8s eqiad staging legacy
+  - 2620:0:861:cabe::/63     # WMF k8s eqiad legacy
+  - 2620:0:863:100::/56      # WMF private ulsfo
+  - 2a02:ec80:300:100::/56   # WMF private esams
+  - 2a02:ec80:600:100::/56   # WMF private drmrs
+  - 2a02:ec80:700:100::/56   # WMF Private magru
+  - 2a02:ec80:a000:100::/56  # WMCS openstack private eqiad
+  - 2a02:ec80:a000:200::/56  # WMCS cloud-private eqiad
+  - 2a02:ec80:a100:100::/56  # WMCS openstack private codfw
+  - 2a02:ec80:a100:200::/56  # WMCS cloud-private codfw
+  - 2a02:ec80:ff00:100::/56  # Global private ranges / anycast
 
 # Loopbacks & interconnects (role=loopbacks-interconnects on Netbox)
 network::infrastructure:
