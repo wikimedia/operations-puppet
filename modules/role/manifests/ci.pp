@@ -9,8 +9,6 @@ class role::ci {
 
     include profile::ci::proxy_jenkins_ext
 
-    include profile::ci::agent
-
     include profile::ci::httpd
     include profile::tlsproxy::envoy
     include profile::ci::website
