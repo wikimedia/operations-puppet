@@ -1,5 +1,9 @@
 <%# SPDX-License-Identifier: Apache-2.0 -%>
-backend hiddenparma_known_client_backend
+<%- @actual_backend_servers.each do |name, backend| -%>
+backend hiddenparma_known_client_<%= name %>
+<%- if backend['options'] -%>
+    <%= backend['options'].join("\n    ") %>
+<%- end -%>
     {{- $path := "/request-haproxy-dsl/<%= @cluster %>/known-clients-<%= @location %>" -}}
     {{- if not (exists $path) }}
     {{- $path = "/request-haproxy-dsl/<%= @cluster %>/known-clients-global" -}}
@@ -10,9 +14,12 @@ backend hiddenparma_known_client_backend
     {{ . }}
     {{- end }}
     {{- end}}
-    server backend_server <%= @actual_backend_server %>
+    server backend_server <%= backend['address'] %>
 
-backend hiddenparma_auth_backend
+backend hiddenparma_auth_<%= name %>
+<%- if backend['options'] -%>
+    <%= backend['options'].join("\n    ") %>
+<%- end -%>
     {{- $path := "/request-haproxy-dsl/<%= @cluster %>/auth-<%= @location %>" -}}
     {{- if not (exists $path) }}
     {{- $path = "/request-haproxy-dsl/<%= @cluster %>/auth-global" -}}
@@ -23,9 +30,12 @@ backend hiddenparma_auth_backend
     {{ . }}
     {{- end }}
     {{- end}}
-    server backend_server <%= @actual_backend_server %>
+    server backend_server <%= backend['address'] %>
 
-backend hiddenparma_bot_backend
+backend hiddenparma_bot_<%= name %>
+<%- if backend['options'] -%>
+    <%= backend['options'].join("\n    ") %>
+<%- end -%>
     {{- $path := "/request-haproxy-dsl/<%= @cluster %>/bot-<%= @location %>" -}}
     {{- if not (exists $path) }}
     {{- $path = "/request-haproxy-dsl/<%= @cluster %>/bot-global" -}}
@@ -36,9 +46,12 @@ backend hiddenparma_bot_backend
     {{ . }}
     {{- end }}
     {{- end}}
-    server backend_server <%= @actual_backend_server %>
+    server backend_server <%= backend['address'] %>
 
-backend hiddenparma_unknown_backend
+backend hiddenparma_unknown_<%= name %>
+<%- if backend['options'] -%>
+    <%= backend['options'].join("\n    ") %>
+<%- end -%>
     {{- $path := "/request-haproxy-dsl/<%= @cluster %>/unknown-<%= @location %>" -}}
     {{- if not (exists $path) }}
     {{- $path = "/request-haproxy-dsl/<%= @cluster %>/unknown-global" -}}
@@ -49,4 +62,13 @@ backend hiddenparma_unknown_backend
     {{ . }}
     {{- end }}
     {{- end}}
-    server backend_server <%= @actual_backend_server %>
+    server backend_server <%= backend['address'] %>
+
+<%- if @actual_backend_servers.length > 1 -%>
+backend hiddenparma_trusted_<%= name %>
+<%- if backend['options'] -%>
+    <%= backend['options'].join("\n    ") %>
+<%- end -%>
+    server backend_server <%= backend['address'] %>
+<%- end -%>
+<%- end -%>

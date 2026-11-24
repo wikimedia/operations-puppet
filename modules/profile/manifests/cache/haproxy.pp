@@ -403,17 +403,17 @@ class profile::cache::haproxy (
     if $use_etcd_req_filters {
         # lint:ignore:top_scope_facts
         class { 'haproxy::hiddenparma':
-            use_jwt               => $feature_flags['jwt'],
-            use_maxmind           => true,
-            report_ja3n           => $report_ja3n,
-            report_ja4h           => $report_ja4h,
-            wikimedia_trust       => true,
-            cluster               => "cache-${cache_cluster}",
-            conftool_prefix       => $conftool_prefix,
-            location              => $::site,
-            actual_backend_server => $actual_backend,
-            jwt_key_path          => '/etc/haproxy/jwt/mw-oauth-2025-07-31.key',
-            lua_version           => $lua_version,
+            use_jwt                => $feature_flags['jwt'],
+            use_maxmind            => true,
+            report_ja3n            => $report_ja3n,
+            report_ja4h            => $report_ja4h,
+            wikimedia_trust        => true,
+            cluster                => "cache-${cache_cluster}",
+            conftool_prefix        => $conftool_prefix,
+            location               => $::site,
+            actual_backend_servers => {'backend' => {'address' => $actual_backend}},
+            jwt_key_path           => '/etc/haproxy/jwt/mw-oauth-2025-07-31.key',
+            lua_version            => $lua_version,
         }
         # lint:endignore
 

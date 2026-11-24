@@ -36,8 +36,8 @@
 #  The prefix to use for the conftool keys. This is used to fetch the rules from etcd.
 # @param location
 #  The location name in hiddenparma to source rules from.
-# @param actual_backend_server
-#  The actual backend server to fordward requests to.
+# @param actual_backend_servers
+#  The actual backend servers to fordward requests to.
 # @param jwt_key_path
 #  The path to the JWT public key to use for validation, if enabled. Empty by default, but compilation will fail if use_jwt is true and this is not set to a valid path.
 # @param logging_variable
@@ -55,7 +55,7 @@ class haproxy::hiddenparma (
     String  $cluster,
     String  $conftool_prefix,
     String  $location,
-    String  $actual_backend_server,
+    Hash[String[1], HAProxy::Hiddenparma::Backend, 1] $actual_backend_servers,
     Optional[Stdlib::Absolutepath]  $jwt_key_path=undef,
     String  $logging_variable='requestctl',
     String  $provenance_variable='provenance',
@@ -63,6 +63,13 @@ class haproxy::hiddenparma (
 ) {
     if $use_jwt and $jwt_key_path == undef {
         fail('If use_jwt is true, you must provide a valid jwt_key_path.')
+    }
+    if $actual_backend_servers.length() > 1 {
+        $actual_backend_servers.each |String[1] $name, HAProxy::Hiddenparma::Backend $backend| {
+            unless $backend['acl'] {
+                fail("backend acl is required if there is more than one, '${name}' is missing one")
+            }
+        }
     }
     ## VARIABLES TO USE IN TEMPLATES
     # This variable encapsulates the headers needed for hiddenparma.
