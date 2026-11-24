@@ -1,7 +1,7 @@
 profile::admin::groups:
   - releasers-mediawiki
   - releasers-mobile
-  - contint-docker
+  - contint-jenkins-docker
   - contint-roots
   - deployment-jenkins
 
