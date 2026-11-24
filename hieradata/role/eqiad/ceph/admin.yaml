@@ -65,6 +65,7 @@ profile::ceph::admin::dpe_infra::config:
     analytics-test: {}
     analytics-wikidata: {}
     analytics-wmde: {}
+    ml-liftwing: {}
   oidc_providers:
     dse_k8s:
       fingerprints: [85BB79C04896657DD98A293B71439B15BC1CEFC9]
