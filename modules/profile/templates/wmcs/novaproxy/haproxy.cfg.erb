@@ -8,6 +8,9 @@ global
 	log /var/lib/haproxy/dev/log local0
 	log /var/lib/haproxy/dev/log local1 notice
 	stats socket /run/haproxy/haproxy.sock mode 666 level user
+<%- if @enable_requestctl -%>
+	lua-load /etc/haproxy/lua/contact_info.lua
+<%- end -%>
 
 defaults
 	mode	http

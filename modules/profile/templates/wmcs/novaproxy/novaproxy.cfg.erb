@@ -3,27 +3,33 @@
 backend limit-per-ip
     stick-table type ipv6 size 256k expire 300s store http_req_rate(<%= @rate_limit_burst_time %>s)
 
-backend dynamicproxy
-    mode http
+backend internal-nginx
     option httpchk GET /.well-known/healthz
     server <%= @facts['networking']['fqdn'] %> [::1]:4443 check send-proxy-v2
+
+<%- if @enable_requestctl -%>
+<%= scope.lookupvar('haproxy::hiddenparma::backends') %>
+<%- else -%>
 backend dynamicproxy-backend-http
-    mode http
     default-server maxconn <%= @backend_http_conn_limit %> pool-max-conn <%= @backend_http_conn_limit %> maxqueue 256
     server dynamic 0.0.0.0:0
     timeout server 1h
     timeout queue 10s
 backend dynamicproxy-backend-https
-    mode http
     default-server maxconn <%= @backend_https_conn_limit %> pool-max-conn <%= @backend_https_conn_limit %> maxqueue 256
     server dynamic 0.0.0.0:0 ssl sni var(txn.host) verify none
     timeout server 1h
     timeout queue 10s
+<%- end -%>
 
 frontend novaproxy
     bind 0.0.0.0:443 ssl crt-list /etc/haproxy/cert-map.txt alpn h2,http/1.1
     bind :::443 ssl crt-list /etc/haproxy/cert-map.txt alpn h2,http/1.1
     option httpslog
+
+<%- if @enable_requestctl -%>
+<%= scope.lookupvar('haproxy::hiddenparma::set_headers') %>
+<%- end -%>
 
     http-request track-sc0 src table limit-per-ip
     http-request deny status 429 content-type "text/html; charset=utf-8" file "/var/www/error/ratelimit.html" if { sc_http_req_rate(0,limit-per-ip) gt <%= @rate_limit_requests * @rate_limit_burst_time %> }
@@ -37,6 +43,12 @@ frontend novaproxy
 <%- end -%>
     http-request deny status 403 content-type "text/html; charset=utf-8" file "/var/www/error/banned.html" if banned
     http-request deny status 403 content-type text/plain string "Blocked brotli upload\n" if { req.hdr(content-encoding) -i -m str br }
+
+<%- if @enable_requestctl -%>
+<%= scope.lookupvar('haproxy::hiddenparma::set_provenance') %>
+<%= scope.lookupvar('haproxy::hiddenparma::known_client_fragment') %>
+<%= scope.lookupvar('haproxy::hiddenparma::set_ua_contact_header') %>
+<%- end -%>
 
     # Host normalization
     http-request set-header Host %[req.hdr(Host),host_only,rtrim(.)]
@@ -65,10 +77,6 @@ frontend novaproxy
     http-request set-header X-Forwarded-For %[var(txn.xff)] if xff
     http-request del-header X-Forwarded-For if !xff
 
-<%- if @enable_requestctl -%>
-    http-request set-var(txn.provenance,ifnotexists,ifnotempty) src,map_ip(/etc/haproxy/provenance.map)
-<%- end -%>
-
     # GZIP ALL THE THINGS!
     compression algo gzip
     compression type text/plain text/css text/xml application/json application/javascript application/x-javascript text/javascript
@@ -80,7 +88,7 @@ frontend novaproxy
 
     # TODO: stop serving the error page logo images from Nginx
     acl is_error_page path -i -m beg /.error/
-    use_backend dynamicproxy if is_error_page
+    use_backend internal-nginx if is_error_page
 
     http-request deny status 403 content-type "text/html; charset=utf-8" file "/var/www/error/disabled.html" if { var(txn.host) -i -m str -f /etc/haproxy/disabled.map } !is_error_page
 
@@ -106,9 +114,13 @@ frontend novaproxy
 
     http-request set-dst var(txn.backend_address) if { var(txn.backend_address) -m found }
     http-request set-dst-port var(txn.backend_port) if { var(txn.backend_port) -m found }
+
+<%- if @enable_requestctl -%>
+<%= scope.lookupvar('haproxy::hiddenparma::conditional_backend_selection') %>
+<%- else -%>
     use_backend dynamicproxy-backend-http if { var(txn.backend_proto) -i -m str http }
     use_backend dynamicproxy-backend-https if { var(txn.backend_proto) -i -m str https }
-
+<%- end -%>
     http-error status 502 content-type "text/html; charset=utf-8" file "/var/www/error/unreachable.html"
     http-error status 503 content-type "text/html; charset=utf-8" file "/var/www/error/unreachable.html"
     http-error status 504 content-type "text/html; charset=utf-8" file "/var/www/error/unreachable.html"

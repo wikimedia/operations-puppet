@@ -32,8 +32,8 @@ class profile::wmcs::novaproxy (
     String[1]                         $keepalived_password           = lookup('profile::wmcs::novaproxy::keepalived_password', {default_value => 'notarealpassword'}),
     Integer                           $global_connection_limit       = lookup('profile::wmcs::novaproxy::global_connection_limit', {default_value => 98304}),
     Integer                           $frontend_conn_limit           = lookup('profile::wmcs::novaproxy::frontend_conn_limit', {default_value => 65536}),
-    Integer                           $backend_http_conn_limit       = lookup('profile::wmcs::novaproxy::backend_http_conn_limit', {default_value => 7500}),
-    Integer                           $backend_https_conn_limit      = lookup('profile::wmcs::novaproxy::backend_https_conn_limit', {default_value => 2500}),
+    Integer                           $backend_http_conn_limit       = lookup('profile::wmcs::novaproxy::backend_http_conn_limit', {default_value => 2500}),
+    Integer                           $backend_https_conn_limit      = lookup('profile::wmcs::novaproxy::backend_https_conn_limit', {default_value => 1000}),
     Integer                           $web_client_timeout            = lookup('profile::wmcs::novaproxy::web_client_timeout', {default_value => 90}),
     Integer                           $http_redirect_conn_limit      = lookup('profile::wmcs::novaproxy::http_redirect_conn_limit', {default_value => 1024}),
     Array[Stdlib::Host]               $metricsinfra_prometheus_nodes = lookup('metricsinfra_prometheus_nodes'),
@@ -84,6 +84,11 @@ class profile::wmcs::novaproxy (
         logrotate_config => 'puppet:///modules/profile/wmcs/novaproxy/haproxy.logrotate',
         # No Icinga support here
         monitor          => false,
+    }
+    $lua_version = debian::codename() ? {
+        'bookworm' => '5.3',
+        'trixie'   => '5.4',
+        defualt    => fail('unsupported OS'),
     }
 
     systemd::override { 'haproxy-novaproxy':
@@ -143,7 +148,6 @@ class profile::wmcs::novaproxy (
     file { [
         '/etc/haproxy/novaproxy.map',
         '/etc/haproxy/disabled.map',
-        '/etc/haproxy/provenance.map',
     ]:
         ensure  => file,
         content => '',
@@ -151,21 +155,69 @@ class profile::wmcs::novaproxy (
         notify  => Service['haproxy'],
     }
 
+    file { '/etc/haproxy/provenance.map':
+        ensure => absent,
+    }
+
     if $enable_requestctl {
         class { 'haproxy::check_map': }
 
-        confd::file { '/etc/haproxy/provenance.map':
-            ensure     => present,
-            watch_keys => ['/request-haproxy-provenance-map', '/active-scopes'],
-            content    => template('profile/wmcs/novaproxy/requestctl/ipblocks.map.tpl.erb'),
-            check      => '/usr/local/bin/check-haproxy-map',
-            reload     => '/usr/bin/systemctl reload haproxy.service',
-            before     => Service['haproxy'],
+        # TODO: is this really the best place for this definition?
+        file { [
+            '/etc/haproxy/ipblocks.d',
+            '/etc/haproxy/lua',
+        ]:
+            ensure  => directory,
+            owner   => 'haproxy',
+            group   => 'haproxy',
+            mode    => '0755',
+            require => File['/etc/haproxy'],
         }
-    }
 
-    haproxy::site { 'novaproxy':
-        content => template('profile/wmcs/novaproxy/novaproxy.cfg.erb'),
+        $shared_options = ['timeout server 1h', 'timeout queue 10s']
+        $actual_backend_servers = {
+            'http' => {
+                'address' => '0.0.0.0:0',
+                'acl'     => '{ var(txn.backend_proto) -i -m str http }',
+                'options' => $shared_options + [
+                    "default-server maxconn ${backend_http_conn_limit} pool-max-conn ${backend_http_conn_limit} maxqueue 256",
+                ],
+            },
+            'https' => {
+                'address' => '0.0.0.0:0',
+                'acl'     => '{ var(txn.backend_proto) -i -m str https }',
+                'options' => $shared_options + [
+                    'default-server ssl sni var(txn.host) verify none',
+                    "default-server maxconn ${backend_https_conn_limit} pool-max-conn ${backend_https_conn_limit} maxqueue 256",
+                ],
+            },
+        }
+        class { 'haproxy::hiddenparma':
+            use_jwt                => false,
+            use_maxmind            => false,
+            report_ja3n            => false,
+            report_ja4h            => false,
+            wikimedia_trust        => false,
+            cluster                => $::wmcs_project,
+            location               => $::wmcs_deployment,
+            actual_backend_servers => $actual_backend_servers,
+            lua_version            => $lua_version,
+            # this is appended to the global prefix, so must be empty
+            # to not be duplicated (/conftool/v1/conftool/v1)
+            conftool_prefix        => '',
+        }
+
+        haproxy::confd_site { 'novaproxy':
+            ensure           => present,
+            content          => template('profile/wmcs/novaproxy/novaproxy.cfg.erb'),
+            watch_keys       => ['/request-haproxy-dsl/', '/request-haproxy-known-client-dsl/'],
+            # list of other haproxy::site resources referenced in this site for validation
+            extra_site_files => ['resolver'],
+        }
+    } else {
+        haproxy::site { 'novaproxy':
+            content => template('profile/wmcs/novaproxy/novaproxy.cfg.erb'),
+        }
     }
 
     file { '/usr/local/sbin/novaproxy-update-map':
