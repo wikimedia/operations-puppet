@@ -47,18 +47,6 @@ class profile::analytics::jupyterhub(
         config => $jupyterhub_config,
     }
 
-    # Remove the files of the old JupyterHub from conda-analytics.
-    # TODO: Remove these resources when Puppet has run on all hosts. See T321512.
-    systemd::syslog { 'jupyterhub-conda':
-        ensure => absent,
-        owner  => 'root',
-        group  => 'root',
-    }
-    file { ['/etc/jupyterhub-conda', '/srv/jupyterhub-conda']:
-        ensure => absent,
-        force  => true,
-    }
-
     # Files deleted via the notebook interface are moved to a special
     # Trash directory and never removed.
     systemd::timer::job { 'clean_jupyter_user_local_trash':
