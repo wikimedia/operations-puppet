@@ -75,20 +75,6 @@
       retcode: 0
       stderr: ""
 
-- name: from VM VXLAN/Dualstack to VM VXLAN/IPv4-only IPv4 ping
-  tests:
-    - cmd: $SSH $VM_VXLAN_DUALSTACK "timeout -k5s 10s ping4 -c1 $VM_VXLAN_IPV4_ONLY >/dev/null"
-      stdout: ""
-      retcode: 0
-      stderr: ""
-
-- name: from VM VXLAN/Dualstack to VM VXLAN/IPv4-only-fip IPv4 ping
-  tests:
-    - cmd: $SSH $VM_VXLAN_DUALSTACK "timeout -k5s 10s ping4 -c1 $VM_VXLAN_IPV4_ONLY_FIP >/dev/null"
-      stdout: ""
-      retcode: 0
-      stderr: ""
-
 - name: from VM VXLAN/Dualstack to VM VLAN/legacy IPv4 ping
   tests:
     - cmd: $SSH $VM_VXLAN_DUALSTACK "timeout -k5s 10s ping4 -c1 $VM_VLAN_LEGACY >/dev/null"
@@ -99,78 +85,6 @@
 - name: from VM VXLAN/Dualstack to VM VLAN/legacy-fip IPv4 ping
   tests:
     - cmd: $SSH $VM_VXLAN_DUALSTACK "timeout -k5s 10s ping4 -c1 $VM_VLAN_LEGACY_FIP >/dev/null"
-      stdout: ""
-      retcode: 0
-      stderr: ""
-
-# from VXLAN/IPv4-only
-- name: from VM VXLAN/IPv4-only to neutron VXLAN/IPv4-only IPv4 ping
-  tests:
-    - cmd: $SSH $VM_VXLAN_IPV4_ONLY "timeout -k5s 10s ping4 -c1 $NEUTRON_VXLAN_IPV4_ONLY >/dev/null"
-      stdout: ""
-      retcode: 0
-      stderr: ""
-
-- name: from VM VXLAN/IPv4-only to VM VXLAN/Dualstack IPv4 ping
-  tests:
-    - cmd: $SSH $VM_VXLAN_IPV4_ONLY "timeout -k5s 10s ping4 -c1 $VM_VXLAN_DUALSTACK >/dev/null"
-      stdout: ""
-      retcode: 0
-      stderr: ""
-
-- name: from VM VXLAN/IPv4-only to VM VXLAN/IPv4-only-fip IPv4 ping
-  tests:
-    - cmd: $SSH $VM_VXLAN_IPV4_ONLY "timeout -k5s 10s ping4 -c1 $VM_VXLAN_IPV4_ONLY_FIP >/dev/null"
-      stdout: ""
-      retcode: 0
-      stderr: ""
-
-- name: from VM VXLAN/IPv4-only to VM VLAN/legacy IPv4 ping
-  tests:
-    - cmd: $SSH $VM_VXLAN_IPV4_ONLY "timeout -k5s 10s ping4 -c1 $VM_VLAN_LEGACY >/dev/null"
-      stdout: ""
-      retcode: 0
-      stderr: ""
-
-- name: from VM VXLAN/IPv4-only to VM VLAN/legacy-fip IPv4 ping
-  tests:
-    - cmd: $SSH $VM_VXLAN_IPV4_ONLY "timeout -k5s 10s ping4 -c1 $VM_VLAN_LEGACY_FIP >/dev/null"
-      stdout: ""
-      retcode: 0
-      stderr: ""
-
-# from VXLAN/IPv4-only-fip
-- name: from VM VXLAN/IPv4-only-fip to neutron VXLAN/IPv4-only IPv4 ping
-  tests:
-    - cmd: $SSH $VM_VXLAN_IPV4_ONLY_FIP "timeout -k5s 10s ping4 -c1 $NEUTRON_VXLAN_IPV4_ONLY >/dev/null"
-      stdout: ""
-      retcode: 0
-      stderr: ""
-
-- name: from VM VXLAN/IPv4-only-fip to VM VXLAN/Dualstack IPv4 ping
-  tests:
-    - cmd: $SSH $VM_VXLAN_IPV4_ONLY_FIP "timeout -k5s 10s ping4 -c1 $VM_VXLAN_DUALSTACK >/dev/null"
-      stdout: ""
-      retcode: 0
-      stderr: ""
-
-- name: from VM VXLAN/IPv4-only-fip to VM VXLAN/IPv4-only IPv4 ping
-  tests:
-    - cmd: $SSH $VM_VXLAN_IPV4_ONLY_FIP "timeout -k5s 10s ping4 -c1 $VM_VXLAN_IPV4_ONLY >/dev/null"
-      stdout: ""
-      retcode: 0
-      stderr: ""
-
-- name: from VM VXLAN/IPv4-only-fip to VM VLAN/legacy IPv4 ping
-  tests:
-    - cmd: $SSH $VM_VXLAN_IPV4_ONLY_FIP "timeout -k5s 10s ping4 -c1 $VM_VLAN_LEGACY >/dev/null"
-      stdout: ""
-      retcode: 0
-      stderr: ""
-
-- name: from VM VXLAN/IPv4-only-fip to VM VLAN/legacy-fip IPv4 ping
-  tests:
-    - cmd: $SSH $VM_VXLAN_IPV4_ONLY_FIP "timeout -k5s 10s ping4 -c1 $VM_VLAN_LEGACY_FIP >/dev/null"
       stdout: ""
       retcode: 0
       stderr: ""
@@ -186,20 +100,6 @@
 - name: from VM VLAN/legacy to VM VXLAN/Dualstack IPv4 ping
   tests:
     - cmd: $SSH $VM_VLAN_LEGACY "timeout -k5s 10s ping4 -c1 $VM_VXLAN_DUALSTACK >/dev/null"
-      stdout: ""
-      retcode: 0
-      stderr: ""
-
-- name: from VM VLAN/legacy to VM VXLAN/IPv4-only IPv4 ping
-  tests:
-    - cmd: $SSH $VM_VLAN_LEGACY "timeout -k5s 10s ping4 -c1 $VM_VXLAN_IPV4_ONLY >/dev/null"
-      stdout: ""
-      retcode: 0
-      stderr: ""
-
-- name: from VM VLAN/legacy to VM VXLAN/IPv4-only-fip IPv4 ping
-  tests:
-    - cmd: $SSH $VM_VLAN_LEGACY "timeout -k5s 10s ping4 -c1 $VM_VXLAN_IPV4_ONLY_FIP >/dev/null"
       stdout: ""
       retcode: 0
       stderr: ""
@@ -226,20 +126,6 @@
       retcode: 0
       stderr: ""
 
-- name: from VM VLAN/legacy-fip to VM VXLAN/IPv4-only IPv4 ping
-  tests:
-    - cmd: $SSH $VM_VLAN_LEGACY_FIP "timeout -k5s 10s ping4 -c1 $VM_VXLAN_IPV4_ONLY >/dev/null"
-      stdout: ""
-      retcode: 0
-      stderr: ""
-
-- name: from VM VLAN/legacy-fip to VM VXLAN/IPv4-only-fip IPv4 ping
-  tests:
-    - cmd: $SSH $VM_VLAN_LEGACY_FIP "timeout -k5s 10s ping4 -c1 $VM_VXLAN_IPV4_ONLY_FIP >/dev/null"
-      stdout: ""
-      retcode: 0
-      stderr: ""
-
 - name: from VM VLAN/legacy-fip to VM VLAN/legacy-fip IPv4 ping
   tests:
     - cmd: $SSH $VM_VLAN_LEGACY_FIP "timeout -k5s 10s ping4 -c1 $VM_VLAN_LEGACY >/dev/null"
@@ -258,20 +144,6 @@
 - name: from VXLAN/dualstack to cloudgw VIRT gateway IPv4 ping
   tests:
     - cmd: $SSH $VM_VXLAN_DUALSTACK "timeout -k5s 10s ping4 -c1 $CLOUDGW_VIRT >/dev/null"
-      stdout: ""
-      retcode: 0
-      stderr: ""
-
-- name: from VXLAN/IPv4-only to cloudgw VIRT gateway IPv4 ping
-  tests:
-    - cmd: $SSH $VM_VXLAN_IPV4_ONLY "timeout -k5s 10s ping4 -c1 $CLOUDGW_VIRT >/dev/null"
-      stdout: ""
-      retcode: 0
-      stderr: ""
-
-- name: from VXLAN/IPv4-only-fip to cloudgw VIRT gateway IPv4 ping
-  tests:
-    - cmd: $SSH $VM_VXLAN_IPV4_ONLY_FIP "timeout -k5s 10s ping4 -c1 $CLOUDGW_VIRT >/dev/null"
       stdout: ""
       retcode: 0
       stderr: ""
@@ -304,20 +176,6 @@
       retcode: 0
       stderr: ""
 
-- name: from VXLAN/IPv4-only contacting the internet uses NAT address
-  tests:
-    - cmd: $SSH $VM_VXLAN_IPV4_ONLY "curl -4 -s ifconfig.me | grep -q $ROUTING_SOURCE_IP"
-      stdout: ""
-      retcode: 0
-      stderr: ""
-
-- name: from VXLAN/IPv4-only-fip contacting the internet uses FIP
-  tests:
-    - cmd: $SSH $VM_VXLAN_IPV4_ONLY_FIP "curl -4 -s ifconfig.me | grep -qv $ROUTING_SOURCE_IP"
-      stdout: ""
-      retcode: 0
-      stderr: ""
-
 - name: from VLAN/legacy contacting the internet uses NAT address
   tests:
     - cmd: $SSH $VM_VLAN_LEGACY "curl -4 -s ifconfig.me | grep -q $ROUTING_SOURCE_IP"
@@ -346,20 +204,6 @@
       retcode: 0
       stderr: ""
 
-- name: from VXLAN/IPv4-only contacting the wikis without NAT address
-  tests:
-    - cmd: $SSH $VM_VXLAN_IPV4_ONLY "curl -4 -Is https://es.wikipedia.org | grep x-client-ip | grep -q $VM_IP_PREFIX"
-      stdout: ""
-      retcode: 0
-      stderr: ""
-
-- name: from VXLAN/IPv4-only-fip contacting the wikis with FIP address
-  tests:
-    - cmd: $SSH $VM_VXLAN_IPV4_ONLY_FIP "curl -4 -Is https://es.wikipedia.org | grep x-client-ip | grep -q $FIP_PREFIX"
-      stdout: ""
-      retcode: 0
-      stderr: ""
-
 - name: from VLAN/legacy contacting the wikis wihtout NAT address
   tests:
     - cmd: $SSH $VM_VLAN_LEGACY "curl -4 -Is https://es.wikipedia.org | grep x-client-ip | grep -q $VM_IP_PREFIX"
@@ -378,20 +222,6 @@
 - name: from VXLAN/dualstack can contact auth DNS server, using IPv4
   tests:
     - cmd: $SSH $VM_VXLAN_DUALSTACK "dig +short $DNS_AUTH_DOMAIN @${DNS_AUTH_IP} | grep -q ${DNS_AUTH_DOMAIN_A_RECORD}"
-      stdout: ""
-      retcode: 0
-      stderr: ""
-
-- name: from VXLAN/IPv4-only can contact auth DNS server
-  tests:
-    - cmd: $SSH $VM_VXLAN_IPV4_ONLY "dig +short $DNS_AUTH_DOMAIN @${DNS_AUTH_IP} | grep -q ${DNS_AUTH_DOMAIN_A_RECORD}"
-      stdout: ""
-      retcode: 0
-      stderr: ""
-
-- name: from VXLAN/IPv4-only-fip can contact auth DNS server
-  tests:
-    - cmd: $SSH $VM_VXLAN_IPV4_ONLY_FIP "dig +short $DNS_AUTH_DOMAIN @${DNS_AUTH_IP} | grep -q ${DNS_AUTH_DOMAIN_A_RECORD}"
       stdout: ""
       retcode: 0
       stderr: ""
@@ -418,20 +248,6 @@
       retcode: 0
       stderr: ""
 
-- name: from VXLAN/IPv4-only can contact recursor DNS server
-  tests:
-    - cmd: $SSH $VM_VXLAN_IPV4_ONLY "dig +short wikidata.org @${DNS_RECURSOR_IP} | wc -l"
-      stdout: "1"
-      retcode: 0
-      stderr: ""
-
-- name: from VXLAN/IPv4-only-fip can contact recursor DNS server
-  tests:
-    - cmd: $SSH $VM_VXLAN_IPV4_ONLY_FIP "dig +short wikidata.org @${DNS_RECURSOR_IP} | wc -l"
-      stdout: "1"
-      retcode: 0
-      stderr: ""
-
 - name: from VLAN/legacy can contact recursor DNS server
   tests:
     - cmd: $SSH $VM_VLAN_LEGACY "dig +short wikidata.org @${DNS_RECURSOR_IP} | wc -l"
@@ -454,20 +270,6 @@
       retcode: 0
       stderr: ""
 
-- name: from VXLAN/IPv4-only can contact LDAP server
-  tests:
-    - cmd: $SSH $VM_VXLAN_IPV4_ONLY 'ldapsearch -x whatever | grep -q ^"# numResponses"'
-      stdout: ""
-      retcode: 0
-      stderr: ""
-
-- name: from VXLAN/IPv4-only-fip can contact LDAP server
-  tests:
-    - cmd: $SSH $VM_VXLAN_IPV4_ONLY_FIP 'ldapsearch -x whatever | grep -q ^"# numResponses"'
-      stdout: ""
-      retcode: 0
-      stderr: ""
-
 - name: from VLAN/legacy can contact LDAP server
   tests:
     - cmd: $SSH $VM_VLAN_LEGACY 'ldapsearch -x whatever | grep -q ^"# numResponses"'
@@ -486,20 +288,6 @@
 - name: from VXLAN/dualstack can contact openstack APIs, using IPv4
   tests:
     - cmd: $SSH $VM_VXLAN_DUALSTACK 'curl -4 -s $KEYSTONE_URL | grep -q identity'
-      stdout: ""
-      retcode: 0
-      stderr: ""
-
-- name: from VXLAN/IPv4-only can contact openstack APIs
-  tests:
-    - cmd: $SSH $VM_VXLAN_IPV4_ONLY 'curl -4 -s $KEYSTONE_URL | grep -q identity'
-      stdout: ""
-      retcode: 0
-      stderr: ""
-
-- name: from VXLAN/IPv4-only-fip can contact openstack APIs
-  tests:
-    - cmd: $SSH $VM_VXLAN_IPV4_ONLY_FIP 'curl -4 -s $KEYSTONE_URL | grep -q identity'
       stdout: ""
       retcode: 0
       stderr: ""
