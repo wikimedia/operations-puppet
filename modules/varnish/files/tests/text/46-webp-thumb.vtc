@@ -1,0 +1,65 @@
+# SPDX-License-Identifier: Apache-2.0
+varnishtest "WebP thumbnail transformation"
+
+server s1 {
+    # WebP restart happens in vcl_deliver, after the original fetch
+    rxreq
+    expect req.url == "/wikipedia/commons/thumb/a/ab/Test.svg/120px-Test.svg.png"
+    txresp -hdr "Content-Type: image/png"
+
+    rxreq
+    expect req.url == "/wikipedia/commons/thumb/a/ab/Test.svg/120px-Test.svg.webp"
+    txresp -hdr "Content-Type: image/webp"
+
+    rxreq
+    expect req.url == "/wikipedia/commons/thumb/a/ab/Test2.svg/120px-Test2.svg.png"
+    txresp -hdr "Content-Type: image/png"
+
+    rxreq
+    expect req.url == "/wikipedia/commons/thumb/a/ab/Test3.svg/120px-Test3.svg.png"
+    txresp -hdr "Content-Type: image/png"
+} -start
+
+varnish v1 -arg "-p vcl_path=${vcl_path} -p vcc_err_unref=false -p vcc_allow_inline_c=true -p cc_command='${cc_command}'" -vcl+backend {
+   backend vtc_backend {
+       .host = "${s1_addr}"; .port = "${s1_port}";
+   }
+
+   sub vcl_recv {
+       set req.http.X-Trusted-Request = "A";
+   }
+
+   include "${basepath}/usr/share/varnish/tests/wikimedia_misc-frontend.vcl";
+}
+
+# Attach the "wikimedia_misc" label to wikimedia_misc-frontend.vcl
+varnish v1 -cli "vcl.label wikimedia_misc vcl1"
+
+varnish v1 -vcl {
+    backend vtc_backend {
+        .host = "${s1_addr}"; .port = "${s1_port}";
+    }
+
+    include "${basepath}/usr/share/varnish/tests/wikimedia_text-frontend.vcl";
+} -start
+
+client c1 {
+    # Clients accepting WebP get the WebP variant
+    txreq -url "/wikipedia/commons/thumb/a/ab/Test.svg/120px-Test.svg.png" -hdr "X-Forwarded-Proto: https" -hdr "Host: thumb.wikimedia.org" -hdr "Accept: image/webp,*/*"
+    rxresp
+    expect resp.status == 200
+    expect resp.http.Content-Type == "image/webp"
+
+    # ?download requests keep the URL format (T443394)
+    txreq -url "/wikipedia/commons/thumb/a/ab/Test2.svg/120px-Test2.svg.png?download" -hdr "X-Forwarded-Proto: https" -hdr "Host: thumb.wikimedia.org" -hdr "Accept: image/webp,*/*"
+    rxresp
+    expect resp.status == 200
+    expect resp.http.Content-Type == "image/png"
+    expect resp.http.Content-Disposition == "attachment"
+
+    # Client not accepting webp get png
+    txreq -url "/wikipedia/commons/thumb/a/ab/Test3.svg/120px-Test3.svg.png" -hdr "X-Forwarded-Proto: https" -hdr "Host: thumb.wikimedia.org"
+    rxresp
+    expect resp.status == 200
+    expect resp.http.Content-Type == "image/png"
+} -run
