@@ -98,7 +98,8 @@ class gerrit(
         'python3',
         'python3-virtualenv',
         'virtualenv',
-        'python3-pip'
+        'python3-pip',
+        'python3-requests',
     ])
 
     ssh::userkey { "${daemon_user}-scap":
@@ -171,6 +172,21 @@ class gerrit(
         owner  => $daemon_user,
         group  => $daemon_user,
         mode   => '0555',
+    }
+
+    file { "${gerrit_site}/hooks":
+        ensure => directory,
+        owner  => $daemon_user,
+        group  => $daemon_user,
+        mode   => '0755',
+    }
+
+    file { "${gerrit_site}/hooks/commit-received":
+        ensure => file,
+        owner  => $daemon_user,
+        group  => $daemon_user,
+        mode   => '0555',
+        source => 'puppet:///modules/gerrit/hooks/commit-received.py',
     }
 
     # The various configuration files
@@ -338,5 +354,17 @@ class gerrit(
     logrotate::conf { 'gerrit-httpd-custom':
         ensure  => 'present',
         content => template('gerrit/logrotate.erb'),
+    }
+
+    logrotate::rule { 'gerrit-commit-received-security-hook':
+        ensure       => 'present',
+        file_glob    => "${gerrit_site}/logs/commit-received-hook.log",
+        frequency    => 'daily',
+        rotate       => 30,
+        compress     => true,
+        missing_ok   => true,
+        not_if_empty => true,
+        su           => "${daemon_user} ${daemon_user}",
+        create       => "0640 ${daemon_user} ${daemon_user}",
     }
 }
