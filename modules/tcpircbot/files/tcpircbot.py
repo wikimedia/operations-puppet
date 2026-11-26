@@ -27,7 +27,7 @@ CONFIGFILE should be a JSON file with the following structure:
 
 Requirements:
  * irc >=8.5.3
-   <http://bitbucket.org/jaraco/irc>
+   <https://github.com/jaraco/irc/>
    Debian package: 'python3-irc'
  * netaddr >=0.7.5
    <https://pypi.python.org/pypi/netaddr>
