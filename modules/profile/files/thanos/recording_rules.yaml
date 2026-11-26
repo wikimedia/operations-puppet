@@ -196,6 +196,25 @@ groups:
           )
           < bool
           600
+      # wdqs update lag SLIs, weighted by queries, for the pyrra/sloth events SLOs.
+      # The rate of all the queries that each wdqs cluster serves.
+      - record: cluster:wdqs_blazegraph_queries_done:rate5m
+        expr: |
+          sum by (cluster) (
+            rate(blazegraph_queries_done_total{cluster=~"wdqs-main|wdqs-scholarly|wdqs-internal-main|wdqs-internal-scholarly",instance=~".*:9193"}[5m])
+          )
+      # The rate of the queries that hosts with an update lag of more than
+      # 10 minutes serve. "> bool" keeps the hosts with no lag, with the value 0.
+      # Thus avg_over_time on this series stays correct.
+      - record: cluster:wdqs_blazegraph_queries_done_lagged:rate5m
+        expr: |
+          sum by (cluster) (
+              rate(blazegraph_queries_done_total{cluster=~"wdqs-main|wdqs-scholarly|wdqs-internal-main|wdqs-internal-scholarly",instance=~".*:9193"}[5m])
+            * on (cluster, instance)
+              (
+                (time() - blazegraph_lastupdated{cluster=~"wdqs-main|wdqs-scholarly|wdqs-internal-main|wdqs-internal-scholarly",instance=~".*:9193"}) > bool 600
+              )
+          )
       # wdqs availability SLIs
       - record: wdqs_sli_availability
         expr: (blazegraph_queries_done_total - blazegraph_queries_error_total) / blazegraph_queries_done_total
