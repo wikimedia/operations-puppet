@@ -33,7 +33,7 @@ for image_name in "${IMAGE_NAMES[@]}"; do
         delete-tags "docker-registry.discovery.wmnet/restricted/${image_name}:*" \
         --older-than "3 weeks" \
         -f \
-        --keep-last-n-images "${KEEP_LAST_IMAGES}"; then
+        --keep-latest-n-images "${KEEP_LAST_IMAGES}"; then
         echo "Failed to delete old tags for ${image_name}" >&2
         rc=1
     fi
