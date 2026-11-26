@@ -114,6 +114,9 @@ class ForwarderBot(ircbot.SingleServerIRCBot):
             logging.info(f'{event.type} [{event.source} -> {event.target}]')
 
     def on_welcome(self, connection, event):
+        # Inform server we are a bot:
+        connection.mode(connection.get_nickname(), '+B')
+
         for channel in self.target_channels:
             connection.join(channel)
 
