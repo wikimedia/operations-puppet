@@ -17,11 +17,13 @@ ignore:
   - "[event][original]"
 testcases:
   - input:
+      # sshd_log.json
       - >
         {
           "rsyslog.timereported": "2021-02-12T17:06:58.670",
           "timestamp":"2021-02-12T17:06:58.670+0000",
           "session":"12345678",
+          "trace_id":"1795795238563-f440e9ba",
           "thread":"SSH git-upload-pack /mediawiki/extensions/IPInfo.git (user-name)",
           "user":"user-name",
           "account_id":"a/0000",
@@ -41,6 +43,7 @@ testcases:
           "objects_total":"-1",
           "bytes_total":"-1"
         }
+      # error_log.json
       - >
         {
           "@timestamp": "2021-02-12T17:35:04.423+0000",
@@ -67,6 +70,8 @@ testcases:
         normalized:
           message: "git-upload-pack./mediawiki/extensions/ipinfo.git"
         # "@timestamp": "2021-02-12T17:06:58.670Z"
+        trace:
+          id: '1795795238563-f440e9ba'
         process:
           thread:
             name: "SSH git-upload-pack /mediawiki/extensions/IPInfo.git (user-name)"
