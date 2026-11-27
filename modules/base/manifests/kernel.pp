@@ -99,6 +99,8 @@ class base::kernel(
             'orangefs',
             'squashfs',
             'udf',
+            'ntfs',
+            'ntfs3',
         ],
     }
 
