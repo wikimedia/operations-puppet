@@ -40,7 +40,7 @@ describe 'profile::wmcs::cloud_private_subnet' do
         },
       }) }
       let(:params) {{
-        'cloud_private_gw_t' => 'cloudsw-<%= $rack %>.private.codfw.wikimedia.cloud',
+        'gw_domain' => 'private.codfw.wikimedia.cloud',
         'vlan_mapping' => {
           'codfw' => {
             'b1' => 2151,

@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 class profile::wmcs::cloud_private_subnet (
     Stdlib::Fqdn                     $cloud_private_host = lookup('profile::wmcs::cloud_private_subnet::host'),
-    String[1]                        $cloud_private_gw_t = lookup('profile::wmcs::cloud_private_subnet::gw_template'),
+    Stdlib::Fqdn                     $gw_domain          = lookup('profile::wmcs::cloud_private_subnet::gw_domain'),
     Integer[1,32]                    $netmask_v4         = lookup('profile::wmcs::cloud_private_subnet::netmask_v4', {'default_value' => 24}),
     Integer[1,128]                   $netmask_v6         = lookup('profile::wmcs::cloud_private_subnet::netmask_v6', {'default_value' => 64}),
     Stdlib::IP::Address::V4::Cidr    $supernet_v4        = lookup('profile::wmcs::cloud_private_subnet::supernet_v4'),
@@ -47,7 +47,7 @@ class profile::wmcs::cloud_private_subnet (
         mtu => 9000,
     }
 
-    $cloud_private_gw = inline_epp($cloud_private_gw_t, { 'rack' => $rack })
+    $cloud_private_gw = "cloudsw-${rack}.${gw_domain}"
     $gw_address_v4 = dnsquery::a($cloud_private_gw)[0]
     $gw_address_v6 = dnsquery::aaaa($cloud_private_gw)[0]
 
