@@ -81,11 +81,11 @@ profile::mediawiki::mcrouter_wancache::shards:
       shard09:
         host: 10.192.30.9    # mc2064
       shard10:
-        host: 10.192.32.79   # mc2047
+        host: 10.192.36.22   # mc2065
       shard11:
-        host: 10.192.32.80   # mc2048
+        host: 10.192.36.23   # mc2066
       shard12:
-        host: 10.192.32.81   # mc2049
+        host: 10.192.43.19   # mc2067
       shard13:
         host: 10.192.32.82   # mc2050
       shard14:
