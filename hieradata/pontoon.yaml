@@ -85,3 +85,5 @@ profile::firewall::defs_from_etcd_nft: false
 profile::pki::multirootca::cfssl_httpd_cert: false
 
 profile::puppet::agent::use_srv_records: false
+
+profile::ssh::server::puppetserver_ca_host_certs: true
