@@ -161,6 +161,10 @@ class EchoBot(ib3_auth.SASL, SingleServerIRCBot):
 
     def on_welcome(self, c, e):
         print('Connected')
+
+        # Inform server we are a bot:
+        c.mode(c.get_nickname(), '+B')
+
         for chan in [self.chans]:
             c.join(chan)
 
