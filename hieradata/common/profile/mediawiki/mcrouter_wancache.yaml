@@ -93,13 +93,11 @@ profile::mediawiki::mcrouter_wancache::shards:
       shard15:
         host: 10.192.46.11   # mc2070
       shard16:
-        host: 10.192.48.177  # mc2053
+        host: 10.192.58.14   # mc2071
       shard17:
-        host: 10.192.48.178  # mc2054
+        host: 10.192.47.12   # mc2072
       shard18:
-        host: 10.192.0.205   # mc2055
-      shard19:
-        host: 10.192.9.12    # mc-misc2001.codfw.wmnet T440896
+        host: 10.192.52.13   # mc2073
 
   wikifunctions:
     eqiad:
