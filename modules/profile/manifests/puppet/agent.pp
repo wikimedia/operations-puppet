@@ -35,6 +35,7 @@ class profile::puppet::agent (
     Optional[Enum['chain', 'leaf', 'false']] $certificate_revocation = lookup('profile::puppet::agent::certificate_revocation'),
     Optional[String[1]]                $puppetserver_ca_cert   = lookup('profile::puppet::agent::puppetserver_ca_cert', {'default_value' => undef}),
     Boolean                            $include_legacy_facts   = lookup('profile::puppet::agent::include_legacy_facts', {'default_value' => true}),
+    Boolean                            $puppet8                = lookup('profile::puppet::agent::puppet8', {'default_value' => false}),
 ) {
     if debian::codename::eq('bullseye') {
     # Use the backported version
@@ -49,9 +50,12 @@ class profile::puppet::agent (
             packages  => ['ruby-sys-filesystem']
         }
     } elsif debian::codename::eq('trixie') {
-        # On trixie we initially use a forward port of the Puppet agent from Bookworm
-        # Later one, once the Puppet repo is fully compatible with Puppet 8, we'll
-        # switch to using the 8.10 client shipped in Trixie
+      # On trixie we initially used a forward port of the Puppet agent from Bookworm
+      # Now that Puppet repo is fully compatible with Puppet 8, we'll gradually
+      # switch to using the 8.10 client shipped in Trixie
+      if $puppet8 {
+        stdlib::ensure_packages('puppet-agent')
+      } else {
         # - Puppet 7 needs ruby-concurrent 1.1.x, but Trixie includes 1.3.5. Since no
         #   package we use needs ruby-concurrent, we're installing a forward port of
         #   ruby-concurrent from bookworm and configure apt to use it
@@ -65,6 +69,7 @@ class profile::puppet::agent (
             priority  => 1002,
             packages  => ['ruby-concurrent', 'ruby', 'libruby', 'puppet', 'puppet-agent']
         }
+      }
     } else { # bookworm
         # Add a priority on the debian repos as we have a forward port in wikimedia/main
         apt::pin { 'puppet':
