@@ -165,6 +165,7 @@ trafficserver_ram_cache_used_bytes_total:
 trafficserver_cache_span_online_total:
   documentation: Number of online spans.
   type: gauge
+  values:
   - labels: {}
     value: proxy.process.cache.span.online
 trafficserver_requests_incoming:
