@@ -25,25 +25,22 @@
 #   [*path*]        - Path at which to create the file.  Default: /etc/mysql/conf.d/${title}.cnf
 #   [*owner*]       - Owner of the file.  Default: root
 #   [*group*]       - Group owner of the file.  Default: root
-#   [*mode*]        - File mode.  Default: 0444
-#   [*template*]    - Template to use to render the file.  Default: mariadb/my.conf.cnf.erb
+#   [*mode*]        - File mode.  Default: 0440
 #   [*ensure*]      - Either 'present' or 'absent'.  Default: present.
 #
 define mariadb::config::file(
-    $settings,
-    $path     = "/etc/mysql/conf.d/${title}.cnf",
-    $owner    = 'root',
-    $group    = 'root',
-    $mode     = '0444',
-    $template = 'mariadb/my.conf.cnf.erb',
-    $ensure   = 'present',
-)
-{
+    Hash[String[1], Hash[String[1], Any]] $settings,
+    Stdlib::Unixpath                      $path     = "/etc/mysql/conf.d/${title}.cnf",
+    String[1]                             $owner    = 'root',
+    String[1]                             $group    = 'root',
+    Stdlib::Filemode                      $mode     = '0440',
+    Wmflib::Ensure                        $ensure   = 'present',
+) {
     file { $path:
         ensure  => $ensure,
         owner   => $owner,
         group   => $group,
         mode    => $mode,
-        content => template($template),
+        content => template('mariadb/my.conf.cnf.erb'),
     }
 }
