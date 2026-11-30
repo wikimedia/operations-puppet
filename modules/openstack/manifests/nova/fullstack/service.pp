@@ -77,11 +77,12 @@ class openstack::nova::fullstack::service(
     }
 
     file { '/usr/local/bin/nova-fullstack':
-        ensure  => 'present',
-        mode    => '0544',
-        owner   => 'root',
-        group   => 'root',
-        content => template('openstack/initscripts/nova-fullstack.erb'),
+        ensure    => 'present',
+        mode      => '0500',
+        owner     => 'root',
+        group     => 'root',
+        content   => template('openstack/initscripts/nova-fullstack.erb'),
+        show_diff => false,
     }
 
     systemd::service { 'nova-fullstack':
