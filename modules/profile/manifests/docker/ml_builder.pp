@@ -48,7 +48,7 @@ class profile::docker::ml_builder (
   }
 
   file { '/etc/production-images/config-ml.yaml':
-    ensure  => present,
+    ensure  => file,
     content => template('profile/docker/production-images-config-ml.yaml.erb'),
     owner   => 'root',
     group   => 'root',

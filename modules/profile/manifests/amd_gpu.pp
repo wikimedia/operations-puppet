@@ -49,7 +49,7 @@ class profile::amd_gpu (
             ensure => present,
         }
         file { '/usr/bin/amd-k8s-device-plugin.wrapper':
-          ensure => present,
+          ensure => file,
           owner  => 'root',
           group  => 'root',
           mode   => '0550',
