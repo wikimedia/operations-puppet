@@ -10,6 +10,7 @@ define profile::trafficserver::monitoring(
     Boolean                                   $acme_chief           = false,
     Boolean                                   $disable_config_check = false,
     String                                    $user                 = 'trafficserver',
+    Integer                                   $cache_spans          = 2,
 ){
     # This profile depends on some resources created by profile::monitoring
     include profile::monitoring
@@ -70,4 +71,20 @@ define profile::trafficserver::monitoring(
         checkname => 'check_trafficserver_config_status',
         require   => Class['trafficserver'],
     }
+
+    prometheus::alert::rule { 'UnexpectedATSCacheSpans':
+        alert_name  => 'UnexpectedATSCacheSpans',
+        team        => 'traffic',
+        description => 'Unexpected number of online cache spans',
+        summary     => 'Unexpected number of online cache spans',
+        severity    => 'critical',
+        expr        => "trafficserver_cache_span_online_total{layer='backend'} != ${cache_spans}",
+        for         => '5m',
+        runbook     => 'https://wikitech.wikimedia.org/wiki/Apache_Traffic_Server',
+        instance    => 'ops',
+        group       => 'traffic_ats',
+
+    }
+
+
 }
