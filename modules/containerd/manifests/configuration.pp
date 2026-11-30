@@ -37,8 +37,8 @@ class containerd::configuration (
     }
 
     if $registry_username and $registry_password {
-        # uses strict_encode64 since encode64 adds newlines?!
-        $registry_auth = inline_template("<%= require 'base64'; Base64.strict_encode64('${registry_username}:${registry_password}') -%>")
+        # uses strict encoding since the default adds newlines
+        $registry_auth = base64('encode', "${registry_username}:${registry_password}", 'strict')
     } else {
         $registry_auth = undef
     }
