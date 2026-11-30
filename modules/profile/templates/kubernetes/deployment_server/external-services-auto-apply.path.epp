@@ -1,0 +1,14 @@
+<%#- SPDX-License-Identifier: Apache-2.0 -%>
+<%- | String[1]        $cluster_name,
+      Stdlib::Unixpath $values_path,
+      String[1]        $service_unit,
+| -%>
+[Unit]
+Description=Watch the general values file of the <%= $cluster_name %> Kubernetes cluster
+
+[Path]
+PathChanged=<%= $values_path %>
+Unit=<%= $service_unit %>
+
+[Install]
+WantedBy=multi-user.target

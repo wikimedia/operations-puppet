@@ -1,0 +1,16 @@
+<%#- SPDX-License-Identifier: Apache-2.0 -%>
+<%- | String[1]        $cluster_name,
+      Stdlib::Unixpath $script_path,
+      Stdlib::Unixpath $values_path,
+| -%>
+[Unit]
+Description=Deploy additions to external-services in the <%= $cluster_name %> Kubernetes cluster
+Documentation=https://wikitech.wikimedia.org/wiki/External-services
+
+[Service]
+Type=oneshot
+# The SAL message of helmfile uses $USER, which systemd sets only when User= is set.
+User=root
+ExecStart=<%= $script_path %> --values-file <%= $values_path %> <%= $cluster_name %>
+# The script stops after 45 minutes, before systemd stops it during a helm upgrade.
+TimeoutStartSec=1h

@@ -13,6 +13,7 @@ kubernetes::clusters_defaults:
   master_port: 6443
   version: "1.31"
   imagecatalog: false
+  external_services_auto_apply: false
   ipv6dualstack: false
   infra_pod: docker-registry.discovery.wmnet/pause:3.6-1
   audit_policy: audit-policy-modify-pods.yaml

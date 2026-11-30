@@ -111,6 +111,12 @@
 # @param [Boolean] imagecatalog
 #   Enable imagecatalog scanning on this cluster.
 #
+# @param [Boolean] external_services_auto_apply
+#   When Puppet adds external services, instances, addresses or ports to the general values
+#   file of this cluster, deploy them automatically to the external-services release of
+#   admin_ng. Removals still need a manual deployment.
+#   See profile::kubernetes::deployment_server::external_services_auto_apply.
+#
 # @param [Optional[Array[String]] apparmor_profiles
 #   A list of apparmor profiles to populate in the cluster. The actual profiles
 #   will need to be placed in modules/profile/files/kubernetes/node/ and are
@@ -122,34 +128,35 @@
 #   Audit logging is disabled if this is not set.
 
 type K8s::ClusterConfig = Struct[{
-  'dc'                      => String[1],
-  'cluster_alias'           => Optional[String[1]],
-  'cluster_group'           => String[1],
-  'alertmanager_team'       => String[1],
-  'master'                  => Stdlib::Fqdn,
-  'master_port'             => Stdlib::Port,
-  'master_url'              => Stdlib::HTTPSUrl,
-  'version'                 => K8s::KubernetesVersion,
-  'pki_intermediate_base'   => Cfssl::Ca_name,
-  'pki_renew_seconds'       => Integer[1800],
-  'pki_sa_key'              => Optional[Cfssl::Key],
-  'control_plane_nodes'     => Array[Stdlib::Host, 1],
-  'cluster_dns'             => Array[Stdlib::IP::Address, 1],
-  'service_cluster_cidr'    => K8s::ClusterCIDR,
-  'cluster_cidr'            => Optional[K8s::ClusterCIDR],
-  'kube_proxy_detect_local' => Optional[K8s::KubeProxyDetectLocal],
-  'etcd_urls'               => Optional[Array[Stdlib::HTTPSUrl, 3]],
-  'service_node_port_range' => Array[Stdlib::Port, 2, 2],
-  'ipv6dualstack'           => Boolean,
-  'infra_pod'               => String[1],
-  'admission_configuration' => Optional[Array[Hash]],
-  'admission_plugins'       => K8s::AdmissionPlugins,
-  'cluster_nodes'           => Array[Stdlib::Host, 1, 511],
-  'calico_version'          => Calico::CalicoVersion,
+  'dc'                           => String[1],
+  'cluster_alias'                => Optional[String[1]],
+  'cluster_group'                => String[1],
+  'alertmanager_team'            => String[1],
+  'master'                       => Stdlib::Fqdn,
+  'master_port'                  => Stdlib::Port,
+  'master_url'                   => Stdlib::HTTPSUrl,
+  'version'                      => K8s::KubernetesVersion,
+  'pki_intermediate_base'        => Cfssl::Ca_name,
+  'pki_renew_seconds'            => Integer[1800],
+  'pki_sa_key'                   => Optional[Cfssl::Key],
+  'control_plane_nodes'          => Array[Stdlib::Host, 1],
+  'cluster_dns'                  => Array[Stdlib::IP::Address, 1],
+  'service_cluster_cidr'         => K8s::ClusterCIDR,
+  'cluster_cidr'                 => Optional[K8s::ClusterCIDR],
+  'kube_proxy_detect_local'      => Optional[K8s::KubeProxyDetectLocal],
+  'etcd_urls'                    => Optional[Array[Stdlib::HTTPSUrl, 3]],
+  'service_node_port_range'      => Array[Stdlib::Port, 2, 2],
+  'ipv6dualstack'                => Boolean,
+  'infra_pod'                    => String[1],
+  'admission_configuration'      => Optional[Array[Hash]],
+  'admission_plugins'            => K8s::AdmissionPlugins,
+  'cluster_nodes'                => Array[Stdlib::Host, 1, 511],
+  'calico_version'               => Calico::CalicoVersion,
   # TODO: istio_cni_version should have it's own type, validating available versions
-  'istio_cni_version'       => String[1],
-  'cni_config'              => Hash,
-  'imagecatalog'            => Boolean,
-  'apparmor_profiles'       => Optional[Array[String]],
-  'audit_policy'            => Optional[String],
+  'istio_cni_version'            => String[1],
+  'cni_config'                   => Hash,
+  'imagecatalog'                 => Boolean,
+  'external_services_auto_apply' => Boolean,
+  'apparmor_profiles'            => Optional[Array[String]],
+  'audit_policy'                 => Optional[String],
 }]
