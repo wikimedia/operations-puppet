@@ -7,7 +7,6 @@ access to attrs=sambaNTPassword
 	by dn="cn=admin,<%= @suffix %>" write
 	by dn="cn=radiusagent,ou=other,<%= @suffix %>" read
 	by anonymous auth
-	by self write
 	by * none
 
 # The userPassword by default can be changed
@@ -18,7 +17,6 @@ access to attrs=sambaNTPassword
 access to attrs=userPassword,shadowLastChange
 	by dn="cn=admin,<%= @suffix %>" write
 	by anonymous auth
-	by self write
 	by * none
 
 # Ensure read access to the base for things like
@@ -35,5 +33,4 @@ access to dn.base="" by * read
 # everyone can read everything else not already defined
 # in above rules and write self
 access to *
-	by self write
 	by * read
