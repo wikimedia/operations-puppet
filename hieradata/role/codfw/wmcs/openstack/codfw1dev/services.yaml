@@ -7,6 +7,8 @@ profile::openldap::read_only: false
 profile::openldap::certname: ldap-codfw1dev
 profile::openldap::storage_backend: hdb
 profile::openldap::sync_pass: none
+profile::openldap::firewall_src_sets: [PRODUCTION_NETWORKS, CLOUD_NETWORKS]
+
 profile::monitoring::notifications_enabled: false
 profile::admin::groups:
   - wmcs-roots

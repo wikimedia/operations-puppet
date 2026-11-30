@@ -12,7 +12,7 @@ class profile::openldap (
     $storage_backend = lookup('profile::openldap::storage_backend'),
     Array[OpenStack::ControlNode] $openstack_control_nodes = lookup('profile::openstack::eqiad1::openstack_control_nodes'),
     Integer             $size_limit = lookup('profile::openldap::size_limit'),
-    Array[String[1]]    $firewall_src_sets = lookup('profile::openldap::firewall_src_sets', {default_value => ['PRODUCTION_NETWORKS', 'CLOUD_NETWORKS']}),
+    Array[String[1]]    $firewall_src_sets = lookup('profile::openldap::firewall_src_sets'),
 ){
     # Certificate needs to be readable by slapd
     acme_chief::cert { $certname:

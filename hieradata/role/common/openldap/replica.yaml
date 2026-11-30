@@ -1,5 +1,6 @@
 profile::openldap::certname: ldap
 profile::openldap::storage_backend: hdb
+profile::openldap::firewall_src_sets: [PRODUCTION_NETWORKS, CLOUD_NETWORKS]
 
 profile::lvs::realserver::pools:
   ldap-ro:

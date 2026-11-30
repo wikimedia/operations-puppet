@@ -8,5 +8,6 @@ profile::openldap::mirror_mode: true
 profile::openldap::backup: true
 profile::openldap::read_only: false
 profile::openldap::size_limit: 4096
+profile::openldap::firewall_src_sets: [PRODUCTION_NETWORKS]
 
 profile::firewall::provider: nftables
