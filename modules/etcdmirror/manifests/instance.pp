@@ -56,7 +56,12 @@ define etcdmirror::instance(
 
     file { "/usr/local/sbin/reload-${prefix}":
         ensure  => present,
-        content => inline_template("#!/bin/bash\n/usr/bin/etcd-mirror --strip --reload --src-prefix ${src_path} --dst-prefix ${dst_path} ${src_ignore_keys_regex_flag} ${src} ${dst}"),
+        content => @("SCRIPT"),
+            #!/bin/bash
+            /usr/bin/etcd-mirror --strip --reload \
+                --src-prefix ${src_path} --dst-prefix ${dst_path} \
+                ${src_ignore_keys_regex_flag} ${src} ${dst}
+            | SCRIPT
         mode    => '0544',
         owner   => 'root',
         group   => 'root',
