@@ -317,6 +317,7 @@ profile::kubernetes::deployment_server::mediawiki::release::mw_deployments:
           deploy: false
         next:
           deploy: false
+          mw_flavour: "publish-85"
       mw_kind: "cli-image"
       mw_flavour: "publish-83"
       web_flavour: "webserver-bookworm"
