@@ -51,7 +51,7 @@ define bigtop::hadoop::worker::paths($basedir = $title) {
 
     # Assume that $dfs_data_path is two levels.  e.g. hdfs/dn
     # We need to manage the parent directory too.
-    $dfs_data_path_parent = inline_template("<%= File.dirname('${::bigtop::hadoop::dfs_data_path}') %>")
+    $dfs_data_path_parent = dirname($::bigtop::hadoop::dfs_data_path)
     # create DataNode directories
     file { ["${basedir}/${dfs_data_path_parent}", "${basedir}/${::bigtop::hadoop::dfs_data_path}"]:
         ensure  => 'directory',
