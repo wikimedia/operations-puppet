@@ -1,0 +1,26 @@
+# SPDX-License-Identifier: Apache-2.0
+# NOTE: This file is managed by Puppet.
+#
+# Launcher tiles of jupyter_app_launcher. Each tile opens a terminal that clones a new
+# conda environment. The terminal name comes from the title. Use only letters, digits
+# and spaces in the titles.
+- title: New conda analytics environment
+  description: >-
+    Opens a terminal that runs conda-analytics-clone. It makes a new conda environment
+    from conda-analytics, with Spark 3.1.
+  type: terminal
+  source: >-
+    conda-analytics-clone &&
+    echo 'JupyterLab shows the new environment as a kernel in a few minutes.'
+  icon: new_conda_environment.svg
+  catalog: Conda environments
+- title: New conda analytics next environment
+  description: >-
+    Opens a terminal that runs conda-analytics-next-clone. It makes a new conda environment
+    from conda-analytics-next, with Spark 3.5.
+  type: terminal
+  source: >-
+    conda-analytics-next-clone &&
+    echo 'JupyterLab shows the new environment as a kernel in a few minutes.'
+  icon: new_conda_environment.svg
+  catalog: Conda environments

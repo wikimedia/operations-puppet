@@ -15,8 +15,6 @@ import sys
 from jupyterhub.utils import maybe_future
 from traitlets import List, Unicode
 
-from wmf_spawner import CondaEnvSpawner
-
 c = get_config()  # noqa: F821
 
 # Defaults. The values in config.json override them.
@@ -35,7 +33,6 @@ config = {
     'template_path': '/etc/jupyterhub/templates',
     'singleuser_script': '/etc/jupyterhub/jupyterhub-singleuser.sh',
     'server_config_dir': '/etc/jupyterhub/server_config',
-    'terminal_bashrc': '/etc/jupyterhub/terminal_bashrc',
     'conda_kernel_launcher': '/etc/jupyterhub/conda_kernel_launcher.sh',
     # 'ldap' or 'dummy'. Use 'dummy' only for tests.
     'authenticator': 'ldap',
@@ -118,7 +115,7 @@ c.JupyterHub.allow_named_servers = False
 # Keep the single-user servers running when the hub restarts.
 c.JupyterHub.cleanup_servers = False
 
-# Creating a new conda environment at spawn time can take some time.
+# A busy host can take a long time to start a single-user server.
 c.Spawner.http_timeout = 120
 c.Spawner.start_timeout = 120
 
@@ -186,7 +183,6 @@ user_environment = {
     'JAVA_HOME': config['java_home'],
     'JUPYTER_ENV_PREFIX': jupyter_env_prefix,
     'JUPYTER_SERVER_CONFIG_DIR': config['server_config_dir'],
-    'JUPYTER_TERMINAL_BASHRC': config['terminal_bashrc'],
     'JUPYTER_CONDA_KERNEL_LAUNCHER': config['conda_kernel_launcher'],
     # nb_conda_kernels uses this conda to find the user environments.
     'CONDA_EXE': os.path.join(conda_base_env_prefix, 'bin', 'conda'),
@@ -202,22 +198,11 @@ if config.get('external_http_proxy_host'):
     # Make JVM processes use the proxy too.
     user_environment['JAVA_OPTS'] = '-Djava.net.useSystemProxies'
 
-c.JupyterHub.spawner_class = CondaEnvSpawner
-c.CondaEnvSpawner.environment = user_environment
-c.CondaEnvSpawner.default_url = '/lab'
-c.CondaEnvSpawner.singleuser_script = config['singleuser_script']
-
-# The hub runs conda as the user to list the conda environments of the user.
-c.CondaEnvSpawner.conda_cmd = [
-    'sudo', '--set-home', '-u', '{USERNAME}',
-    os.path.join(conda_base_env_prefix, 'condabin', 'conda'),
-]
-# Users cannot install packages into the base environments, so do not offer them.
-c.CondaEnvSpawner.hidden_env_prefixes = [
-    conda_base_env_prefix,
-    f'{conda_base_env_prefix}-next',
-    jupyter_env_prefix,
-]
+# Users choose a conda environment in JupyterLab, when they choose a kernel.
+c.JupyterHub.spawner_class = 'systemdspawner.SystemdSpawner'
+c.SystemdSpawner.environment = user_environment
+c.SystemdSpawner.default_url = '/lab'
+c.SystemdSpawner.cmd = [config['singleuser_script']]
 
 c.SystemdSpawner.slice = 'user.slice'
 

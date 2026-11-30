@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="16" viewBox="0 0 24 24">
+  <!-- SPDX-License-Identifier: Apache-2.0 -->
+  <!-- A grey plus sign. JupyterLab themes change the fill of jp-icon3 elements that have a
+       fill attribute, so the icon shows in light and dark themes. -->
+  <path class="jp-icon3" fill="#616161" d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z"/>
+</svg>

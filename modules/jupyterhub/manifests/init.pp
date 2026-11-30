@@ -28,8 +28,16 @@ class jupyterhub (
         ensure => present,
     }
 
-    file { [$base_path, $config_path, "${config_path}/server_config"]:
+    file { [$base_path, "${config_path}/server_config"]:
         ensure => directory,
+    }
+
+    # Remove the files that Puppet does not manage, for example files of earlier versions.
+    file { $config_path:
+        ensure  => directory,
+        recurse => true,
+        purge   => true,
+        force   => true,
     }
 
     # The hub database and the cookie secret are here.
@@ -51,22 +59,10 @@ class jupyterhub (
         mode   => '0444',
     }
 
-    # The spawner that lets users choose or create a conda environment.
-    file { "${config_path}/wmf_spawner.py":
-        source => 'puppet:///modules/jupyterhub/jupyter_analytics/wmf_spawner.py',
-        mode   => '0444',
-    }
-
     # The spawner runs this script to start the single-user server.
     file { "${config_path}/jupyterhub-singleuser.sh":
         source => 'puppet:///modules/jupyterhub/jupyter_analytics/jupyterhub-singleuser.sh',
         mode   => '0555',
-    }
-
-    # The launch script runs this to find the default kernel.
-    file { "${config_path}/default_kernel_name.py":
-        source => 'puppet:///modules/jupyterhub/jupyter_analytics/default_kernel_name.py',
-        mode   => '0444',
     }
 
     # Settings for the single-user servers. The launch script adds this directory
@@ -76,10 +72,13 @@ class jupyterhub (
         mode   => '0444',
     }
 
-    # JupyterLab terminals read this file at start.
-    file { "${config_path}/terminal_bashrc":
-        source => 'puppet:///modules/jupyterhub/jupyter_analytics/terminal_bashrc',
-        mode   => '0444',
+    # Launcher tiles that open a terminal and clone a new conda environment.
+    # The launch script puts this directory in JUPYTER_APP_LAUNCHER_PATH.
+    ['jp_app_launcher.yaml', 'new_conda_environment.svg'].each |$launcher_file| {
+        file { "${config_path}/server_config/${launcher_file}":
+            source => "puppet:///modules/jupyterhub/jupyter_analytics/${launcher_file}",
+            mode   => '0444',
+        }
     }
 
     # The conda kernels start with this script. It activates the conda environment.
@@ -97,7 +96,6 @@ class jupyterhub (
         'template_path'          => $template_path,
         'singleuser_script'      => "${config_path}/jupyterhub-singleuser.sh",
         'server_config_dir'      => "${config_path}/server_config",
-        'terminal_bashrc'        => "${config_path}/terminal_bashrc",
         'conda_kernel_launcher'  => "${config_path}/conda_kernel_launcher.sh",
     }
     $jupyterhub_config = stdlib::merge($default_config, $config)
@@ -131,7 +129,6 @@ class jupyterhub (
         restart   => true,
         subscribe => [
             File["${config_path}/jupyterhub_config.py"],
-            File["${config_path}/wmf_spawner.py"],
             File["${config_path}/config.json"],
             Exec['jupyterhub_cookie_secret_generate'],
         ],
