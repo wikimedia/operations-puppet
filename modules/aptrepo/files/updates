@@ -190,6 +190,19 @@ Architectures: amd64
 VerifyRelease: 9386B48A1A693C5C
 ListShellHook: grep-dctrl -e -S '^(amd-smi-lib|comgr|composablekernel-dev|half|hip-dev|hip-doc|hip-runtime-amd|hip-samples|hipblas|hipblas-common-dev|hipblas-dev|hipblaslt|hipblaslt-dev|hipcc|hipcub-dev|hipfft|hipfft-dev|hipify-clang|hiprand|hiprand-dev|hipsolver|hipsolver-dev|hipsparse|hipsparse-dev|hipsparselt|hipsparselt-dev|hiptensor|hiptensor-dev|hsa-amd-aqlprofile|hsa-rocr|hsa-rocr-dev|miopen-hip|miopen-hip-dev|openmp-extras-dev|openmp-extras-runtime|rccl|rccl-dev|rocalution|rocalution-dev|rocblas|rocblas-dev|rocfft|rocfft-dev|rocm-cmake|rocm-core|rocm-dbgapi|rocm-debug-agent|rocm-dev|rocm-device-libs|rocm-gdb|rocm-libs|rocm-llvm|rocm-opencl|rocm-opencl-dev|rocm-smi-lib|rocm-utils|rocminfo|rocprim-dev|rocprofiler|rocprofiler-dev|rocprofiler-plugins|rocprofiler-register|rocprofiler-sdk|rocprofiler-sdk-rocpd|rocprofiler-sdk-roctx|rocrand|rocrand-dev|rocsolver|rocsolver-dev|rocsparse|rocsparse-dev|rocthrust-dev|roctracer|roctracer-dev|rocwmma-dev)$' || [ $? -eq 1 ]
 
+# The -jammy suffix here is to make sure we can switch machines that are on
+# trixie or later to the Noble suite of the 7.2.4 library version when the time
+# comes. Jammy is only intended for bookworm hosts, and those will go away in
+# the midterm. For trixie hosts, use the 7.2.3 repo above.
+Name: amd-rocm724-jammy
+Method: http://repo.radeon.com/rocm/apt/7.2.4/
+Suite: jammy
+Components: main>thirdparty/amd-rocm724-jammy
+UDebComponents:
+Architectures: amd64
+VerifyRelease: 9386B48A1A693C5C
+ListShellHook: grep-dctrl -e -S '^(amd-smi-lib|comgr|composablekernel-dev|half|hip-dev|hip-doc|hip-runtime-amd|hip-samples|hipblas|hipblas-common-dev|hipblas-dev|hipblaslt|hipblaslt-dev|hipcc|hipcub-dev|hipfft|hipfft-dev|hipify-clang|hiprand|hiprand-dev|hipsolver|hipsolver-dev|hipsparse|hipsparse-dev|hipsparselt|hipsparselt-dev|hiptensor|hiptensor-dev|hsa-amd-aqlprofile|hsa-rocr|hsa-rocr-dev|miopen-hip|miopen-hip-dev|openmp-extras-dev|openmp-extras-runtime|rccl|rccl-dev|rocalution|rocalution-dev|rocblas|rocblas-dev|rocfft|rocfft-dev|rocm-cmake|rocm-core|rocm-dbgapi|rocm-debug-agent|rocm-dev|rocm-device-libs|rocm-gdb|rocm-libs|rocm-llvm|rocm-opencl|rocm-opencl-dev|rocm-smi-lib|rocm-utils|rocminfo|rocprim-dev|rocprofiler|rocprofiler-dev|rocprofiler-plugins|rocprofiler-register|rocprofiler-sdk|rocprofiler-sdk-rocpd|rocprofiler-sdk-roctx|rocrand|rocrand-dev|rocsolver|rocsolver-dev|rocsparse|rocsparse-dev|rocthrust-dev|roctracer|roctracer-dev|rocwmma-dev)$' || [ $? -eq 1 ]
+
 # From pacific we switch the ceph package source from croit.io to ceph.com. See #T326945 for more information.
 Name: thirdparty/ceph-pacific
 Method: https://download.ceph.com/debian-pacific
