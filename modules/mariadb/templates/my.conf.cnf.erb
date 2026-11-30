@@ -4,9 +4,9 @@
 [<%= section %>]
 <%   content.sort.each do |key, values|          -%>
 <%     [values].flatten.sort.each do |value|     -%>
-<%= value == false ? '#' : '' %><%= key -%><%=
+<%= (value == false || value == nil) ? '#' : '' %><%= key -%><%=
          case value
-         when true, false
+         when true, false, nil
            ' ='
          else
            " = #{value}"
