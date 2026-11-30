@@ -50,7 +50,7 @@ define mariadb::config::client(
         fail('mariadb::config::client needs at least one of user, pass, host, or port to be set.')
     }
 
-    $_show_diff = $show_diff.lest || { $pass != undef }
+    $_show_diff = $show_diff.lest || { $pass == undef }
 
     mariadb::config::file { "${title}-client":
         ensure    => $ensure,
