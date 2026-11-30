@@ -269,22 +269,6 @@ profile::acme_chief::certificates:
         authorized_hosts:
         - 'dborch1002.wikimedia.org'
 
-    canon_status_subdomains:
-        CN: 'status.wikipedia.org'
-        SNI:
-        - 'status.wikidata.org'
-        - 'status.wikifunctions.org'
-        - 'status.wikimedia.org'
-        - 'status.wikipedia.org'
-        - 'status.wikiquote.org'
-        - 'status.wikisource.org'
-        - 'status.wikiversity.org'
-        - 'status.wikivoyage.org'
-        - 'status.wiktionary.org'
-        challenge: dns-01
-        authorized_regexes:
-        - ^ncredir[0-9]{4,}\..*\.wmnet$
-
     unified:
         CN: '*.wikipedia.org'
         SNI:
