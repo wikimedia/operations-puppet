@@ -70,6 +70,7 @@ class profile::wmcs::novaproxy (
     include profile::mariadb::packages_client
     mariadb::config::client { 'webproxy':
         path => '/etc/my.cnf',
+        mode => '0440',
         host => $mariadb_host,
         port => 3306,
         user => $mariadb_username,

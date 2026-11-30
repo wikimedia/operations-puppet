@@ -9,6 +9,7 @@ class profile::wmcs::cloudinfra::mariadb_backup (
     include profile::mariadb::packages_client
     mariadb::config::client { 'backups':
         path => '/etc/my.cnf',
+        mode => '0440',
         host => $db_host,
         port => 3306,
         user => $db_username,
