@@ -22,6 +22,18 @@ profile::kafka::broker::acls:
 - "kafka acls --add --allow-principal User:ANONYMOUS --operation Create --operation IdempotentWrite --operation Describe --operation DescribeConfigs --cluster"
 - "kafka acls --add --allow-principal User:CN=kafka-configurator --operation Describe --operation DescribeConfigs --operation AlterConfigs --operation Alter --topic '*'"
 
+# kafka-configurator runs on this broker only, reporting what it would
+# change without changing it (dry_run)
+profile::kafka::configurator::runner_host: kafka-test1006.eqiad.wmnet
+profile::kafka::configurator::dry_run: true
+profile::kafka::configurator::topics:
+  # A misspelled leftover topic. 86400000 ms is the cluster's default
+  # retention (log_retention_hours below), so applying this changes
+  # nothing in practice
+  eqiad.mediawiki.page_conten_change.v1:
+    config:
+      retention.ms: '86400000'
+
 profile::kafka::broker::log_retention_hours: 24
 
 profile::kafka::broker::monitoring_enabled: true
