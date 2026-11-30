@@ -181,9 +181,9 @@ c.PosixGroupAuthenticator.allowed_posix_groups = config['allowed_posix_groups']
 # == Spawner ==
 
 # The single-user servers, kernels and terminals get these environment variables.
+# Do not set CONDA_BASE_ENV_PREFIX. The conda-analytics-next scripts also read it.
 user_environment = {
     'JAVA_HOME': config['java_home'],
-    'CONDA_BASE_ENV_PREFIX': conda_base_env_prefix,
     'JUPYTER_ENV_PREFIX': jupyter_env_prefix,
     'JUPYTER_SERVER_CONFIG_DIR': config['server_config_dir'],
     'JUPYTER_TERMINAL_BASHRC': config['terminal_bashrc'],
