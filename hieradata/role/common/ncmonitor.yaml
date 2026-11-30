@@ -23,6 +23,15 @@ profile::ncmonitor::markmonitor_ignored_domains:
   - "pywikibot.org"
   - "pywikipedia.org"
   - "sharecricketinfo.io"
+  - 'status.wikidata.org'
+  - 'status.wikifunctions.org'
+  - 'status.wikimedia.org'
+  - 'status.wikipedia.org'
+  - 'status.wikiquote.org'
+  - 'status.wikisource.org'
+  - 'status.wikiversity.org'
+  - 'status.wikivoyage.org'
+  - 'status.wiktionary.org'
   - "wikimedia-dns.org"
   - "wikimedia.cloud"
   - "wikimedia.social"
