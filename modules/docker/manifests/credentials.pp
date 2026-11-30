@@ -28,8 +28,8 @@ define docker::credentials(
             mode   => $dirmode,
         }
     }
-    # uses strict_encode64 since encode64 adds newlines?!
-    $docker_auth = inline_template("<%= require 'base64'; Base64.strict_encode64('${registry_username}:${registry_password}') -%>")
+    # uses strict encoding since the default adds newlines
+    $docker_auth = base64('encode', "${registry_username}:${registry_password}", 'strict')
     $docker_config = {
         'auths' => {
             "https://${registry}" => {
