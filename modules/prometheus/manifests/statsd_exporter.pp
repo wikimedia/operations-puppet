@@ -81,17 +81,22 @@ class prometheus::statsd_exporter (
         notify  => Service['prometheus-statsd-exporter'],
     }
 
+    $relay_arg = $relay_address ? {
+        ''      => '',
+        default => "--statsd.relay-address=${relay_address}",
+    }
+
     file { '/etc/default/prometheus-statsd-exporter':
         ensure  => present,
         mode    => '0444',
         owner   => 'root',
         group   => 'root',
-        content => inline_template(join(['ARGS="',
-            '--statsd.mapping-config=<%= @config %>',
-            '<% if not @relay_address.empty? %>--statsd.relay-address=<%= @relay_address %><% end %>',
-            '--web.listen-address=<%= @listen_address %>',
-            '<%= @arguments %>',
-        '"'], ' ')),
+        content => join(['ARGS="',
+            "--statsd.mapping-config=${config}",
+            $relay_arg,
+            "--web.listen-address=${listen_address}",
+            $arguments,
+        '"'], ' '),
         notify  => Service['prometheus-statsd-exporter'],
     }
 
