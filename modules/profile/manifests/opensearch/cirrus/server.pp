@@ -26,8 +26,7 @@ class profile::opensearch::cirrus::server(
         class { 'cpufrequtils': }
     }
 
-    # Also brings in ::profile::opensearch::server
-    include ::profile::opensearch::monitoring::base_checks
+    include ::profile::opensearch::server
 
     # Ship the on-disk JSON server logs to the logging pipeline (T324335).
     # The logs are single-line ECS events, produced by EcsLayout (T401933).
