@@ -241,11 +241,9 @@ profile::kubernetes::deployment_server::mediawiki::release::mw_deployments:
         main: {}
         canary:
           stage: "canaries"
-        next:
-          mw_flavour: "publish-85"
-        migration:
-          mw_flavour: "publish-85"
-      mw_flavour: "publish-83"
+        next: {}
+        migration: {}
+      mw_flavour: "publish-85"
       web_flavour: "webserver-bookworm"
     - namespace: mw-api-int
       scope: train
@@ -253,9 +251,8 @@ profile::kubernetes::deployment_server::mediawiki::release::mw_deployments:
         main: {}
         canary:
           stage: "canaries"
-        migration:
-          mw_flavour: "publish-85"
-      mw_flavour: "publish-83"
+        migration: {}
+      mw_flavour: "publish-85"
       web_flavour: "webserver-bookworm"
     - namespace: mw-api-ext
       scope: train
@@ -263,11 +260,9 @@ profile::kubernetes::deployment_server::mediawiki::release::mw_deployments:
         main: {}
         canary:
           stage: "canaries"
-        next:
-          mw_flavour: "publish-85"
-        migration:
-          mw_flavour: "publish-85"
-      mw_flavour: "publish-83"
+        next: {}
+        migration: {}
+      mw_flavour: "publish-85"
       web_flavour: "webserver-bookworm"
     - namespace: mw-jobrunner
       scope: train
