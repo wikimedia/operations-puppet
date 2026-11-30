@@ -11,6 +11,6 @@ Documentation=https://wikitech.wikimedia.org/wiki/External-services
 Type=oneshot
 # The SAL message of helmfile uses $USER, which systemd sets only when User= is set.
 User=root
-ExecStart=<%= $script_path %> --values-file <%= $values_path %> <%= $cluster_name %>
+ExecStart=<%= $script_path %> --auto --values-file <%= $values_path %> <%= $cluster_name %>
 # The script stops after 45 minutes, before systemd stops it during a helm upgrade.
 TimeoutStartSec=1h

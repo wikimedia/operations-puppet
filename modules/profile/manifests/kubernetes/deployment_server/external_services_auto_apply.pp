@@ -1,8 +1,10 @@
 # SPDX-License-Identifier: Apache-2.0
-# @summary When Puppet adds external services, instances, addresses or ports to the general
-#   values file of a Kubernetes cluster, deploy them to the external-services release of admin_ng.
-#   Removals stay manual. A cluster opts in with external_services_auto_apply in kubernetes::clusters.
-# @param deployment_server The FQDN of the active deployment server. Only this host deploys.
+# @summary Install external-services-apply, which deploys the changes in the general values file
+#   of a Kubernetes cluster to the external-services release of admin_ng. For a cluster that sets
+#   external_services_auto_apply in kubernetes::clusters, deploy the additions automatically when
+#   Puppet changes the file. Removals stay manual.
+# @param deployment_server The FQDN of the active deployment server. Only this host deploys
+#   automatically.
 # @param general_dir The directory that contains the general values files of the clusters.
 class profile::kubernetes::deployment_server::external_services_auto_apply (
     Stdlib::Fqdn     $deployment_server = lookup('deployment_server'),
