@@ -10,6 +10,8 @@ class codesearch(
     String[1] $frontend_image = 'codesearch-frontend',
     String[1] $hound_image = 'docker-registry.wikimedia.org/wikimedia/labs-codesearch:hound',
     Enum['latest', 'present'] $clone_ensure = 'latest',
+    # run the scripts from this module instead of a labs/codesearch checkout
+    Boolean $scripts_from_puppet = false,
     Stdlib::Port $frontend_port = 80,
     Optional[Stdlib::HTTPSUrl] $hound_base_public = undef,
     Boolean $wmf_only = false,
@@ -24,6 +26,10 @@ class codesearch(
     # labs/codesearch hardcodes both (write_config.py, app.py)
     $hound_dir  = '/srv/hound'
     $clone_dir  = '/srv/codesearch'
+    $scripts_dir = $scripts_from_puppet ? {
+        true    => '/usr/local/lib/codesearch',
+        default => $clone_dir,
+    }
     # only index repos hosted by Wikimedia, no external code hosts
     $write_config_args = $wmf_only ? {
         true    => '--restart --wmf-only',
@@ -65,12 +71,36 @@ class codesearch(
         mode   => '0755',
     }
 
-    git::clone {'labs/codesearch':
-        ensure    => $clone_ensure,
-        directory => $clone_dir,
-        branch    => 'master',
-        owner     => 'codesearch',
-        group     => 'codesearch',
+    if $scripts_from_puppet {
+        file { $scripts_dir:
+            ensure => directory,
+            owner  => 'root',
+            group  => 'root',
+            mode   => '0755',
+        }
+
+        $scripts = ['app.py', 'wait.py', 'write_config.py']
+        $scripts.each |String $script| {
+            file { "${scripts_dir}/${script}":
+                ensure => file,
+                owner  => 'root',
+                group  => 'root',
+                mode   => '0555',
+                source => "puppet:///modules/codesearch/scripts/${script}",
+            }
+        }
+        $scripts_require = $scripts.map |String $script| { File["${scripts_dir}/${script}"] }
+
+        File["${scripts_dir}/app.py"] ~> Systemd::Service['hound_proxy']
+    } else {
+        git::clone {'labs/codesearch':
+            ensure    => $clone_ensure,
+            directory => $clone_dir,
+            branch    => 'master',
+            owner     => 'codesearch',
+            group     => 'codesearch',
+        }
+        $scripts_require = [Git::Clone['labs/codesearch']]
     }
 
     # only the clones from the external hosts go through the proxy
@@ -83,16 +113,14 @@ class codesearch(
 
     systemd::timer::job { 'codesearch-write-config':
         description => 'Generate hound configuration files',
-        command     => "${clone_dir}/write_config.py ${write_config_args}",
+        command     => "${scripts_dir}/write_config.py ${write_config_args}",
         user        => 'root',
         environment => $write_config_env,
         interval    => {
             'start'    => 'OnCalendar',
             'interval' => '*-*-* 06:00:00',  # Every day before Europe wakes up
         },
-        require     => [
-            Git::Clone['labs/codesearch'],
-        ],
+        require     => $scripts_require,
     }
 
     # On a new host, generate the hound configs once right away instead of
@@ -142,8 +170,7 @@ class codesearch(
         content   => template('codesearch/initscripts/hound_proxy.service.erb'),
         restart   => true,
         subscribe => File['/etc/codesearch_ports.json'],
-        require   => [
-            Git::Clone['labs/codesearch'],
+        require   => $scripts_require + [
             Package['gunicorn'],
             File['/etc/codesearch_ports.json'],
         ]
@@ -152,8 +179,7 @@ class codesearch(
     systemd::service { 'codesearch-frontend':
         ensure  => present,
         content => template('codesearch/initscripts/codesearch-frontend.service.erb'),
-        require => [
-            Git::Clone['labs/codesearch'],
+        require => $scripts_require + [
             Package['docker.io'],
         ]
     }

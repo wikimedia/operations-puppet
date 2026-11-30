@@ -10,7 +10,7 @@ TimeoutStartSec=0
 Environment="HOUND_NAME=<%= @name %>"
 ExecStartPre=-/usr/bin/docker kill hound-<%= @name %>
 ExecStartPre=-/usr/bin/docker rm -f hound-<%= @name %>
-ExecStartPre=<%= @clone_dir %>/wait.py
+ExecStartPre=<%= @scripts_dir %>/wait.py
 ExecStart=/usr/bin/docker run -p <%= @port %>:6080 --name hound-<%= @name %> \
     --init \
     --user=root \

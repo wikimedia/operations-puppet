@@ -8,7 +8,7 @@ PIDFile=/run/gunicorn/pid
 User=www-data
 Group=www-data
 RuntimeDirectory=gunicorn
-WorkingDirectory=<%= @clone_dir %>
+WorkingDirectory=<%= @scripts_dir %>
 # NOTE: codesearch-backend.wmcloud.org is a public proxy to this Hound proxy on port 3002
 ExecStart=/usr/bin/gunicorn3 --pid /run/gunicorn/pid   \
           -w 4 -b 0.0.0.0:3002 app:app

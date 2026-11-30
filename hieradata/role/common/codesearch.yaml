@@ -41,10 +41,10 @@ profile::codesearch::lock_file_min_age: 60
 # :hound, a new image should only reach production with a change here.
 profile::codesearch::frontend_image: 'docker-registry.wikimedia.org/wikimedia/labs-codesearch:2026-10-27-235520-frontend'
 profile::codesearch::hound_image: 'docker-registry.wikimedia.org/wikimedia/labs-codesearch:2026-10-15-171714-hound'
-# Don't pull labs/codesearch on every puppet run: write_config.py runs as
-# root from this checkout. Update it on purpose, as the codesearch user:
-# git -C /srv/codesearch pull --ff-only
-profile::codesearch::clone_ensure: 'present'
+# app.py, wait.py and write_config.py come from modules/codesearch/files/scripts,
+# not from a labs/codesearch checkout: code changes reach production only via
+# this repo. write_config.py runs as root.
+profile::codesearch::scripts_from_puppet: true
 profile::codesearch::frontend_port: 8080
 profile::codesearch::hound_base_public: 'https://codesearch-backend.wikimedia.org'
 # shown on every page while codesearch.wikimedia.org is not the main
