@@ -63,3 +63,12 @@ rules:
     valueFactor: 0.001
     labels:
       catalog: "$1"
+  # Resource groups with "jmxExport": true in resource-groups.json. Presto
+  # creates a group when the first query goes to it, so a group has no
+  # metrics until then.
+  - pattern: "com.facebook.presto.execution.resourceGroups<type=InternalResourceGroup, name=(.*)><>(RunningQueries|QueuedQueries|WaitingQueuedQueries|HardConcurrencyLimit|MaxQueuedQueries): (.*)"
+    name: "presto_resourcegroup_$2"
+    help: "Presto: resource group $2"
+    type: GAUGE
+    labels:
+      resource_group: "$1"

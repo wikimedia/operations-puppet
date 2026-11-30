@@ -3,10 +3,13 @@
 <%#- PrestoDB's file resource group manager reads the rootGroups and the -%>
 <%#- selectors from this single file (named by 'resource-groups.config-file'). -%>
 <%#- There is no separate selector-file property. -%>
+<%#- jmxExport makes Presto export the running and queued query counts of -%>
+<%#- a group as a JMX MBean. The Prometheus JMX exporter collects them. -%>
 {
   "rootGroups": [
     {
       "name": "global",
+      "jmxExport": true,
       "softMemoryLimit": "<%= @resource_config['glob_mem_limit'] %>",
       "hardConcurrencyLimit": <%= @resource_config['glob_concur_limit'] %>,
       "maxQueued": <%= @resource_config['glob_max_queued'] %>,
@@ -14,6 +17,7 @@
       "subGroups": [
         {
           "name": "superset",
+          "jmxExport": true,
           "softMemoryLimit": "<%= @resource_config['ss_mem_limit'] %>",
           "hardConcurrencyLimit": <%= @resource_config['ss_concur_limit'] %>,
           "maxQueued": <%= @resource_config['ss_max_queued'] %>,
@@ -22,6 +26,7 @@
           "subGroups": [
             {
               "name": "dashboards",
+              "jmxExport": true,
               "softMemoryLimit": "<%= @resource_config['ss_dash_mem_limit'] %>",
               "hardConcurrencyLimit": <%= @resource_config['ss_dash_concur_limit'] %>,
               "maxQueued": <%= @resource_config['ss_dash_max_queued'] %>,
@@ -32,6 +37,7 @@
             },
             {
               "name": "sqllab",
+              "jmxExport": true,
               "softMemoryLimit": "<%= @resource_config['ss_sqllab_mem_limit'] %>",
               "hardConcurrencyLimit": <%= @resource_config['ss_sqllab_concur_limit'] %>,
               "maxQueued": <%= @resource_config['ss_sqllab_max_queued'] %>,
@@ -44,6 +50,7 @@
         },
         {
           "name": "growthbook",
+          "jmxExport": true,
           "softMemoryLimit": "<%= @resource_config['gb_mem_limit'] %>",
           "hardConcurrencyLimit": <%= @resource_config['gb_concur_limit'] %>,
           "maxQueued": <%= @resource_config['gb_max_queued'] %>,
@@ -54,6 +61,7 @@
         },
         {
           "name": "standard",
+          "jmxExport": true,
           "softMemoryLimit": "<%= @resource_config['std_mem_limit'] %>",
           "hardConcurrencyLimit": <%= @resource_config['std_concur_limit'] %>,
           "maxQueued": <%= @resource_config['std_max_queued'] %>,
