@@ -6,6 +6,11 @@ https://wikimedia.org:
   assert_status: 301
   assert_headers:
       Location: https://research.wikimedia.org/
+# T446322
+- path: /research/
+  assert_status: 301
+  assert_headers:
+    Location: https://research.wikimedia.org/
 - path: /stopsurveillance
   assert_status: 301
   assert_headers:
@@ -13,6 +18,11 @@ https://wikimedia.org:
 - path: /.well-known/assetlinks.json
   assert_status: 200
   assert_body_contains: delegate_permission
+# Forward bare wikimedia.org to www.wikimedia.org
+- path: /nonexistent
+  assert_status: 302
+  assert_headers:
+    Location: https://www.wikimedia.org/nonexistent
 
 # Url shortener
 https://w.wiki:
