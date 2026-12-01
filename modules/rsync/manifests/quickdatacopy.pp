@@ -35,6 +35,10 @@
 #
 # [*progress*] If $progress is true, show progress during transfer
 #
+# [*inplace*] If $inplace is true, update destination files in place (--inplace)
+#             instead of writing a full temporary copy of each changed file.
+#             Saves writes for large files that change in a few blocks only.
+#
 # [*server_uses_stunnel*] For TLS-wrapping rsync.
 #
 # [*auto_interval*] If $auto_sync is true, the interval to sync at. Defaults to every 10 minutes. See
@@ -57,6 +61,7 @@ define rsync::quickdatacopy(
   Boolean $server_uses_stunnel = false,
   Optional[String] $chown = undef,
   Optional[Boolean] $progress = false,
+  Boolean $inplace = false,
   Variant[
       Systemd::Timer::Schedule,
       Array[Systemd::Timer::Schedule, 1]] $auto_interval = {'start' => 'OnCalendar', 'interval' => '*-*-* *:00/10:00'}, # every 10 min
@@ -114,6 +119,10 @@ define rsync::quickdatacopy(
           true    => '--progress',
           default => ''
       }
+      $_inplace = $inplace ? {
+          true    => '--inplace ',
+          default => ''
+      }
 
       $is_dest_host = $facts['networking']['fqdn'] in $dest_hosts
 
@@ -132,7 +141,7 @@ define rsync::quickdatacopy(
           }
           $quickdatacopy = @("SCRIPT")
           #!/bin/sh
-          /usr/bin/rsync ${_rsh}${_delete}-a ${_bwlimit} ${_chown} ${_progress} ${_exclude}rsync://${source_host}/${title} ${module_path}/
+          /usr/bin/rsync ${_rsh}${_delete}-a ${_bwlimit} ${_chown} ${_progress} ${_inplace}${_exclude}rsync://${source_host}/${title} ${module_path}/
           | SCRIPT
 
           file { "/usr/local/sbin/sync-${title}":
