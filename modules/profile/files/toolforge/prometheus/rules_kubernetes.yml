@@ -35,6 +35,6 @@ groups:
         )
     # Requests and limits per node, from the pod rules above.
     - record: kubernetes:node:resource_requests:sum
-      expr: sum by (node, resource) (namespace_pod:resource_requests:sum)
+      expr: sum by (node, resource) (kubernetes:namespace_pod:resource_requests:sum)
     - record: kubernetes:node:resource_limits:sum
-      expr: sum by (node, resource) (namespace_pod:resource_limits:sum)
+      expr: sum by (node, resource) (kubernetes:namespace_pod:resource_limits:sum)
