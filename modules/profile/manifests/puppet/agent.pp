@@ -84,6 +84,13 @@ class profile::puppet::agent (
         package { ['ruby-sorted-set', 'ruby-rbtree']:
           ensure => 'absent',
         }
+
+        # Until Puppet 7 we installed the Hiera 3 package from Debian (src:hiera)
+        # Starting with Puppet 8 we use the built-in Hiera support, following what
+        # Debian did (https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=892908)
+        package { ['hiera']:
+          ensure => 'absent',
+        }
       } else {
         # - Puppet 7 needs ruby-concurrent 1.1.x, but Trixie includes 1.3.5. Since no
         #   package we use needs ruby-concurrent, we're installing a forward port of
