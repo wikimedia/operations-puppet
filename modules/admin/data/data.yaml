@@ -219,7 +219,7 @@ groups:
               tgr, ejegg, catrope,
               joal, rsilvola, caro,
               mforns, dcausse,
-              addshore,
+              addshore, fsesini,
               pmiazga, jdrewniak, sbisson, jforrester, mbsantos,
               aaron, sbassett, tarrow, lucaswerkmeister-wmde,
               wmde-fisch, mvolz, cparle,
@@ -7549,6 +7549,14 @@ users:
     krb: present
     ssh_keys:
     - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIF9VbKS/IegBFxgQpRSmtgGkHKgF0k3qkPNRdQVNzWR5AAAABHNzaDo= yubikey-primary
+  fsesini:
+    ensure: present
+    realname: Florencia Sesini
+    email: fsesini@wikimedia.org
+    uid: 103731
+    gid: 500
+    ssh_keys:
+    - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIMfz7XHXTRKhSwelS4K/LkEwEald5gYXGb1a/BGjDlAIAAAABHNzaDo= yubikey
 
 ldap_only_users:
   adavenport:
@@ -8524,10 +8532,6 @@ ldap_only_users:
     ensure: present
     realname: Anton Kokh
     email: anton.kokh@wikimedia.de
-  fsesini:
-    ensure: present
-    realname: Florencia Sesini
-    email: fsesini@wikimedia.org
   aoditdp:
     ensure: present
     realname: Astuthi Odit
