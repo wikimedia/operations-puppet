@@ -1855,7 +1855,8 @@ users:
     gid: 500
     name: ebernhardson
     realname: Erik Bernhardson
-    ssh_keys: []
+    ssh_keys:
+      - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIPR4fZ2Y4GLMQwQMktgE332vH4TjEdESCLAMqHg+oXjPAAAABHNzaDo= yubikey
     uid: 3088
     email: ebernhardson@wikimedia.org
     krb: present
@@ -3728,7 +3729,8 @@ users:
     gid: 500
     name: samwilson
     realname: Sam Wilson
-    ssh_keys: []
+    ssh_keys:
+      - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAINxf7QRKjhk2kLRfN1ppQI9bPkwtobO5oUmoL67Mv2fiAAAABHNzaDo= yubikey1
     uid: 3205
     email: swilson@wikimedia.org
   mepps:
@@ -6754,7 +6756,8 @@ users:
     email: osleger@wikimedia.org
     uid: 49599
     gid: 500
-    ssh_keys: []
+    ssh_keys:
+      - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIIdS9qmo/LEyHHeKc1NQhSLVlCxsjsLn0iaIwVrlDpoYAAAABHNzaDo=
   dimakoushha:
     ensure: absent
     realname: Dima Koushha
