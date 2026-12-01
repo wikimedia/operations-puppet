@@ -49,8 +49,14 @@ class profile::hcaptcha::proxy (
 
     # Allow each subdomain of known Wikimedia domains to embed iframes from the hcaptcha proxy.
     # wikisource.org is added explicitly: it serves an editable wiki at the bare domain, which the
-    # wildcard does not match.
-    $csp_origins = ['https://wikisource.org', $wikimedia_domains.map |$domain| { "https://*.${domain}" }].flatten.join(' ')
+    # wildcard does not match. Toolforge tools that show the widget on their own pages, with the
+    # Toolforge SiteKey, are added one by one.
+    $csp_origins = [
+        'https://wikisource.org',
+        'https://lexeme-forms.toolforge.org',
+        'https://swviewer.toolforge.org',
+        $wikimedia_domains.map |$domain| { "https://*.${domain}" },
+    ].flatten.join(' ')
 
     $ssl_paths = profile::pki::get_cert('discovery2026', $proxy_domain, {
         'owner'           => 'root',
