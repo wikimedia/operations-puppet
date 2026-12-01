@@ -4,22 +4,17 @@ profile::admin::groups:
 profile::memcached::version: 'present'
 profile::memcached::growth_factor: 1.15
 profile::memcached::min_slab_size: 48
-profile::memcached::size: 109568  # multiple of 1024
-
+profile::memcached::size: 248832  # multiple of 1024
 profile::memcached::memcached_user: 'memcache'
 profile::memcached::threads: 28
 profile::memcached::enable_tls: true
 profile::memcached::performance_cpu_governor: true
 profile::memcached::notls_port: 11211
 profile::memcached::port: 11214
-# Extstore experiment T352885
-profile::memcached::extstore_ensure: present
+profile::memcached::extstore_ensure: absent
 profile::memcached::extstore_size: 128
-profile::memcached::extstore_path: /srv/memcached
 profile::memcached::extended_options:
   - "modern"
-  - "ext_item_size=280"
-  - "ext_threads=2"
 profile::memcached::firewall_src_sets:
   - DOMAIN_NETWORKS
 profile::contacts::role_contacts: ['ServiceOps']

@@ -4,9 +4,9 @@ profile::admin::groups:
 profile::memcached::version: 'present'
 profile::memcached::growth_factor: 1.15
 profile::memcached::min_slab_size: 48
-profile::memcached::size: 240640
 profile::memcached::extended_options:
   - 'modern'
+profile::memcached::size: 248832  # multiple of 1024
 profile::memcached::memcached_user: 'memcache'
 profile::memcached::threads: 28
 profile::memcached::performance_cpu_governor: true
