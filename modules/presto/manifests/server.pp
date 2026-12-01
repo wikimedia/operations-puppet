@@ -48,6 +48,19 @@
 # [*join_spill_enabled*]
 #   Fine-tune memory spills for JOIN statements
 #
+# [*system_access_control_rules*]
+#   Rules for the file-based system access control (catalogs, principals,
+#   schemas). If set, render access-control.properties and the rules into
+#   /etc/presto/system-rules.json. Only the coordinator enforces system access
+#   control, so set this on coordinators only. Default: undef (allow-all).
+#
+# [*access_control_rules*]
+#   Hash of rule set names to connector access control rules. Each entry is
+#   rendered into /etc/presto/<name>-rules.json. A catalog uses a rule set
+#   with 'security.config-file' in its properties. The connector reads this
+#   file when it starts on each node, so set this on coordinators and workers.
+#   Default: {}
+#
 class presto::server (
     Boolean $enabled                    = true,
     Hash    $config_properties          = {},
@@ -61,6 +74,8 @@ class presto::server (
     Hash    $resource_config            = {},
     Boolean $spill_enabled              = false,
     Boolean $join_spill_enabled         = false,
+    Optional[Hash] $system_access_control_rules = undef,
+    Hash[String, Hash] $access_control_rules    = {},
 ) {
     if defined(Class['presto::client']) {
         fail('Class presto::client and presto::server should not be included on the same node; presto::server will include the presto-cli package itself.')
@@ -136,6 +151,37 @@ class presto::server (
         }
         file { '/etc/presto/resource-groups.json':
             content => template('presto/resource-groups.json.erb'),
+        }
+    }
+
+    # Without access-control.properties the system access control is
+    # allow-all. Any authenticated client can then set any user name.
+    if $system_access_control_rules {
+        presto::properties { 'access-control':
+            properties => {
+                'access-control.name'  => 'file',
+                'security.config-file' => '/etc/presto/system-rules.json',
+            },
+        }
+        file { '/etc/presto/system-rules.json':
+            content => $system_access_control_rules.stdlib::to_json_pretty,
+            owner   => 'presto',
+            group   => 'presto',
+            mode    => '0444',
+            require => Package['presto-server'],
+        }
+    }
+
+    # Connector access control rules. Catalogs refer to these files with
+    # 'security.config-file'. The service must not start before they exist.
+    $access_control_rules.each |String $rules_name, Hash $rules| {
+        file { "/etc/presto/${rules_name}-rules.json":
+            content => $rules.stdlib::to_json_pretty,
+            owner   => 'presto',
+            group   => 'presto',
+            mode    => '0444',
+            require => Package['presto-server'],
+            before  => Service['presto-server'],
         }
     }
 
@@ -245,13 +291,21 @@ class presto::server (
         Rsyslog::Conf['presto-server'],
         Systemd::Override['presto-umask'],
     ]
-    $service_require = $resource_groups_enabled ? {
-        true    => $base_service_require + [
+    $resource_groups_require = $resource_groups_enabled ? {
+        true    => [
             Presto::Properties['resource-groups'],
             File['/etc/presto/resource-groups.json'],
         ],
-        default => $base_service_require,
+        default => [],
     }
+    $system_access_control_require = $system_access_control_rules ? {
+        undef   => [],
+        default => [
+            Presto::Properties['access-control'],
+            File['/etc/presto/system-rules.json'],
+        ],
+    }
+    $service_require = $base_service_require + $resource_groups_require + $system_access_control_require
 
     # Start the Presto server.
     # Presto will not auto restart on config changes.

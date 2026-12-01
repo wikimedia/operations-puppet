@@ -42,6 +42,16 @@
 # [*join_spill_enabled*]
 #   Fine-tune spills for JOIN statements
 #
+# [*system_access_control_rules*]
+#   Rules for the file-based system access control, rendered into
+#   /etc/presto/system-rules.json. Set this on coordinators only.
+#   Default: undef (allow-all)
+#
+# [*access_control_rules*]
+#   Hash of rule set names to connector access control rules, rendered into
+#   /etc/presto/<name>-rules.json. Catalogs use them with 'security.config-file'.
+#   Set this on coordinators and workers. Default: {}
+#
 # [*log_properties*]
 #   Specific log.properties settings.
 #
@@ -83,6 +93,8 @@ class profile::presto::server (
     Boolean       $spill_enabled             = lookup('profile::presto::server::spill_enabled', { 'default_value' => false }),
     Boolean       $join_spill_enabled        = lookup('profile::presto::server::join_spill_enabled', { 'default_value' => false }),
     Hash          $catalogs                  = lookup('profile::presto::server::catalogs', { 'default_value' => {} }),
+    Optional[Hash] $system_access_control_rules = lookup('profile::presto::server::system_access_control_rules', { 'default_value' => undef }),
+    Hash[String, Hash] $access_control_rules = lookup('profile::presto::server::access_control_rules', { 'default_value' => {} }),
     Hash          $log_properties            = lookup('profile::presto::server::log_properties', { 'default_value' => {} }),
     String        $heap_max                  = lookup('profile::presto::server::heap_max', { 'default_value' => '2G' }),
     Enum['8', '17'] $java_version            = lookup('profile::presto::server::java_version', { 'default_value' => '8' }),
@@ -255,18 +267,20 @@ class profile::presto::server (
     }
 
     class { '::presto::server':
-        enabled                 => $enabled,
-        node_properties         => $_node_properties,
-        config_properties       => $_config_properties,
-        resource_groups_enabled => $resource_groups_enabled,
-        resource_config         => $_resource_config,
-        spill_enabled           => $spill_enabled,
-        join_spill_enabled      => $join_spill_enabled,
-        log_properties          => $log_properties,
-        catalogs                => $catalogs,
-        heap_max                => $heap_max,
-        java_version            => $java_version,
-        extra_jvm_configs       => $extra_jvm_configs,
+        enabled                     => $enabled,
+        node_properties             => $_node_properties,
+        config_properties           => $_config_properties,
+        resource_groups_enabled     => $resource_groups_enabled,
+        resource_config             => $_resource_config,
+        spill_enabled               => $spill_enabled,
+        join_spill_enabled          => $join_spill_enabled,
+        log_properties              => $log_properties,
+        catalogs                    => $catalogs,
+        system_access_control_rules => $system_access_control_rules,
+        access_control_rules        => $access_control_rules,
+        heap_max                    => $heap_max,
+        java_version                => $java_version,
+        extra_jvm_configs           => $extra_jvm_configs,
     }
 
     if $presto_clusters_secrets[$cluster_name] {

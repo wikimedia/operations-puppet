@@ -155,6 +155,11 @@ profile::presto::server::catalogs:
       # Hive and HDFS. We may remove it when https://github.com/prestodb/presto/issues/18474 is fixed. See also #T337335
       hive.copy-on-first-write-configuration-enabled: false
 
+      # Restrict access with the rules in profile::presto::server::access_control_rules. T445963
+      iceberg.security: file
+      security.config-file: /etc/presto/iceberg-rules.json
+      security.refresh-period: 1m
+
   thanos_test:
     properties:
       connector.name: prometheus
@@ -164,6 +169,32 @@ profile::presto::server::catalogs:
       prometheus.cache-ttl: 30s
       # Preserve the case of metric names, so that mixed-case metrics can be queried. See #T409874
       case-sensitive-name-matching: true
+
+# Connector access control rules for the Iceberg catalog. T445963
+# The Iceberg connector reads these rules on each node, so keep this block
+# the same in coordinator.yaml and presto/server.yaml.
+# Superset and GrowthBook must not read the Iceberg metadata tables
+# ($partitions, $files, ...). These run on the coordinator, outside the
+# Presto memory accounting, and can make it go out of memory.
+profile::presto::server::access_control_rules:
+  iceberg:
+    schemas:
+      - user: 'superset|growthbook'
+        owner: false
+      - owner: true
+    tables:
+      - user: 'superset|growthbook'
+        table: '.*\$(partitions|files|manifests|snapshots|history|properties|refs|metadata_log_entries|changelog)'
+        privileges: []
+      - user: 'superset|growthbook'
+        privileges: ['SELECT']
+      - privileges: ['SELECT', 'INSERT', 'DELETE', 'UPDATE', 'OWNERSHIP', 'GRANT_SELECT']
+    sessionProperties:
+      - allow: true
+    procedures:
+      - user: 'superset|growthbook'
+        privileges: []
+      - privileges: ['EXECUTE']
 
 profile::presto::server::firewall_access: ['ANALYTICS_NETWORKS']
 
