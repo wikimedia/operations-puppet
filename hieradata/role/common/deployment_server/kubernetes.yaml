@@ -225,7 +225,7 @@ profile::kubernetes::deployment_server::mediawiki::release::mw_deployments:
           mw_flavour: "publish-85"
           stage: testservers
       mw_kind: "debug-image"
-      mw_flavour: "publish-83"
+      mw_flavour: "publish-85"
       web_flavour: "webserver-bookworm"
     - namespace: mw-experimental
       scope: train
@@ -270,9 +270,8 @@ profile::kubernetes::deployment_server::mediawiki::release::mw_deployments:
         main: {}
         canary:
           stage: "canaries"
-        migration:
-          mw_flavour: "publish-85"
-      mw_flavour: "publish-83"
+        migration: {}
+      mw_flavour: "publish-85"
       web_flavour: "webserver-bookworm"
     - namespace: mw-parsoid
       scope: train
@@ -295,20 +294,20 @@ profile::kubernetes::deployment_server::mediawiki::release::mw_deployments:
         group0: {}
         group1: {}
         group2: {}
-      mw_flavour: "publish-83"
+      mw_flavour: "publish-85"
       web_flavour: "webserver-bookworm"
     - namespace: mw-videoscaler
       scope: train
       releases:
         main: {}
-      mw_flavour: "publish-83"
+      mw_flavour: "publish-85"
       web_flavour: "webserver-bookworm"
     - namespace: mw-cron
       scope: train
       releases:
         main: {}
       mw_kind: "cli-image"
-      mw_flavour: "publish-83"
+      mw_flavour: "publish-85"
       web_flavour: "webserver-bookworm"
     - namespace: mw-script
       scope: train
@@ -325,7 +324,7 @@ profile::kubernetes::deployment_server::mediawiki::release::mw_deployments:
       scope: train
       releases:
         production: {}
-      mw_flavour: "publish-83"
+      mw_flavour: "publish-85"
       mw_kind: "cli-image"
       dir: "dse-k8s-services"
       clusters: ["dse-k8s-eqiad"]
@@ -342,7 +341,7 @@ profile::kubernetes::deployment_server::mediawiki::release::mw_deployments:
         jobrunner: {}
         jobrunner-canary:
           stage: canaries
-      mw_flavour: "publish-83"
+      mw_flavour: "publish-85"
       web_flavour: "webserver-bookworm"
   supervision_rules:
     - scope: train
