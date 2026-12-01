@@ -128,7 +128,7 @@ https://collab.wikimedia.org:
 https://outreach.wikimedia.org:
 - path: /wiki/Main_Page/es
   assert_status: 200
-  assert_body_contains: Portada - Outreach Wiki
+  assert_body_contains: Página principal - Outreach Wiki
 
 https://movementroles.wikimedia.org:
 - path: /wiki/Main_Page
