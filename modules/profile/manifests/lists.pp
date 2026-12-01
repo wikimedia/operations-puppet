@@ -221,6 +221,7 @@ class profile::lists (
             dest_host                  => $standby_hosts,
             module_path                => $mailman_root,
             ignore_missing_file_errors => true,
+            inplace                    => true,
         }
 
         rsync::quickdatacopy { 'var-lib-mailman':
