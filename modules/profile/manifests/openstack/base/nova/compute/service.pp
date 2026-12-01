@@ -120,104 +120,61 @@ class profile::openstack::base::nova::compute::service(
     $libvirt_cert_ca   = "${certpath}/cacert.pem"
 
 
-    if $cfssl_label {
-        # Stage the cfssl certs here, then copy to the libvirt locations
-        $sslpath = "${certpath}/ssl"
-        file { $sslpath:
-            ensure => directory,
-        }
+    # Stage the cfssl certs here, then copy to the libvirt locations
+    $sslpath = "${certpath}/ssl"
+    file { $sslpath:
+        ensure => directory,
+    }
 
-        $cert_paths = profile::pki::get_cert(
-            $cfssl_label,
-            $facts['networking']['fqdn'],
-            {
-                outdir        => $sslpath,
-                provide_chain => true,
-                owner         => 'nova',
-                group         => 'libvirt',
-                notify        => Service['nova-compute'],
-                hosts         => [$facts['networking']['fqdn'],
-                                  $private_hostname],
-            }
-        )
+    $cert_paths = profile::pki::get_cert(
+        $cfssl_label,
+        $facts['networking']['fqdn'],
+        {
+            outdir        => $sslpath,
+            provide_chain => true,
+            owner         => 'nova',
+            group         => 'libvirt',
+            notify        => Service['nova-compute'],
+            hosts         => [$facts['networking']['fqdn'],
+                              $private_hostname],
+        }
+    )
 
-        file { $libvirt_cert_priv:
-            ensure    => present,
-            source    => "file://${cert_paths['key']}",
-            owner     => 'nova',
-            group     => 'libvirt',
-            mode      => '0640',
-            show_diff => false,
-            notify    => Service['libvirtd'],
-            require   => File[$cert_paths['key']],
-        }
+    file { $libvirt_cert_priv:
+        ensure    => present,
+        source    => "file://${cert_paths['key']}",
+        owner     => 'nova',
+        group     => 'libvirt',
+        mode      => '0640',
+        show_diff => false,
+        notify    => Service['libvirtd'],
+        require   => File[$cert_paths['key']],
+    }
 
-        file { $libvirt_cert_pub:
-            ensure    => present,
-            source    => "file://${cert_paths['cert']}",
-            owner     => 'nova',
-            group     => 'libvirt',
-            mode      => '0644',
-            show_diff => false,
-            notify    => Service['libvirtd'],
-            require   => File[$cert_paths['cert']],
-        }
+    file { $libvirt_cert_pub:
+        ensure    => present,
+        source    => "file://${cert_paths['cert']}",
+        owner     => 'nova',
+        group     => 'libvirt',
+        mode      => '0644',
+        show_diff => false,
+        notify    => Service['libvirtd'],
+        require   => File[$cert_paths['cert']],
+    }
 
-        # Here the 'chain' is the intermediate $cfssl_label CA cert
-        # Therefore install it as our CA cert:
-        # * Allow only certs from $cfssl_label CA
-        # * Validate our client certificate is issued by $cfssl_label CA
-        file { $libvirt_cert_ca:
-            ensure    => present,
-            source    => "file://${cert_paths['chain']}",
-            owner     => 'nova',
-            group     => 'libvirt',
-            mode      => '0644',
-            show_diff => false,
-            notify    => Service['libvirtd'],
-            require   => File[$cert_paths['chain']],
-        }
-    } else {
-        # puppet CA based certs, legacy
-        $puppet_cert_pub   = $facts['puppet_config']['hostcert']
-        $puppet_cert_chain = $facts['puppet_config']['localcacert']
-        $puppet_cert_priv  = $facts['puppet_config']['hostprivkey']
-
-        concat { $libvirt_cert_pub:
-            ensure => present,
-            owner  => 'nova',
-            group  => 'libvirt',
-            notify => Service['libvirtd'],
-        }
-
-        concat::fragment { 'libvirtd_puppet_agent_cert':
-            source => $puppet_cert_pub,
-            order  => 1,
-            target => $libvirt_cert_pub,
-        }
-        concat::fragment { 'libvirtd_puppet_cert_chain':
-            source => $puppet_cert_chain,
-            order  => 2,
-            target => $libvirt_cert_pub,
-        }
-
-        file { $libvirt_cert_priv:
-            ensure    => present,
-            source    => "file://${puppet_cert_priv}",
-            owner     => 'nova',
-            group     => 'libvirt',
-            mode      => '0640',
-            show_diff => false,
-            notify    => Service['libvirtd'],
-        }
-
-        file { $libvirt_cert_ca:
-            ensure => present,
-            source => "file://${puppet_cert_chain}",
-            owner  => 'nova',
-            group  => 'libvirt',
-            notify => Service['libvirtd'],
-        }
+    # Here the 'chain' is the intermediate $cfssl_label CA cert
+    # Therefore install it as our CA cert:
+    # * Allow only certs from $cfssl_label CA
+    # * Validate our client certificate is issued by $cfssl_label CA
+    file { $libvirt_cert_ca:
+        ensure    => present,
+        source    => "file://${cert_paths['chain']}",
+        owner     => 'nova',
+        group     => 'libvirt',
+        mode      => '0644',
+        show_diff => false,
+        notify    => Service['libvirtd'],
+        require   => File[$cert_paths['chain']],
     }
 
     class {'openstack::nova::compute::service':

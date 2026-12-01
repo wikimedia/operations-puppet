@@ -67,6 +67,7 @@ describe 'profile::openstack::base::nova::compute::service' do
             'cloudvirt01', 'cloudvirt02',
         ],
         'libvirt_cpu_model' => 'Haswell-noTSX-IBRS',
+        'cfssl_label' => 'cloud_wmnet_ca',
       }}
       let(:node_params) {{'_role' => 'sretest'}}
       it 'compiles without errors' do
