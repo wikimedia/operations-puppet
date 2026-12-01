@@ -8,14 +8,8 @@
 #   The mappings configuration for statsd exporter.
 #   See also https://github.com/prometheus/statsd_exporter#metric-mapping-and-configuration
 #
-# [*relay_address*]
-#   The host:port address where to relay received UDP traffic.
-#
 # [*listen_address*]
 #   The host:port address where to listen for Prometheus connections.
-#
-# [*arguments*]
-#   Additional command line arguments for prometheus-statsd-exporter.
 #
 # [*timer_type*]
 #   summary or histogram
@@ -37,9 +31,7 @@ class prometheus::statsd_exporter (
     Enum['summary', 'histogram'] $timer_type,
     Array[Variant[Integer, Float]] $histogram_buckets,
     Array[Hash] $mappings = [],
-    String $relay_address = '',
     String $listen_address = ':9112',
-    String $arguments = '',
     Boolean $enable_scraping = true,
     String $prometheus_instance = 'ops',
     String $ttl = '0'
@@ -81,22 +73,15 @@ class prometheus::statsd_exporter (
         notify  => Service['prometheus-statsd-exporter'],
     }
 
-    $relay_arg = $relay_address ? {
-        ''      => '',
-        default => "--statsd.relay-address=${relay_address}",
-    }
-
     file { '/etc/default/prometheus-statsd-exporter':
         ensure  => present,
         mode    => '0444',
         owner   => 'root',
         group   => 'root',
-        content => join(['ARGS="',
-            "--statsd.mapping-config=${config}",
-            $relay_arg,
-            "--web.listen-address=${listen_address}",
-            $arguments,
-        '"'], ' '),
+        content => @("ARGS"/L),
+            ARGS="--statsd.mapping-config=${config} \
+            --web.listen-address=${listen_address}"
+            | ARGS
         notify  => Service['prometheus-statsd-exporter'],
     }
 

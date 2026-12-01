@@ -102,9 +102,7 @@ class profile::swift::proxy (
         memcached_user => 'nobody',
     }
 
-    class { 'profile::prometheus::statsd_exporter':
-        relay_address => '',
-    }
+    include profile::prometheus::statsd_exporter
 
     ferm::service { 'swift-proxy':
         proto   => 'tcp',

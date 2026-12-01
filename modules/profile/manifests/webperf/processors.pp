@@ -53,7 +53,6 @@ class profile::webperf::processors(
     }
     class { 'profile::prometheus::statsd_exporter':
         prometheus_instance => 'ext',
-        relay_address       => '', # unset to disable relaying
         timer_type          => 'histogram',
         histogram_buckets   => $histogram_buckets
     }

@@ -53,9 +53,7 @@ class profile::thanos::swift::backend (
         ensure => absent,
     }
 
-    class { '::profile::prometheus::statsd_exporter':
-        relay_address => '',
-    }
+    include profile::prometheus::statsd_exporter
 
     nrpe::monitor_service { 'load_average':
         description    => 'very high load average likely xfs',

@@ -22,10 +22,7 @@ class profile::zuul::server(
       logs => ['/var/log/zuul/error.log'],
     }
 
-    # set relay to local statsite instance
-    class { '::profile::prometheus::statsd_exporter':
-        enable_relay  => false,
-    }
+    include profile::prometheus::statsd_exporter
 
     profile::gerrit::sshkey { 'gerrit':
         target => '/var/lib/zuul/.ssh/known_hosts',

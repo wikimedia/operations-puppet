@@ -24,9 +24,7 @@ class profile::statistics::explorer::misc_jobs (
 
         # Used by statistics::wmde
         # https://phabricator.wikimedia.org/T392599
-        class { '::profile::prometheus::statsd_exporter':
-            enable_relay => false,
-        }
+        include profile::prometheus::statsd_exporter
 
         # Allowing statistics nodes (mostly clouddb hosts in this case)
         # to push nginx access logs to a specific /srv path. We usually

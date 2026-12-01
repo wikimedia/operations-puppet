@@ -5,9 +5,7 @@ class role::swift::storage {
     include profile::swift::storage
     include toil::systemd_scope_cleanup
 
-    class { '::profile::prometheus::statsd_exporter':
-        relay_address => '',
-    }
+    include profile::prometheus::statsd_exporter
 
     include profile::swift::performance
 }

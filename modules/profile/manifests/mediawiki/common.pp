@@ -71,7 +71,6 @@ class profile::mediawiki::common(
     include ::profile::rsyslog::udp_localhost_compat
 
     class { '::profile::prometheus::statsd_exporter':
-        relay_address     => '',
         timer_type        => 'histogram',
         histogram_buckets => $histogram_buckets,
     }

@@ -63,9 +63,7 @@ class profile::thanos::swift::frontend (
 
     include ::profile::prometheus::memcached_exporter
 
-    class { '::profile::prometheus::statsd_exporter':
-        relay_address => '',
-    }
+    include profile::prometheus::statsd_exporter
 
     $stats_ensure = ($stats_reporter_host == $facts['networking']['fqdn']).bool2str('present','absent')
 
