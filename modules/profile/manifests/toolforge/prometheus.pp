@@ -83,10 +83,22 @@ class profile::toolforge::prometheus (
         content => stdlib::to_yaml([{'targets' => $probes_pingthing_http_check_urls}]),
     }
 
+    # Set the node_role label from a node name like tools-k8s-<role>-<number>,
+    # for example tools-k8s-worker-nfs-12 gives worker-nfs. The optional
+    # suffix also accepts FQDN node names. Add 'source_labels' to use it.
+    $node_role_relabel_config = {
+        'regex'        => '.*-k8s-([^.]+)-\d+(\..*)?',
+        'target_label' => 'node_role',
+        'replacement'  => '${1}', # lint:ignore:single_quote_string_with_variables
+    }
+
     $openstack_jobs = [
         {
-            name => 'node-exporter',
-            port => 9100,
+            name                  => 'node-exporter',
+            port                  => 9100,
+            extra_relabel_configs => [
+                { 'source_labels' => ['__meta_openstack_instance_name'] } + $node_role_relabel_config,
+            ],
         },
         {
             name                  => 'ssh-banner',
@@ -291,6 +303,7 @@ class profile::toolforge::prometheus (
                     'action' => 'labelmap',
                     'regex'  => '__meta_kubernetes_node_label_(.+)',
                 },
+                { 'source_labels' => ['__meta_kubernetes_node_name'] } + $node_role_relabel_config,
                 {
                     'target_label' => '__address__',
                     'replacement'  => "${k8s_apiserver_fqdn}:${k8s_apiserver_port}",
@@ -395,12 +408,15 @@ class profile::toolforge::prometheus (
             port      => 15020,
         },
         {
-            name            => 'k8s-cadvisor',
-            namespace       => 'metrics',
-            pod_name        => 'cadvisor-[a-zA-Z0-9]+',
-            port            => 8080,
-            pod_info_labels => false,
-            extra_config => {
+            name                  => 'k8s-cadvisor',
+            namespace             => 'metrics',
+            pod_name              => 'cadvisor-[a-zA-Z0-9]+',
+            port                  => 8080,
+            pod_info_labels       => false,
+            extra_relabel_configs => [
+                { 'source_labels' => ['__meta_kubernetes_pod_node_name'] } + $node_role_relabel_config,
+            ],
+            extra_config          => {
                 scrape_interval => '4m',
                 scrape_timeout  => '60s',
             },
@@ -428,6 +444,9 @@ class profile::toolforge::prometheus (
                         'separator'     => ',',
                         'regex'         => '^kube_resourcequota,(persistentvolumeclaims|services\\.nodeports)$',
                     },
+                    # One target exports the metrics of all the nodes, thus
+                    # use the node label of each series.
+                    { 'source_labels' => ['node'] } + $node_role_relabel_config,
                 ],
             },
         },
@@ -549,6 +568,7 @@ class profile::toolforge::prometheus (
                     'source_labels' => ['__meta_kubernetes_pod_name'],
                 },
                 $pod_info_relabel_configs,
+                pick($job['extra_relabel_configs'], []),
                 {
                     'target_label' => '__address__',
                     'replacement'  => "${k8s_apiserver_fqdn}:${k8s_apiserver_port}",
