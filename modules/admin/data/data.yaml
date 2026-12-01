@@ -4969,7 +4969,8 @@ users:
     email: jabrams@wikimedia.org
     uid: 33086
     gid: 500
-    ssh_keys: []
+    ssh_keys:
+      - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIHbzb2hfj/A+7U4n5SU7rYKnqGuLoiKXXZ2rKDMTlZuHAAAABHNzaDo= yubikey
     krb: present
   toberto:
     ensure: absent
