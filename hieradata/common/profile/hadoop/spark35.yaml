@@ -7,3 +7,6 @@ profile::hadoop::spark35::extra_settings:
   # first batch of a file come back wrong, or executors crash. Fixed in Iceberg 1.7.2.
   # Remove once the Iceberg runtime is >= 1.7.2 or patched. T441704, T442016.
   spark.sql.iceberg.vectorization.enabled: false
+  # Spark 3.5 (SPARK-42946) redacts ${var} values in spark-sql that match this regex.
+  # The default '(?i)url' matches 'hourly' and corrupts table names. '(?!)' never matches.
+  spark.sql.redaction.options.regex: '(?!)'
