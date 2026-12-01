@@ -26,12 +26,6 @@ class base::standard_packages (
         stdlib::ensure_packages(['starship'])
     }
 
-    # Starting with Ruby 3 (which is the default in bookworm), SortedSet is no longer part
-    # of the set implementation in the standard library, so needs to be installed separately
-    if debian::codename::ge('bookworm') {
-        stdlib::ensure_packages(['ruby-sorted-set'])
-    }
-
     # Much nicer to use than htop on modern machines with many cores,
     # but only available in bookworm+
     if debian::codename::ge('bookworm') {

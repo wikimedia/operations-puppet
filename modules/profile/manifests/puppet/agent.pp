@@ -54,7 +54,36 @@ class profile::puppet::agent (
       # Now that Puppet repo is fully compatible with Puppet 8, we'll gradually
       # switch to using the 8.10 client shipped in Trixie
       if $puppet8 {
-        stdlib::ensure_packages('puppet-agent')
+        # Pass a specific version to upgrade existing Puppet 7 installations to 8.
+        # Once all Puppet 7 clients are updated, this can be replaced with a standard
+        # stdlib::ensure_packages
+        package { 'puppet-agent':
+          ensure  => '8.10.0-5+deb13u1'
+        }
+
+        # The Puppet 7 agent needed ruby-concurrent 1.1.x, so we included a backport
+        # but with Puppet we can move back to the default trixie version. Once all
+        # Puppet 7 clients are updated, this can be removed since puppet-agent pulls
+        # it in via a dependency
+        package { 'ruby-concurrent':
+          ensure  => '1.3.5-1'
+        }
+
+        # To unbreak some dependency cycles, ruby-defaults (which is the package which
+        # declares what version of rubyX.Y is pulled in by ruby etc. meta packages)
+        # declares a Breaks: on the puppet7-agent. For the original forward port
+        # ruby-defaults was built without the Breaks, but with the Puppet 8 agent we
+        # can revert to the standard Debian versions. Once all Puppet 7 clients are
+        # updated, this can be removed
+        package { ['ruby', 'libruby']:
+          ensure  => '1:3.3+b1'
+        }
+
+        # ruby-sorted-set was only needed for the Puppet 7 agent, not with 8
+        # ruby-rbtree got pulled in by ruby-sorted-set
+        package { ['ruby-sorted-set', 'ruby-rbtree']:
+          ensure => 'absent',
+        }
       } else {
         # - Puppet 7 needs ruby-concurrent 1.1.x, but Trixie includes 1.3.5. Since no
         #   package we use needs ruby-concurrent, we're installing a forward port of
