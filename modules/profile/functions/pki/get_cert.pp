@@ -17,6 +17,9 @@ function profile::pki::get_cert(
   unless $profile::pki::client::ensure == 'present' {
     fail("profile::pki::client::ensure must be present to use this function.  called by ${caller_module_name}")
   }
+
+  # 'safe_title' is also used by callers to determine a completed cfssl cert generation.
+  # If you change it, make sure to audit all call sites of this function.
   $safe_title = 'profile' in $additional_params ? {
       true    => "${label}__${common_name}_${additional_params['profile']}".regsubst('[^\w\-]', '_', 'G'),
       default => "${label}__${common_name}".regsubst('[^\w\-]', '_', 'G'),

@@ -126,19 +126,24 @@ class profile::openstack::base::nova::compute::service(
         ensure => directory,
     }
 
+    $common_name = $facts['networking']['fqdn']
     $cert_paths = profile::pki::get_cert(
         $cfssl_label,
-        $facts['networking']['fqdn'],
+        $common_name,
         {
             outdir        => $sslpath,
             provide_chain => true,
             owner         => 'nova',
             group         => 'libvirt',
             notify        => Service['nova-compute'],
-            hosts         => [$facts['networking']['fqdn'],
-                              $private_hostname],
+            hosts         => [$common_name, $private_hostname],
         }
     )
+
+    # Needed to 'require => Cfssl::Cert' below, so ordering works as expected.
+    # When intermediate CA is refreshed get_cert needs to be fully done (ca
+    # certificate + leafs) first and only then dependent resources can be executed.
+    $cert_title = "${cfssl_label}__${common_name}".regsubst('[^\w\-]', '_', 'G')
 
     file { $libvirt_cert_priv:
         ensure    => present,
@@ -148,7 +153,7 @@ class profile::openstack::base::nova::compute::service(
         mode      => '0640',
         show_diff => false,
         notify    => Service['libvirtd'],
-        require   => File[$cert_paths['key']],
+        require   => Cfssl::Cert[$cert_title],
     }
 
     file { $libvirt_cert_pub:
@@ -159,7 +164,7 @@ class profile::openstack::base::nova::compute::service(
         mode      => '0644',
         show_diff => false,
         notify    => Service['libvirtd'],
-        require   => File[$cert_paths['cert']],
+        require   => Cfssl::Cert[$cert_title],
     }
 
     # Here the 'chain' is the intermediate $cfssl_label CA cert
@@ -174,7 +179,7 @@ class profile::openstack::base::nova::compute::service(
         mode      => '0644',
         show_diff => false,
         notify    => Service['libvirtd'],
-        require   => File[$cert_paths['chain']],
+        require   => Cfssl::Cert[$cert_title],
     }
 
     class {'openstack::nova::compute::service':
