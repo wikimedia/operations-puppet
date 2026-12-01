@@ -38,3 +38,28 @@ groups:
       expr: sum by (node, node_role, resource) (kubernetes:namespace_pod:resource_requests:sum)
     - record: kubernetes:node:resource_limits:sum
       expr: sum by (node, node_role, resource) (kubernetes:namespace_pod:resource_limits:sum)
+- name: node_role_resource
+  rules:
+    # A node pool is the set of nodes with the same node_role label (worker,
+    # worker-nfs, control, gateway...). The scrape config sets the label from
+    # the node name.
+    # Allocatable resources of each pool, for schedulable (not cordoned) nodes
+    # only. The max removes duplicates from kube-state-metrics replicas.
+    - record: kubernetes:node_role:allocatable:sum_schedulable
+      expr: |
+        sum by (node_role, resource) (
+          max by (node, node_role, resource) (kube_node_status_allocatable{resource=~"cpu|memory"})
+          unless on (node) (kube_node_spec_unschedulable == 1)
+        )
+    # Allocatable resources of the largest schedulable node of each pool.
+    - record: kubernetes:node_role:allocatable:max_schedulable
+      expr: |
+        max by (node_role, resource) (
+          max by (node, node_role, resource) (kube_node_status_allocatable{resource=~"cpu|memory"})
+          unless on (node) (kube_node_spec_unschedulable == 1)
+        )
+    # Requests of the pods that run, or wait to start, on each pool. This
+    # includes the pods on cordoned nodes, as they must move to the other
+    # nodes of the pool when the node is drained.
+    - record: kubernetes:node_role:resource_requests:sum
+      expr: sum by (node_role, resource) (kubernetes:node:resource_requests:sum{resource=~"cpu|memory"})
