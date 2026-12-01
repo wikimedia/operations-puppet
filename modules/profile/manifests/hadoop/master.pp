@@ -96,6 +96,7 @@ class profile::hadoop::master (
         }
         # Alert if there is no active NameNode
         nrpe::monitor_service { 'hadoop-hdfs-active-namenode':
+            ensure         => 'absent',
             description    => 'At least one Hadoop HDFS NameNode is active',
             nrpe_command   => "/usr/bin/sudo ${kerberos_prefix}/usr/local/bin/check_hdfs_active_namenode",
             contact_group  => 'team-data-platform',
