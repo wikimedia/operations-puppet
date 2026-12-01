@@ -15,6 +15,14 @@ example to create new hosts.
 You will need a `puppet.git` checkout, and specifically the
 `modules/pontoon/files` directory, where stack configurations are stored.
 
+To install `pontoonctl` on a system with `uv` as a tool that will add the binary
+in `~/.local/bin` and the virtualenv with the dependencies in
+`~/.local/share/uv/tools/pontoon`, run, from the `modules/pontoon/files` directory:
+
+```sh
+uv tool install --editable '.[ctl]'
+```
+
 To install `pontoonctl` on your Debian system:
 
 ```sh
