@@ -15,8 +15,8 @@
 # A suite that is not listed uses the shared inference ingress and runs in
 # every datacentre.
 #
-# The Lift Wing httpbb suites are deployed by profile::httpbb; this helper is
-# not deployed, so copy it to a host (or set HTTPBB_LIFTWING_DIR) to run it.
+# profile::httpbb deploys this script, service_availability.conf and the
+# suites to /srv/deployment/httpbb-tests/liftwing.
 #
 # Usage: ./run_all.sh [production|staging] [codfw|eqiad]
 #   env default: production

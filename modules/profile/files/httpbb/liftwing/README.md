@@ -2,8 +2,9 @@
 # Lift Wing httpbb suites
 
 httpbb suites that check Lift Wing (Machine Learning) production and staging
-services. The suites live in `production/` and `staging/`, and are deployed to
-`/srv/deployment/httpbb-tests/liftwing/` by `profile::httpbb`.
+services. The suites live in `production/` and `staging/`. `profile::httpbb`
+deploys them, `run_all.sh` and `service_availability.conf` to
+`/srv/deployment/httpbb-tests/liftwing/`.
 
 ## Endpoints
 
@@ -58,11 +59,11 @@ httpbb /srv/deployment/httpbb-tests/liftwing/production/test_recommendation-api-
 ## Run all suites
 
 `run_all.sh` runs every Lift Wing suite for one environment, one suite at a
-time, and reports the result per suite. It is not deployed by Puppet; copy it to
-a deployment or cumin host (or point `HTTPBB_LIFTWING_DIR` at a local suite tree)
-and run it from there.
+time, and reports the result per suite. Puppet deploys it next to the suites, so
+run it from a deployment server (or a cumin host):
 
 ```sh
+cd /srv/deployment/httpbb-tests/liftwing
 ./run_all.sh                    # production, codfw (defaults)
 ./run_all.sh production eqiad   # production, eqiad
 ./run_all.sh staging            # staging, codfw
@@ -76,7 +77,9 @@ Arguments:
 
 By default the script reads the suites from
 `/srv/deployment/httpbb-tests/liftwing`. Set `HTTPBB_LIFTWING_DIR` to use a
-different suite tree, for example a local copy:
+different suite tree, for example a local copy to test suite changes before they
+are merged. The tree must hold `service_availability.conf` and the `production/`
+and `staging/` directories:
 
 ```sh
 HTTPBB_LIFTWING_DIR=/tmp/liftwing ./run_all.sh production eqiad
@@ -87,10 +90,10 @@ under a failed suite, and exits non-zero if any suite fails.
 
 ```
 == Lift Wing production suites ==
-PASS  test_article-descriptions
+PASS  test_article-models
 PASS  test_llm
-PASS  test_revertrisk
+SKIP  test_llm-generation (not deployed in codfw)
 ...
 PASS  test_recommendation-api-ng
-== Done: 27 passed, 0 failed ==
+== Done: 17 passed, 0 failed, 4 skipped ==
 ```

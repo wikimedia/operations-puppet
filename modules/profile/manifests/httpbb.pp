@@ -167,6 +167,21 @@ class profile::httpbb (
     httpbb::test_suite {'jobrunner/test_endpoint.yaml':
         source => 'puppet:///modules/profile/httpbb/jobrunner/test_endpoint.yaml'
     }
+    httpbb::test_suite {'liftwing/run_all.sh':
+        source => 'puppet:///modules/profile/httpbb/liftwing/run_all.sh',
+        mode   => '0555',
+    }
+    httpbb::test_suite {'liftwing/service_availability.conf':
+        source => 'puppet:///modules/profile/httpbb/liftwing/service_availability.conf'
+    }
+    # Remove the suites for the decommissioned article-descriptions service (T438033).
+    # TODO: Remove these two entries after 2027-01-01.
+    httpbb::test_suite {'liftwing/production/test_article-descriptions.yaml':
+        ensure => absent,
+    }
+    httpbb::test_suite {'liftwing/staging/test_article-descriptions.yaml':
+        ensure => absent,
+    }
     httpbb::test_suite {'liftwing/production/test_articletopic-outlink.yaml':
         source => 'puppet:///modules/profile/httpbb/liftwing/production/test_articletopic-outlink.yaml'
     }
