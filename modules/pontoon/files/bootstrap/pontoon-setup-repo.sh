@@ -17,7 +17,7 @@ push_path=$4
 
 hooks="post-receive pre-receive"
 
-if [ ! -d "$git_dir" ]; then
+if [ ! -d "$git_dir/hooks/" ]; then
   git clone --quiet --bare --branch "$branch" "$url" "$git_dir"
 fi
 
