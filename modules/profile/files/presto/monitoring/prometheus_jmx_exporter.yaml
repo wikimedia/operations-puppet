@@ -3,6 +3,37 @@
 lowercaseOutputLabelNames: true
 lowercaseOutputName: false
 rules:
+  # Tasks and splits by multilevel split queue level. These rules come before
+  # the generic TaskExecutor rule, which would otherwise export the five
+  # CompletedSplitsLevelN attributes under one name with no label.
+  - pattern: "com.facebook.presto.execution.executor<name=TaskExecutor><>RunningTasksLevel([0-4]): (.*)"
+    name: "presto_taskexecutor_RunningTasks"
+    help: "Presto: TaskExecutor running tasks by split queue level"
+    type: GAUGE
+    labels:
+      level: "$1"
+  - pattern: "com.facebook.presto.execution.executor<name=TaskExecutor><>(CompletedTasks|CompletedSplits)Level([0-4]): (.*)"
+    name: "presto_taskexecutor_$1_total"
+    help: "Presto: TaskExecutor $1 by split queue level"
+    type: COUNTER
+    labels:
+      level: "$2"
+  # How long splits wait for a runner thread. JMX gives nanoseconds.
+  - pattern: "com.facebook.presto.execution.executor<name=TaskExecutor><>SplitQueuedTime.FiveMinutes.P(50|90|99): (.*)"
+    name: "presto_taskexecutor_SplitQueuedTime_seconds"
+    help: "Presto: time splits wait for a runner thread, decaying over five minutes (seconds)"
+    type: GAUGE
+    valueFactor: 0.000000001
+    labels:
+      quantile: "0.$1"
+      window: "5m"
+  # Runner thread CPU and scheduled time. JMX gives microseconds. The rate of
+  # ScheduledTime divided by RunnerThreads is the share of thread time in use.
+  - pattern: "com.facebook.presto.execution.executor<name=TaskExecutor><>Global(CpuTime|ScheduledTime)Micros.TotalCount: (.*)"
+    name: "presto_taskexecutor_$1_seconds_total"
+    help: "Presto: TaskExecutor runner thread $1 (seconds)"
+    type: COUNTER
+    valueFactor: 0.000001
   - pattern: "com.facebook.presto.execution.executor<name=TaskExecutor><>(.*Splits|Tasks|RunAwaySplitCount|RunnerThreads).*: (.*)"
     name: "presto_taskexecutor_$1"
     help: "Presto: TaskExecutor $1"
@@ -72,3 +103,95 @@ rules:
     type: GAUGE
     labels:
       resource_group: "$1"
+  # Every query the coordinator accepts, from the dispatcher. This includes
+  # queries that fail before they run, such as syntax errors and queue-full
+  # rejections. The QueryManager rules above only see queries that started.
+  - pattern: "com.facebook.presto.dispatcher<name=DispatchManager><>(RunningQueries|QueuedQueries): (.*)"
+    name: "presto_dispatchmanager_$1"
+    help: "Presto: dispatcher $1"
+    type: GAUGE
+  - pattern: "com.facebook.presto.dispatcher<name=DispatchManager><>(SubmittedQueries|StartedQueries|CompletedQueries|FailedQueries|UserErrorFailures|InternalFailures|ExternalFailures|InsufficientResourcesFailures|CanceledQueries|AbandonedQueries|ConsumedCpuTimeSecs|ConsumedInputBytes|ConsumedInputRows).TotalCount: (.*)"
+    name: "presto_dispatchmanager_$1_total"
+    help: "Presto: dispatcher $1"
+    type: COUNTER
+  # Percentiles that decay over five minutes. The AllTime percentiles above
+  # cover every query since the JVM started, so they cannot show recent change.
+  - pattern: "com.facebook.presto.dispatcher<name=DispatchManager><>(QueuedTime|AnalysisTime|ExecutionTime).FiveMinutes.P(50|90|99): (.*)"
+    name: "presto_dispatchmanager_$1_seconds"
+    help: "Presto: dispatcher $1, decaying over five minutes (seconds)"
+    type: GAUGE
+    # Convert milliseconds to seconds
+    valueFactor: 0.001
+    labels:
+      quantile: "0.$2"
+      window: "5m"
+  # Cluster memory and out-of-memory kills, from the coordinator.
+  - pattern: "com.facebook.presto.memory<name=ClusterMemoryManager><>(ClusterMemoryBytes|ClusterUserMemoryReservation|ClusterTotalMemoryReservation|NumberOfLeakedQueries): (.*)"
+    name: "presto_clustermemorymanager_$1"
+    help: "Presto: ClusterMemoryManager $1"
+    type: GAUGE
+  - pattern: "com.facebook.presto.memory<name=ClusterMemoryManager><>QueriesKilledDueToOutOfMemory: (.*)"
+    name: "presto_clustermemorymanager_QueriesKilledDueToOutOfMemory_total"
+    help: "Presto: queries killed by the cluster memory manager"
+    type: COUNTER
+  # Each node's own memory pools, to see skew between workers.
+  - pattern: "com.facebook.presto.memory<type=MemoryPool, name=(.*)><>(FreeBytes|MaxBytes|ReservedBytes|ReservedRevocableBytes): (.*)"
+    name: "presto_memorypool_$2"
+    help: "Presto: node MemoryPool $2"
+    type: GAUGE
+    labels:
+      pool: "$1"
+  # Worker membership as the coordinator sees it.
+  - pattern: "com.facebook.presto.failureDetector<name=HeartbeatFailureDetector><>FailedCount: (.*)"
+    name: "presto_heartbeatdetector_failedcount"
+    help: "Presto Heartbeat Detector: Failed nodes"
+    type: GAUGE
+  - pattern: "com.facebook.presto.failureDetector<name=HeartbeatFailureDetector><>TotalCount: (.*)"
+    name: "presto_heartbeatdetector_totalcount"
+    help: "Presto Heartbeat Detector: Known nodes"
+    type: GAUGE
+  - pattern: "com.facebook.presto.metadata<name=DiscoveryNodeManager><>(ActiveNodeCount|InactiveNodeCount|ShuttingDownNodeCount): (.*)"
+    name: "presto_discoverynodemanager_$1"
+    help: "Presto: DiscoveryNodeManager $1"
+    type: GAUGE
+  # Hive metastore calls made while planning. JMX gives milliseconds.
+  - pattern: "com.facebook.presto.hive.metastore.thrift<type=ThriftHiveMetastore, name=(.*)><>(GetTable|GetPartitionNames|GetPartitionNamesPs|GetPartitionsByNames|GetPartition|GetTableColumnStatistics|GetPartitionColumnStatistics).Time.FiveMinutes.P(50|90|99): (.*)"
+    name: "presto_hive_metastore_call_seconds"
+    help: "Presto: Hive metastore call time, decaying over five minutes (seconds)"
+    type: GAUGE
+    valueFactor: 0.001
+    labels:
+      catalog: "$1"
+      call: "$2"
+      quantile: "0.$3"
+      window: "5m"
+  - pattern: "com.facebook.presto.hive.metastore.thrift<type=ThriftHiveMetastore, name=(.*)><>([A-Za-z]+).Time.AllTime.Count: (.*)"
+    name: "presto_hive_metastore_calls_total"
+    help: "Presto: Hive metastore calls"
+    type: COUNTER
+    labels:
+      catalog: "$1"
+      call: "$2"
+  - pattern: "com.facebook.presto.hive.metastore.thrift<type=ThriftHiveMetastore, name=(.*)><>([A-Za-z]+).TotalFailures.TotalCount: (.*)"
+    name: "presto_hive_metastore_failures_total"
+    help: "Presto: failed Hive metastore calls"
+    type: COUNTER
+    labels:
+      catalog: "$1"
+      call: "$2"
+  # HDFS listing calls, decaying over five minutes. JMX gives milliseconds.
+  - pattern: "com.facebook.presto.hive<type=NamenodeStats, name=(.*)><>(ListLocatedStatus|RemoteIteratorNext).Time.FiveMinutes.P(50|90|99): (.*)"
+    name: "presto_hive_namenode_call_seconds"
+    help: "Presto: HDFS NameNode call time, decaying over five minutes (seconds)"
+    type: GAUGE
+    valueFactor: 0.001
+    labels:
+      catalog: "$1"
+      call: "$2"
+      quantile: "0.$3"
+      window: "5m"
+  # Bytes spilled to local disk by this node.
+  - pattern: "com.facebook.presto.spiller<name=SpillerStats><>(TotalSpilledBytes|TotalSpilledBytesRead): (.*)"
+    name: "presto_spiller_$1_total"
+    help: "Presto: SpillerStats $1"
+    type: COUNTER
