@@ -75,15 +75,14 @@ define profile::trafficserver::monitoring(
     prometheus::alert::rule { 'UnexpectedATSCacheSpans':
         alert_name  => 'UnexpectedATSCacheSpans',
         team        => 'traffic',
-        description => 'Unexpected number of online cache spans',
-        summary     => 'Unexpected number of online cache spans',
+        description => 'Unexpected number of online cache spans {{ $labels.instance }}',
+        summary     => 'Unexpected number of online cache spans {{ $labels.instance }}',
         severity    => 'critical',
         expr        => "trafficserver_cache_span_online_total{layer='backend'} != ${cache_spans}",
         for         => '5m',
         runbook     => 'https://wikitech.wikimedia.org/wiki/Apache_Traffic_Server',
         instance    => 'ops',
         group       => 'traffic_ats',
-
     }
 
 
