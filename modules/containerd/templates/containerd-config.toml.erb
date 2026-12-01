@@ -13,6 +13,12 @@ version = 2
     # Log line longer than the limit will be split into multiple lines. -1 means no
     # limit.
     max_container_log_line_size = -1
+    <%- if @image_pull_progress_timeout -%>
+    # image_pull_progress_timeout bounds how long CRI will wait without any image pull
+    # progress (this includes the unpack/apply step, not just the download) before
+    # cancelling the pull. Raised for nodes that pull very large images.
+    image_pull_progress_timeout = "<%= @image_pull_progress_timeout %>"
+    <%- end -%>
     # By default docker does set net.ipv4.ip_unprivileged_port_start=0 allowing containers to bind to ports
     # below 1024 without explicit NET_BIND_SERVICE capability.
     # It also sets net.ipv4.ping_group_range="0 2147483647", allowing ICMP sockets without CAP_NET_RAW.

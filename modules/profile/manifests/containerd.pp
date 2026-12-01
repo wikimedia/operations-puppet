@@ -8,6 +8,7 @@ class profile::containerd (
     Optional[String] $registry_password = lookup('profile::containerd::registry_password', { 'default_value' => undef }),
     Wmflib::Ensure $dragonfly_ensure = lookup('profile::dragonfly::dfdaemon::ensure', { 'default_value' => absent }),
     Boolean $gvisor_enabled = lookup('profile::containerd::gvisor_enabled', { 'default_value' => false }),
+    Optional[String] $image_pull_progress_timeout = lookup('profile::containerd::image_pull_progress_timeout', { 'default_value' => undef }),
 ) {
     $k8s_config = k8s::fetch_cluster_config($kubernetes_cluster_name)
     stdlib::ensure_packages(['crictl'])
@@ -72,12 +73,13 @@ class profile::containerd (
     }
 
     class { 'containerd::configuration':
-        ensure            => $ensure,
-        sandbox_image     => $k8s_config['infra_pod'],
-        dragonfly_enabled => $dragonfly_enabled,
-        registry_username => $registry_username,
-        registry_password => $registry_password,
-        runsc_config      => $runsc_config,
+        ensure                      => $ensure,
+        sandbox_image               => $k8s_config['infra_pod'],
+        dragonfly_enabled           => $dragonfly_enabled,
+        registry_username           => $registry_username,
+        registry_password           => $registry_password,
+        runsc_config                => $runsc_config,
+        image_pull_progress_timeout => $image_pull_progress_timeout,
     }
 
     # Configure gVisor if enabled.

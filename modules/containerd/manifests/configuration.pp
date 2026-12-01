@@ -21,6 +21,11 @@
 #   A hash of runsc configuration options to configure gVisor as a container runtime
 #   for  containerd. If empty, gVisor will not be configured.
 #
+# @param image_pull_progress_timeout
+#   Maximum duration the CRI plugin will wait without seeing image pull progress
+#   (including the unpack/apply step) before cancelling the pull. Go duration
+#   string, e.g. "5m0s". Leave unset to use containerd's built-in default.
+#
 class containerd::configuration (
     Wmflib::Ensure $ensure = present,
     String $sandbox_image = 'docker-registry.discovery.wmnet/pause:3.6-1',
@@ -28,6 +33,7 @@ class containerd::configuration (
     Optional[String] $registry_username = undef,
     Optional[String] $registry_password = undef,
     Hash[String, Hash[String, String]] $runsc_config = {},
+    Optional[String] $image_pull_progress_timeout = undef,
 ) {
     file { '/etc/containerd':
         ensure => stdlib::ensure($ensure, 'directory'),

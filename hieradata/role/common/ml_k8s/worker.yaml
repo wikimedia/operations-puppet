@@ -25,6 +25,11 @@ profile::dragonfly::dfdaemon::proxy_urls_regex:
   - 'wikimedia/machinelearning-liftwing.*/blobs/sha256.*'
   - 'ml/.*/blobs/sha256.*'
 
+# Large ML serving images (e.g. ROCm/vLLM) can take several minutes to unpack after
+# download; containerd's default image_pull_progress_timeout (5m) does not reset during
+# unpack and can cancel otherwise-healthy pulls under I/O contention. See T446711.
+profile::containerd::image_pull_progress_timeout: "10m0s"
+
 # Experimental for T327300
 profile::server_depool:
   policy: k8s
