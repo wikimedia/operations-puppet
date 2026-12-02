@@ -96,6 +96,14 @@
     # to match a given URI is used.
     ProxyPassMatch "^/arclamp/svgs/(hourly|daily)/(\d{4}-\d\d-\d\d(_\d\d)?\.[a-zA-Z0-9\._-]+(\.reversed)?)\.svgz$" "<%= @swift_auth_url %>/v1/<%= @swift_account_name %>/arclamp-svgs-$1/$2.svgz"
     ProxyPassMatch "^/arclamp/logs/(hourly|daily)/(\d{4}-\d\d-\d\d(_\d\d)?\.[a-zA-Z0-9\._-]+)\.log\.gz$" "<%= @swift_auth_url %>/v1/<%= @swift_account_name %>/arclamp-logs-$1/$2.log.gz"
+
+    # arclamp logs are stored in Swift with "Content-Encoding:
+    # gzip". Using this format causes clients to decompress on
+    # download
+    <LocationMatch "^/arclamp/logs/(hourly|daily)/.+\.log\.gz$">
+        Header unset Content-Encoding
+        Header set Content-Type application/gzip
+    </LocationMatch>
 <% end -%>
 <% if @arclamp_host -%>
     ProxyPass /arclamp http://<%= @arclamp_host %>/arclamp
