@@ -122,6 +122,7 @@ profile::kafka::broker::acls:
 - "kafka acls --add --allow-principal User:CN=haproxykafka --operation Describe --operation Write --topic webrequest_errors"
 - "kafka acls --add --allow-principal User:CN=kafka_fundraising_client --operation Read --operation Describe --topic '*'"
 - "kafka acls --add --allow-principal User:CN=kafka_fundraising_client --operation Read --group '*'"
+- "kafka acls --add --allow-principal User:CN=kafka-configurator --operation Describe --operation DescribeConfigs --operation AlterConfigs --operation Alter --topic '*'"
 
 profile::contacts::role_contacts: ['Data Platform']
 profile::base::production::role_description: "Kafka Broker in a 'jumbo' Kafka cluster"
