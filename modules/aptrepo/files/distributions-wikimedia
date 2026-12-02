@@ -157,6 +157,7 @@ Components: main
  thirdparty/amd-rocm63
  thirdparty/amd-rocm70
  thirdparty/amd-rocm72
+ thirdparty/amd-rocm724-jammy
  thirdparty/bigtop15
  thirdparty/bigtop34
  thirdparty/ceph-reef
@@ -192,6 +193,7 @@ Update:
  amd-rocm63
  amd-rocm70
  amd-rocm72
+ amd-rocm724-jammy
  cidergrinder-bookworm
  confluent
  confluent75
@@ -251,7 +253,6 @@ Components: main
  thirdparty/amd-rocm64
  thirdparty/amd-rocm702
  thirdparty/amd-rocm723
- thirdparty/amd-rocm724-jammy
  thirdparty/confluent77
  thirdparty/docker
  thirdparty/documentdb
@@ -279,7 +280,6 @@ Update:
  amd-rocm64
  amd-rocm702
  amd-rocm723
- amd-rocm724-jammy
  cidergrinder-trixie
  confluent77
  conftool-trixie
