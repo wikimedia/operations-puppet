@@ -4498,7 +4498,8 @@ users:
     email: calbon@wikimedia.org
     uid: 24996
     gid: 500
-    ssh_keys: []
+    ssh_keys:
+      - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIGGXKSlE/FSomEuI4NqZ2adsMuBKYeaS4cWVD0HWag1zAAAABHNzaDo= yubi_primary
     krb: present
   jgiannelos:
     ensure: present
