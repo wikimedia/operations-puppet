@@ -133,10 +133,10 @@ profile::server_depool:
 profile::server_pool:
   policy: skip
 
-# kafka-configurator runs on this broker only, reporting what it would
-# change without changing it (dry_run)
+# kafka-configurator runs on this broker only, and applies the topic
+# settings declared below
 profile::kafka::configurator::runner_host: kafka-jumbo1010.eqiad.wmnet
-profile::kafka::configurator::dry_run: true
+profile::kafka::configurator::dry_run: false
 profile::kafka::configurator::topics:
   # Settings not listed for a topic come from the broker config in this
   # file, e.g. retention: profile::kafka::broker::log_retention_hours
