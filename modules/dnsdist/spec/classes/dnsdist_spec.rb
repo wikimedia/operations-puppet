@@ -23,7 +23,10 @@ describe 'dnsdist' do
           is_expected.to contain_file('/etc/dnsdist/dnsdist.conf')
             .with_ensure('present')
             .with_content(/^newServer/)
-            .with_content(/^addDOHLocal/)
+            .with_content(/^\s*addDOHLocal/)
+            .with_content(/^\s*addDOHLocal/)
+            .with_content(/^\s*addDOHLocal/)
+            .with_content(/^\s*addDOHLocal/)
             .with_content(/^addTLSLocal/)
         end
       end
