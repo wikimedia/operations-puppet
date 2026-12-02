@@ -209,10 +209,11 @@ class mediabackup::worker (
     }
 
     git::clone { 'operations/mediawiki-config':
-        ensure    => present,
-        directory => '/srv/mediawiki-config',
-        owner     => $sys_user_name,
-        group     => $sys_user_name,
+        ensure        => latest,
+        update_method => 'checkout',
+        directory     => '/srv/mediawiki-config',
+        owner         => $sys_user_name,
+        group         => $sys_user_name,
     }
 
     # Services for mediabackups
