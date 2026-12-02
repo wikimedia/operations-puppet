@@ -1191,6 +1191,7 @@ profile::cache::haproxy::allowed_methods:
 
 # We don't use requestctl here
 profile::conftool::requestctl_client::admin_groups: []
+profile::conftool::requestctl_client::fetch_ipblocks::active_server: "%{facts.networking.fqdn}"
 
 profile::cache::haproxy::use_benthos: false
 

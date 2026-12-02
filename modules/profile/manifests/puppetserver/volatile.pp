@@ -8,7 +8,6 @@
 # @param geoip_fetch_private Fetch the proprietary paid-for MaxMind database
 # @param ip_reputation_config The configuration of the ip reputation download script
 # @param ip_reputation_proxies The list of proxy families to use in the ip reputation script
-# @param root_token The root token used by the requestctl cli
 # @param cidergrinder_ensure ensure parameter for the cidergrinder package and timer
 class profile::puppetserver::volatile (
     Optional[Stdlib::HTTPUrl] $http_proxy            = lookup('http_proxy'),
@@ -16,7 +15,6 @@ class profile::puppetserver::volatile (
     # Should be defined in the private repo.
     Hash[String, Any]         $ip_reputation_config  = lookup('profile::puppetserver::volatile::ip_reputation_config'),
     Array[String]             $ip_reputation_proxies = lookup('profile::puppetserver::volatile::ip_reputation_proxies'),
-    String                    $root_token            = lookup('profile::conftool::hiddenparma::root_token'),
     Optional[String[1]]       $cdn_private_git_token = lookup('profile::puppetserver::volatile::cdn_private_git_token', { 'default_value' => undef }),
     Wmflib::Ensure            $cidergrinder_ensure   = lookup('profile::puppetserver::volatile::cidergrinder_ensure', { 'default_value' => 'absent' }),
 ) {
@@ -42,14 +40,7 @@ class profile::puppetserver::volatile (
 
     # Needed by update-netboot-image
     stdlib::ensure_packages('pax')
-    if $profile::puppetserver::enable_ca {
-        class { 'external_clouds_vendors':
-            user        => 'root',
-            manage_user => false,
-            http_proxy  => $http_proxy,
-            api_token   => $root_token,
-        }
-    }
+
     class { 'ip_reputation_vendors':
         ensure         => stdlib::ensure(!$ip_reputation_proxies.empty()),
         user           => 'root',

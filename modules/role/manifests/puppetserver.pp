@@ -13,6 +13,7 @@ class role::puppetserver {
     # conftool
     include profile::conftool::master
     include profile::conftool::requestctl_client
+    include profile::conftool::requestctl_client::fetch_ipblocks
     require profile::conftool::state
     require profile::conftool::conftool2git
 }

@@ -90,4 +90,8 @@ class profile::wmcs::waf::hiddenparma (
     root_token   => $root_token,
     admin_groups => $authorized_groups.map |String[1] $ldap_group| { $ldap_group.regsubst('^cn=([^,]+),.*$', '\1') },
   }
+  class { 'profile::conftool::requestctl_client::fetch_ipblocks':
+    base_url   => "https://${domain}",
+    root_token => $root_token,
+  }
 }
