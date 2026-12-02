@@ -166,10 +166,11 @@ END
         output.push('SSLProtocol all -SSLv2 -SSLv3 -TLSv1 -TLSv1.1')
       end
       cipherlist = ciphersuites[ciphersuite].reject{|x| x =~ /^TLS_/}.join(':')
+      # rubocop:disable Naming/VariableNumber
       cipherlist_tls1_3 = ciphersuites[ciphersuite].reject{|x| x !~ /^TLS_/}.join(':')
       output.push("SSLCipherSuite #{cipherlist}")
       output.push("SSLCipherSuite TLSv1.3 #{cipherlist_tls1_3}")
-      # Note: missing config to restrict ECDH curves
+      # NOTE: missing config to restrict ECDH curves
       output.push('SSLHonorCipherOrder On')
       output.push('SSLOpenSSLConfCmd DHParameters "/etc/ssl/dhparam.pem"')
       if do_hsts

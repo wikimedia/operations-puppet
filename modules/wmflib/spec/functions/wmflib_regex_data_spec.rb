@@ -12,6 +12,7 @@ unless defined?(Puppet)
         FakeFunction.class_eval(&block)
       end
     end
+
     def self.debug(_msg); end
   end
 

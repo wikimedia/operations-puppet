@@ -8,6 +8,8 @@ AllCops:
   TargetRubyVersion: 2.7
   StyleGuideCopsOnly: true
   DisplayCopNames: true
+  # Disable recommendations for eg rubocop-rake
+  SuggestExtensions: false
   NewCops: enable
   Exclude:
     # core modules

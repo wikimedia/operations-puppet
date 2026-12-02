@@ -644,6 +644,7 @@ class TaskGen < ::Rake::TaskLib
 
         unless py_files[:py3].empty?
           desc 'Run flake8 on python3 files via tox'
+          # rubocop:disable Naming/VariableNumber
           task :flake8_3 do
             shell_python3_files = Shellwords.join(py_files[:py3])
             raise "Flake8 failed" unless system("tox -e py3-pep8 -- #{shell_python3_files}")
