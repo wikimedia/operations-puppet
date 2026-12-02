@@ -8,3 +8,6 @@ ExecReload=/usr/bin/dnsdist -e 'reloadAllCertificates()'
 # ProtectSystem: We don't write anything to disk so let's use 'strict' instead
 # of the Debian default, 'full'.
 ProtectSystem=strict
+
+# Package shipped unit file sets 16384
+LimitNOFile=65536
