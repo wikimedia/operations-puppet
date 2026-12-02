@@ -48,7 +48,6 @@ Components: main
  component/pybal
  component/rsyslog-k8s
  component/varnish6
- thirdparty/amd-rocm54
  thirdparty/bigtop15
  thirdparty/bigtop34
  thirdparty/ceph-octopus
@@ -81,7 +80,6 @@ Components: main
 UDebComponents: main
 Update:
 # sorted list, leading whitespace matters!
- amd-rocm54
  cidergrinder-bullseye
  confluent7
  confluent75
@@ -250,9 +248,7 @@ Components: main
  component/puppet7
  component/thumbor
  component/zookeeper34
- thirdparty/amd-rocm64
  thirdparty/amd-rocm702
- thirdparty/amd-rocm723
  thirdparty/confluent77
  thirdparty/docker
  thirdparty/documentdb
@@ -277,9 +273,7 @@ Components: main
 UDebComponents: main
 Update:
 # sorted list, leading whitespace matters!
- amd-rocm64
  amd-rocm702
- amd-rocm723
  cidergrinder-trixie
  confluent77
  conftool-trixie

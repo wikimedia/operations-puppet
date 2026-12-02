@@ -10,44 +10,21 @@
 #  The ROCm version to deploy in digits without dots.
 #  The version corresponds to a component in reprepro,
 #  so please check the supported versions before setting it.
-#  Default: "42"
-#
-# [*allow_gpu_broader_access*]
-#  Add udev custom rules to allow access to the GPU devices (kfd, renderXXXX)
-#  by "others" in order to bypass any group restriction (for example, by the render
-#  group). This should be enabled only on nodes without shared/multi-user setup
-#  (for example, k8s nodes but not stat100x nodes).
-#  Default: false
-#
-# [*is_kubernetes_node*]
-#  Whether or not the host is a kubernetes node.
-#  Default: false
+#  Default: "61"
 #
 class amd_rocm (
-    String $version = '42',
+    String $version = '61',
 ) {
 
-    $supported_versions = ['42', '431', '45', '54', '61']
+    $supported_versions = ['61', '724-jammy']
 
     if ! ($version in $supported_versions) {
         fail('The version of ROCm requested is not supported or misspelled.')
     }
 
-    if debian::codename::eq('bullseye') and ! ($version == '54') {
-        fail('Please use ROCm 5.4 with Bullseye, other versions are not supported.')
-    }
-
-    if debian::codename::eq('bookworm') and ! ($version == '61') {
-        fail('Please use ROCm 6.1 with Bookworm, other versions are not supported.')
-    }
-
-    # rock-dkms quietly skips compiling the kernel module if we don't
-    # have the headers for the revelant kernels installed. So before we
-    # add the ROCm packages to the machine, install the kernel headers.
-    # We don't fold this install into the package list below since we
-    # can't rely on apt/dpkg getting the ordering right.
-    package{'linux-headers-amd64':
-        ensure => present,
+    # All supported versions are only in bookworm-wikimedia.
+    if debian::codename::ge('trixie') {
+        fail('The amd_rocm class does not support Trixie or later, only Bookworm.')
     }
 
     # Note: the miopen-opencl package is imported
@@ -58,9 +35,9 @@ class amd_rocm (
     # trying to overwrite '/opt/rocm/miopen/bin/MIOpenDriver',
     # which is also in package miopen-hip 2.0.0-7a8f787
     $_basepkgs = [
+        'fake-mesa-amdgpu-va-drivers',
         'hsa-rocr-dev',
         'miopen-hip',
-        'mivisionx',
         'radeontop',
         'rccl',
         'rocblas',
@@ -74,25 +51,14 @@ class amd_rocm (
         'rocm-utils',
         'rocrand',
         'rocm-smi-lib',
-        'migraphx'
     ]
 
-    # See workarounds outlined in https://github.com/RadeonOpenCompute/ROCm/issues/1125#issuecomment-925362329
-    if debian::codename::eq('bullseye') {
-        $basepkgs = $_basepkgs + [
-          'fake-libgcc-7-dev',
-          'fake-libpython3.8',
-          'libstdc++-10-dev',
-          'libgcc-10-dev'
-        ]
-    } elsif debian::codename::eq('bookworm') {
-        $basepkgs = $_basepkgs + [
-          'fake-mesa-amdgpu-va-drivers',
-        ]
+    # The amd-rocm724-jammy component does not mirror mivisionx and
+    # migraphx, so only install them for versions that have them.
+    if $version == '61' {
+        $basepkgs = $_basepkgs + ['mivisionx', 'migraphx']
     } else {
-        $basepkgs = $_basepkgs + [
-          'hsakmt-roct'
-        ]
+        $basepkgs = $_basepkgs
     }
 
     apt::package_from_component { "amd-rocm${version}":

@@ -118,15 +118,7 @@ Architectures: amd64
 VerifyRelease: 7EA0A9C3F273FCD8
 ListShellHook: grep-dctrl \( -X -P docker-ce -a -FVersion --ge 5:29.10 \) -o \( -X -P containerd.io -a -FVersion --ge 2.4.2 \) -o \( -X -P docker-ce-cli -a -FVersion --ge 5:29.10 \) -o \( -X -P docker-buildx-plugin -a -FVersion --ge 0.39 \) -o \( -X -P docker-compose-plugin -a -FVersion --ge 5.7 \) || [ $? -eq 1 ]
 
-Name: amd-rocm54
-Method: http://repo.radeon.com/rocm/apt/5.4/
-Suite: focal
-Components: main>thirdparty/amd-rocm54
-UDebComponents:
-Architectures: amd64
-VerifyRelease: 9386B48A1A693C5C
-ListShellHook: grep-dctrl -e -S '^(rocthrust|hipcub|hcc|hip-hcc|hip-base|hip-doc|hip-samples|hip-rocclr|llvm-amdgpu|rocm-gdb|rocm-dbgapi|rocm-smi-lib|rocm-debug-agent|roctracer-dev|hsa-rocr-dev|hsakmt-roct|miopen-hip|miopen-opencl|mivisionx|rocblas|rocfft|rocm-cmake|rocm-dev|rocm-device-libs|rocm-opencl|rocm-opencl-dev|rocm-utils|rocrand|hsakmt-roct-dev|rocprofiler-dev|hip_hcc|hip_base|rocm-clang-ocl|hip_doc|hip_samples|rccl|rocm-libs|hipblas|rocminfo|comgr|rocr_debug_agent|hsa-amd-aqlprofile|rocsparse|hipsparse|rocalution|rocprim|miopengemm|hip-rocclr|rocsolver|migraphx|half|openmp-extras|hipfft|rocm-core|hsa-rocr|hipify-clang|hip-runtime-amd|rocm-llvm|openmp-extras-runtime|rocm-ocl-icd|hip-dev|openmp-extras-dev|hipblas-dev|hipcub-dev|hipfft-dev|hipsolver|hipsolver-dev|hipsparse-dev|miopen-hip-dev|rccl-dev|rocalution-dev|rocblas-dev|rocfft-dev|rocprim-dev|rocrand-dev|rocsolver-dev|rocsparse-dev|rocthrust-dev|rocwmma-dev)$' || [ $? -eq 1 ]
-
+# Used directly by statboxes as of 20261202
 Name: amd-rocm61
 Method: http://repo.radeon.com/rocm/apt/6.1/
 Suite: jammy
@@ -136,6 +128,7 @@ Architectures: amd64
 VerifyRelease: 9386B48A1A693C5C
 ListShellHook: grep-dctrl -e -S '^(amd-smi-lib|comgr|composablekernel-dev|half|hcc|hip-base|hip-dev|hip-doc|hip-hcc|hip-rocclr|hip-runtime-amd|hip-samples|hip_base|hip_doc|hip_hcc|hip_samples|hipcc|hipblas|hipblas-dev|hipblaslt|hipblaslt-dev|hipcub|hipcub-dev|hipfft|hipfft-dev|hipify-clang|hiprand|hiprand-dev|hipsolver|hipsolver-dev|hipsparse|hipsparse-dev|hipsparselt|hipsparselt-dev|hiptensor|hiptensor-dev|hsa-amd-aqlprofile|hsa-rocr|hsa-rocr-dev|hsakmt-roct|hsakmt-roct-dev|llvm-amdgpu|migraphx|miopen-hip|miopen-hip-dev|mivisionx|openmp-extras|openmp-extras-dev|openmp-extras-runtime|rccl|rccl-dev|rocalution|rocalution-dev|rocblas|rocblas-dev|rocfft|rocfft-dev|rocm-clang-ocl|rocm-cmake|rocm-core|rocm-dbgapi|rocm-debug-agent|rocm-dev|rocm-device-libs|rocm-gdb|rocm-hip-runtime|rocm-language-runtime|rocm-libs|rocm-llvm|rocm-opencl|rocm-opencl-dev|rocm-opencl-icd-loader|rocm-smi-lib|rocm-utils|rocminfo|rocprim|rocprim-dev|rocprofiler|rocprofiler-dev|rocprofiler-plugins|rocprofiler-register|rocr_debug_agent|rocrand|rocrand-dev|rocsolver|rocsolver-dev|rocsparse|rocsparse-dev|rocthrust|rocthrust-dev|roctracer|roctracer-dev|rocwmma-dev|rpp)$' || [ $? -eq 1 ]
 
+# Used by prodimages (ml/vllm085/Dockerfile.template) as of 20261202
 Name: amd-rocm63
 Method: http://repo.radeon.com/rocm/apt/6.3/
 Suite: jammy
@@ -145,15 +138,7 @@ Architectures: amd64
 VerifyRelease: 9386B48A1A693C5C
 ListShellHook: grep-dctrl -e -S '^(amd-smi-lib|comgr|composablekernel-dev|half|hip-dev|hip-doc|hip-runtime-amd|hip-samples|hipcc|hipblas|hipblas-dev|hipblas-common-dev|hipblaslt|hipblaslt-dev|hipcub-dev|hipfft|hipfft-dev|hipify-clang|hiprand|hiprand-dev|hipsolver|hipsolver-dev|hipsparse|hipsparse-dev|hipsparselt|hipsparselt-dev|hiptensor|hiptensor-dev|hsa-amd-aqlprofile|hsa-rocr|hsa-rocr-dev|migraphx|miopen-hip|miopen-hip-dev|mivisionx|openmp-extras-dev|openmp-extras-runtime|rccl|rccl-dev|rocalution|rocalution-dev|rocblas|rocblas-dev|rocfft|rocfft-dev|rocm-cmake|rocm-core|rocm-dbgapi|rocm-debug-agent|rocm-dev|rocm-device-libs|rocm-gdb|rocm-hip-runtime|rocm-language-runtime|rocm-libs|rocm-llvm|rocm-opencl|rocm-opencl-dev|rocm-smi-lib|rocm-utils|rocminfo|rocprim-dev|rocprofiler|rocprofiler-dev|rocprofiler-plugins|rocprofiler-register|rocprofiler-sdk|rocprofiler-sdk-roctx|rocrand|rocrand-dev|rocsolver|rocsolver-dev|rocsparse|rocsparse-dev|rocthrust-dev|roctracer|roctracer-dev|rocwmma-dev|rpp)$' || [ $? -eq 1 ]
 
-Name: amd-rocm64
-Method: http://repo.radeon.com/rocm/apt/6.4/
-Suite: noble
-Components: main>thirdparty/amd-rocm64
-UDebComponents:
-Architectures: amd64
-VerifyRelease: 9386B48A1A693C5C
-ListShellHook: grep-dctrl -e -S '^(amd-smi-lib|rocm-core)$' || [ $? -eq 1 ]
-
+# Used by prodimages (ml/vllm014/Dockerfile.template) as of 20261202
 Name: amd-rocm70
 Method: http://repo.radeon.com/rocm/apt/7.0/
 Suite: jammy
@@ -163,6 +148,7 @@ Architectures: amd64
 VerifyRelease: 9386B48A1A693C5C
 ListShellHook: grep-dctrl -e -S '^(amd-smi-lib|amd-smi-lib-asan-dbgsym|comgr|comgr-asan-dbgsym|composablekernel-dev|half|hip-dev|hip-doc|hip-runtime-amd|hip-runtime-amd-asan-dbgsym|hip-samples|hipcc|hipblas|hipblas-dev|hipblas-common-dev|hipblaslt|hipblaslt-dev|hipcub-dev|hipfft|hipfft-asan-dbgsym|hipfft-dev|hipfort-dev|hipify-clang|hiprand|hiprand-asan-dbgsym|hiprand-dev|hipsolver|hipsolver-dev|hipsparse|hipsparse-asan-dbgsym|hipsparse-dev|hipsparselt|hipsparselt-dev|hiptensor|hiptensor-dev|hsa-amd-aqlprofile|hsa-rocr|hsa-rocr-asan-dbgsym|hsa-rocr-dev|migraphx|miopen-hip|miopen-hip-dev|mivisionx|mivisionx-asan-dbgsym|openmp-extras-dev|openmp-extras-runtime|rccl|rccl-asan-dbgsym|rccl-dev|rocalution|rocalution-asan-dbgsym|rocalution-dev|rocblas|rocblas-dev|rocfft|rocfft-asan-dbgsym|rocfft-dev|rocm-cmake|rocm-core|rocm-core-asan-dbgsym|rocm-core-dbgsym|rocm-dbgapi|rocm-dbgapi-asan-dbgsym|rocm-debug-agent|rocm-debug-agent-asan-dbgsym|rocm-dev|rocm-device-libs|rocm-gdb|rocm-hip|rocm-hip-runtime|rocm-language-runtime|rocm-libs|rocm-llvm|rocm-opencl|rocm-opencl-asan-dbgsym|rocm-opencl-dev|rocm-openmp|rocm-smi-lib|rocm-smi-lib-asan-dbgsym|rocm-utils|rocminfo|rocprim-dev|rocprofiler|rocprofiler-asan-dbgsym|rocprofiler-dev|rocprofiler-plugins|rocprofiler-register|rocprofiler-register-fmt-core|rocprofiler-sdk|rocprofiler-sdk-rocpd|rocprofiler-sdk-rocpd-dbgsym|rocprofiler-sdk-roctx|rocpydecode|rocrand|rocrand-dev|rocsolver|rocrand-asan-dbgsym|rocsolver-dev|rocshmem-dev|rocsparse|rocsparse-dev|rocthrust-dev|roctracer|roctracer-asan-dbgsym|roctracer-dev|rocwmma-dev|rpp|rpp-asan-dbgsym)$' || [ $? -eq 1 ]
 
+# Used by prodimages (ml/vllm022/Dockerfile.template) as of 20261202
 Name: amd-rocm72
 Method: http://repo.radeon.com/rocm/apt/7.2/
 Suite: jammy
@@ -172,6 +158,7 @@ Architectures: amd64
 VerifyRelease: 9386B48A1A693C5C
 ListShellHook: grep-dctrl -e -S '^(amd-smi-lib|comgr|composablekernel-dev|half|hip-dev|hip-doc|hip-runtime-amd|hip-samples|hipblas|hipblas-common-dev|hipblas-dev|hipblaslt|hipblaslt-dev|hipcc|hipcub-dev|hipfft|hipfft-dev|hipify-clang|hiprand|hiprand-dev|hipsolver|hipsolver-dev|hipsparse|hipsparse-dev|hipsparselt|hipsparselt-dev|hiptensor|hiptensor-dev|hsa-amd-aqlprofile|hsa-rocr|hsa-rocr-dev|miopen-hip|miopen-hip-dev|openmp-extras-dev|openmp-extras-runtime|rccl|rccl-dev|rocalution|rocalution-dev|rocblas|rocblas-dev|rocfft|rocfft-dev|rocm-cmake|rocm-core|rocm-dbgapi|rocm-debug-agent|rocm-dev|rocm-device-libs|rocm-gdb|rocm-libs|rocm-llvm|rocm-opencl|rocm-opencl-dev|rocm-smi-lib|rocm-utils|rocminfo|rocprim-dev|rocprofiler|rocprofiler-dev|rocprofiler-plugins|rocprofiler-register|rocprofiler-sdk|rocprofiler-sdk-rocpd|rocprofiler-sdk-roctx|rocrand|rocrand-dev|rocsolver|rocsolver-dev|rocsparse|rocsparse-dev|rocthrust-dev|roctracer|roctracer-dev|rocwmma-dev)$' || [ $? -eq 1 ]
 
+# Used by profile::amd_gpu (amd-smi on trixie GPU hosts) as of 20261202
 Name: amd-rocm702
 Method: http://repo.radeon.com/rocm/apt/7.0.2/
 Suite: noble
@@ -181,19 +168,13 @@ Architectures: amd64
 VerifyRelease: 9386B48A1A693C5C
 ListShellHook: grep-dctrl -e -S '^(amd-smi-lib|rocm-core)$' || [ $? -eq 1 ]
 
-Name: amd-rocm723
-Method: http://repo.radeon.com/rocm/apt/7.2.3/
-Suite: noble
-Components: main>thirdparty/amd-rocm723
-UDebComponents:
-Architectures: amd64
-VerifyRelease: 9386B48A1A693C5C
-ListShellHook: grep-dctrl -e -S '^(amd-smi-lib|comgr|composablekernel-dev|half|hip-dev|hip-doc|hip-runtime-amd|hip-samples|hipblas|hipblas-common-dev|hipblas-dev|hipblaslt|hipblaslt-dev|hipcc|hipcub-dev|hipfft|hipfft-dev|hipify-clang|hiprand|hiprand-dev|hipsolver|hipsolver-dev|hipsparse|hipsparse-dev|hipsparselt|hipsparselt-dev|hiptensor|hiptensor-dev|hsa-amd-aqlprofile|hsa-rocr|hsa-rocr-dev|miopen-hip|miopen-hip-dev|openmp-extras-dev|openmp-extras-runtime|rccl|rccl-dev|rocalution|rocalution-dev|rocblas|rocblas-dev|rocfft|rocfft-dev|rocm-cmake|rocm-core|rocm-dbgapi|rocm-debug-agent|rocm-dev|rocm-device-libs|rocm-gdb|rocm-libs|rocm-llvm|rocm-opencl|rocm-opencl-dev|rocm-smi-lib|rocm-utils|rocminfo|rocprim-dev|rocprofiler|rocprofiler-dev|rocprofiler-plugins|rocprofiler-register|rocprofiler-sdk|rocprofiler-sdk-rocpd|rocprofiler-sdk-roctx|rocrand|rocrand-dev|rocsolver|rocsolver-dev|rocsparse|rocsparse-dev|rocthrust-dev|roctracer|roctracer-dev|rocwmma-dev)$' || [ $? -eq 1 ]
-
 # The -jammy suffix here is to make sure we can switch machines that are on
 # trixie or later to the Noble suite of the 7.2.4 library version when the time
 # comes. Jammy is only intended for bookworm hosts, and those will go away in
-# the midterm. For trixie hosts, use the 7.2.3 repo above.
+# the midterm. For trixie hosts, make a new repo with 7.2.4 (or some other
+# suitable version)
+#
+# Used directly by ml-lab as of 20261202
 Name: amd-rocm724-jammy
 Method: http://repo.radeon.com/rocm/apt/7.2.4/
 Suite: jammy

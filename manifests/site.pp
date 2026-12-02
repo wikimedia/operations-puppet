@@ -1957,11 +1957,11 @@ node /^ml-staging200[123]\.codfw\./ {
     role(ml_k8s::staging::worker)
 }
 
-node /^ml-lab100[12]\.eqiad\./ {
+node /^ml-lab1002\.eqiad\./ {
     role(ml_lab::gpu)
 }
 
-node /^ml-build100[12]\.eqiad\./ {
+node /^ml-build1001\.eqiad\./ {
     role(ml_builder)
 }
 
