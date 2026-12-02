@@ -1,0 +1,24 @@
+# Configuration for profile::extbackups::server (rclone serve restic in podman).
+profile::extbackups::server::ensure: absent
+# Container image providing rclone, must be available to the host's registry.
+profile::extbackups::server::image: ~
+profile::extbackups::server::port: 8443
+# Name of the rclone remote (a key of "remotes") backups are stored on.
+profile::extbackups::server::remote: ~
+profile::extbackups::server::remote_path: ''
+# Non-secret rclone remote options, e.g.
+#   cloud:
+#     type: s3
+#     provider: Other
+#     endpoint: https://s3.example.org
+profile::extbackups::server::remotes: {}
+profile::extbackups::server::pki_label: discovery
+# Clients cannot delete or overwrite data when true.
+profile::extbackups::server::append_only: true
+# Hosts allowed to connect to the port.
+profile::extbackups::server::allowed_clients: []
+# Private hiera (not here):
+# profile::extbackups::server::remote_secrets: private  # name => {access_key_id: .., secret_access_key: ..}
+# profile::extbackups::server::users: private           # user => password
+# profile::extbackups::server::htpasswd_salt: private   # 8 characters
+# profile::extbackups::master_key: private              # restic master key, never deployed to hosts

@@ -1,0 +1,10 @@
+<%- | Hash[String[1], Hash[String[1], Variant[String, Integer, Boolean, Sensitive[String]]]] $remotes | -%>
+<%#- SPDX-License-Identifier: Apache-2.0 -%>
+# This file is managed by Puppet (extbackups::server). DO NOT EDIT.
+<% $remotes.each |$name, $options| { -%>
+
+[<%= $name %>]
+<%   $options.each |$key, $value| { -%>
+<%= $key %> = <%= $value ? { Sensitive => $value.unwrap, default => $value } %>
+<%   } -%>
+<% } -%>

@@ -5,4 +5,6 @@ class role::mariadb::core_test {
     require profile::mariadb::packages_wmf
     include profile::mariadb::wmfmariadbpy
     include profile::mariadb::core_test
+    include profile::extbackups::server
+    include profile::extbackups::client
 }

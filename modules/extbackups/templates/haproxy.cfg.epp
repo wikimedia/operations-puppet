@@ -1,0 +1,50 @@
+<%- | Stdlib::Port            $port,
+      Optional[Stdlib::Unixpath] $tls_cert,
+      Optional[Stdlib::Unixpath] $tls_key,
+| -%>
+<%#- SPDX-License-Identifier: Apache-2.0 -%>
+# This file is managed by Puppet (extbackups::server). DO NOT EDIT.
+global
+    log stdout format raw local0
+    maxconn 1024
+
+defaults
+    mode http
+    log global
+    option httplog
+    option dontlognull
+    option forwardfor
+    retries 3
+    timeout connect 5s
+    timeout client  10m      # restic uploads/downloads can be long-running
+    timeout server  10m
+    timeout http-request 30s
+
+# Use the container's DNS (podman's aardvark-dns) so service names resolve
+resolvers podman
+    parse-resolv-conf
+    hold valid 10s
+
+frontend restic_in
+    mode tcp
+    bind :<%= $port %>
+    default_backend rclone_servers
+
+backend rclone_servers
+    mode tcp
+    balance roundrobin
+<% if $tls_cert =~ String[1] and  $tls_key =~ String[1] { -%>
+    option ssl-hello-chk
+<% } -%>
+    # Plain TCP health check: rclone requires basic auth on every HTTP
+    # request, so an HTTP check would just see 401s.
+    default-server check inter 5s fall 3 rise 2 resolvers podman init-addr libc,none
+    server rclone1 rclone1:<%= $port %>
+    server rclone2 rclone2:<%= $port %>
+    server rclone3 rclone3:<%= $port %>
+
+#frontend stats
+#    bind :8404
+#    stats enable
+#    stats uri /stats
+#    stats refresh 10s

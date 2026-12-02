@@ -1,0 +1,8 @@
+# Configuration for profile::extbackups::client (restic sender).
+profile::extbackups::client::ensure: absent
+# Host running profile::extbackups::server.
+profile::extbackups::client::server: ~
+profile::extbackups::client::port: 28001
+# Private hiera (not here), usually per host:
+# profile::extbackups::client::rest_password: private
+# profile::extbackups::client::instance_key: private

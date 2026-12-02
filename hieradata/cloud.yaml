@@ -1221,3 +1221,17 @@ dumps_use_nfs_lb: true
 
 profile::cloudceph::osd::slow_ops_threshold: 8
 profile::cloudceph::osd::slow_ops_window_seconds: 14400
+
+# extbackups
+profile::extbackups::client::ensure: absent
+profile::extbackups::client::server: ~
+profile::extbackups::client::port: 8443
+profile::extbackups::server::ensure: absent
+profile::extbackups::server::image: ~
+profile::extbackups::server::port: 8443
+profile::extbackups::server::remote: ~
+profile::extbackups::server::remote_path: ''
+profile::extbackups::server::remotes: {}
+profile::extbackups::server::pki_label: discovery
+profile::extbackups::server::append_only: true
+profile::extbackups::server::allowed_clients: []
