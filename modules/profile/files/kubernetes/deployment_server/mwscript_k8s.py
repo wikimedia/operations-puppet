@@ -48,7 +48,7 @@ RELEASES = {
 # NOTE: If you are changing this, consider also logging a message indicating that (1) fallback is
 # possible via --php_version or (2) (if used) fallback will be removed at a later date.
 # See https://gerrit.wikimedia.org/r/1131351 for an example.
-DEFAULT_RELEASES_PHP_VERSION = '8.3'
+DEFAULT_RELEASES_PHP_VERSION = '8.5'
 
 
 class ClientError(Exception):
@@ -416,6 +416,18 @@ def start(args: argparse.Namespace) -> dict[str, str]:
     else:
         command = ['/usr/local/bin/mwscript']
         mwscript_args = [args.script_name, *args.script_args]
+
+    # TODO: T439955 - Remove these messages when fallback to 7.4 is removed.
+    if args.mediawiki_image is None:
+        if args.php_version is None:
+            logger.info(
+                'ℹ️ Your job will run on PHP 8.5 (T439955). If you encounter a compatibility '
+                'issue, you can use --php_version 8.3 to explicitly select 8.3.')
+        elif args.php_version == '8.3':
+            logger.info(
+                'ℹ️ The ability to select PHP 8.3 via --php_version will be removed (T439955). '
+                'If you have selected this due to an 8.5 compatibility issue, please prioritize '
+                'addressing the underlying problem.')
 
     # Since mwscript.args is a list, passing it on the helmfile command line would get into some
     # messy escaping. Instead, we'll write it to a values file, and pass that *path* to helmfile. As
