@@ -216,6 +216,16 @@ def merge_adjacent(nets: Set[str]) -> Set[str]:
     return {str(net) for net in merged}
 
 
+def get_requestctl_env(api_token) -> dict[str, str]:
+    env = {"REQUESTCTL_API_TOKEN": api_token}
+
+    base_url = os.environ.get("REQUESTCTL_BASE_URL")
+    if base_url:
+        env["REQUESTCTL_BASE_URL"] = base_url
+
+    return env
+
+
 def requestctl_apply(slug, data, api_token) -> subprocess.CompletedProcess:
     """Run requestctl apply on the requested ipblock"""
     try:
@@ -223,7 +233,7 @@ def requestctl_apply(slug, data, api_token) -> subprocess.CompletedProcess:
         yaml.dump(data, tmp)
         cmd = ["/usr/bin/requestctl", "apply", "ipblock", slug, "-f", tmp.name]
         result = subprocess.run(
-            cmd, check=True, text=True, capture_output=True, env={"REQUESTCTL_API_TOKEN": api_token}
+            cmd, check=True, text=True, capture_output=True, env=get_requestctl_env(api_token)
         )
         logging.debug("Output of running requestctl apply: %s", result.stdout)
         return result
@@ -235,7 +245,7 @@ def requestctl_fetch_all(api_token) -> subprocess.CompletedProcess:
     """Run requestctl to fetch all ipblock-source data"""
     cmd = ["/usr/bin/requestctl", "fetch", "--all", "--verbose"]
     result = subprocess.run(
-        cmd, check=True, text=True, capture_output=True, env={"REQUESTCTL_API_TOKEN": api_token}
+        cmd, check=True, text=True, capture_output=True, env=get_requestctl_env(api_token)
     )
     logging.debug("Output of running requestctl fetch: %s", result.stdout)
     return result
@@ -245,7 +255,7 @@ def requestctl_update_provenance_map(api_token) -> subprocess.CompletedProcess:
     """Run requestctl to commit ipblock map changes"""
     cmd = ["/usr/bin/requestctl", "update-provenance-map"]
     result = subprocess.run(
-        cmd, check=True, text=True, capture_output=True, env={"REQUESTCTL_API_TOKEN": api_token}
+        cmd, check=True, text=True, capture_output=True, env=get_requestctl_env(api_token)
     )
     logging.debug("Output of running requestctl update-provenance-map: %s", result.stdout)
     return result
