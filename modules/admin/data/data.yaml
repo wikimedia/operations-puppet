@@ -6128,7 +6128,8 @@ users:
     uid: 45162
     gid: 500
     krb: present
-    ssh_keys: []
+    ssh_keys:
+      - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIFrq58Jo4DYHQds/Cn2Y8dQfuvBJ44w47Xqtgc1LONuMAAAABHNzaDo= yubi_nfc
   nathillard:
     ensure: present
     realname: Nat Hillard
