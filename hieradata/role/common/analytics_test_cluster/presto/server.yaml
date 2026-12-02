@@ -173,9 +173,13 @@ profile::presto::server::catalogs:
 # Connector access control rules for the Iceberg catalog. T445963
 # The Iceberg connector reads these rules on each node, so keep this block
 # the same in coordinator.yaml and presto/server.yaml.
-# Superset and GrowthBook must not read the Iceberg metadata tables
-# ($partitions, $files, ...). These run on the coordinator, outside the
-# Presto memory accounting, and can make it go out of memory.
+# Superset and GrowthBook must not read wmf_traffic.webrequest_v2 or its
+# metadata tables. The $partitions query on this table runs on the
+# coordinator, outside the Presto memory accounting, and makes it go out of
+# memory. Use Spark for this table.
+# Presto checks $partitions and $properties against the base table, so a
+# rule on these names has no effect. Deny the base table to stop them.
+# The first rule that matches applies, so keep this rule first.
 profile::presto::server::access_control_rules:
   iceberg:
     schemas:
@@ -184,7 +188,8 @@ profile::presto::server::access_control_rules:
       - owner: true
     tables:
       - user: 'superset|growthbook'
-        table: '.*\$(partitions|files|manifests|snapshots|history|properties|refs|metadata_log_entries|changelog)'
+        schema: 'wmf_traffic'
+        table: 'webrequest_v2(\$.*)?'
         privileges: []
       - user: 'superset|growthbook'
         privileges: ['SELECT']
