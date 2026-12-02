@@ -8545,3 +8545,7 @@ ldap_only_users:
     ensure: present
     realname: Aki Nakanishi
     email: anakanishi@wikimedia.org
+  tstallmann:
+    ensure: present
+    realname: Tim Stallmann
+    email: tstallmann@wikimedia.org
