@@ -1,0 +1,89 @@
+# SPDX-License-Identifier: Apache-2.0
+varnishtest "do_gzip is skipped for passes when the client lacks A-E: gzip"
+server s1 {
+    rxreq
+    expect req.url == "/pass"
+    txresp -hdr "Content-Type: text/html" -bodylen 2865
+
+    rxreq
+    expect req.url == "/pass"
+    txresp -hdr "Content-Type: text/html" -bodylen 2865
+
+    rxreq
+    expect req.url == "/wiki/Cache"
+    txresp -hdr "Content-Type: text/html" -bodylen 2865
+
+} -start
+
+varnish v1 -arg "-p vcl_path=${vcl_path} -p vcc_err_unref=false -p vcc_allow_inline_c=true -p cc_command='${cc_command}' -p http_gzip_support=on" -vcl+backend {
+   backend vtc_backend {
+       .host = "${s1_addr}"; .port = "${s1_port}";
+   }
+
+   include "${basepath}/usr/share/varnish/tests/wikimedia_misc-frontend.vcl";
+}
+
+# Attach the "wikimedia_misc" label to wikimedia_misc-frontend.vcl
+varnish v1 -cli "vcl.label wikimedia_misc vcl1"
+
+varnish v1 -vcl {
+    backend vtc_backend {
+        .host = "${s1_addr}"; .port = "${s1_port}";
+    }
+
+    include "${basepath}/usr/share/varnish/tests/wikimedia_text-frontend.vcl";
+} -start
+
+
+# pass without gzip: no compression, no gunzip
+client c1 {
+    # X-Wikimedia-Debug triggers a return (pass)
+    txreq -url "/pass" -hdr "Host: es.wikipedia.org" -hdr "X-Forwarded-Proto: https" -hdr "X-Wikimedia-Debug: true"
+    rxresp
+    expect resp.status == 200
+    expect resp.http.Content-Encoding == <undef>
+    expect resp.bodylen == 2865
+} -run
+
+varnish v1 -expect n_gzip == 0
+varnish v1 -expect n_gunzip == 0
+
+# pass with gzip: compressed by Varnish, delivered as-is
+client c2 {
+    txreq -url "/pass" -hdr "Host: es.wikipedia.org" -hdr "X-Forwarded-Proto: https" -hdr "Accept-Encoding: gzip" -hdr "X-Wikimedia-Debug: true"
+    rxresp
+    expect resp.status == 200
+    expect resp.http.Content-Encoding == "gzip"
+} -run
+
+varnish v1 -expect n_gzip == 1
+varnish v1 -expect n_gunzip == 0
+varnish v1 -expect s_pass == 2
+
+# cacheable without gzip: gzipped for storage, gunzipped for the client
+client c3 {
+    # use es.wikipedia.org so requests aren't enrolled in different A/B groups
+    txreq -url "/wiki/Cache" -hdr "Host: es.wikipedia.org" -hdr "X-Forwarded-Proto: https"
+    rxresp
+    expect resp.status == 200
+    expect resp.http.Content-Encoding == <undef>
+    expect resp.bodylen == 2865
+} -run
+
+varnish v1 -expect n_gzip == 2
+varnish v1 -expect n_gunzip == 1
+varnish v1 -expect cache_miss == 1
+varnish v1 -expect cache_hit == 0
+varnish v1 -expect n_object == 1
+
+# cached content doesn't get compressed again
+client c4 {
+    txreq -url "/wiki/Cache" -hdr "Host: es.wikipedia.org" -hdr "X-Forwarded-Proto: https" -hdr "Accept-Encoding: gzip"
+    rxresp
+    expect resp.status == 200
+    expect resp.http.Content-Encoding == "gzip"
+} -run
+
+varnish v1 -expect cache_hit == 1
+varnish v1 -expect n_gzip == 2
+varnish v1 -expect n_gunzip == 1
