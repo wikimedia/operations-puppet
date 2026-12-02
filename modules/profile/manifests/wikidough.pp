@@ -137,4 +137,12 @@ class profile::wikidough (
         send_to_syslog => true,
     }
 
+    sysctl::parameters { 'wikidough_performance':
+        values => {
+            # Allow more orphaned TCP sockets before "too many orphaned sockets" resets
+            'net.ipv4.tcp_max_orphans'    => 262144,
+            # Reap unresponsive orphans faster (default behaves as 8 retries)
+            'net.ipv4.tcp_orphan_retries' => 2,
+        },
+    }
 }
