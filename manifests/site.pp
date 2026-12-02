@@ -1483,6 +1483,10 @@ node /^idm[12]001\.wikimedia\./ {
     role(idm)
 }
 
+node /^idm[12]002\.wikimedia\./ {
+    role(insetup::infrastructure_foundations_nftables)
+}
+
 node /^idm-test[12]001\.wikimedia\./ {
     role(idm_test)
 }
