@@ -32,10 +32,10 @@ class dynamicproxy::api (
     ])
 
     apt::pin { 'python3-flask':
+        ensure   => absent,
         pin      => 'version 2.2.*',
         package  => 'python3-flask',
         priority => 1001,
-        before   => Package['python3-flask'],
     }
 
     uwsgi::app { 'invisible-unicorn':
