@@ -5,7 +5,7 @@ inherit_from: .rubocop_todo.yml
 # and modified
 
 AllCops:
-  TargetRubyVersion: 2.7
+  TargetRubyVersion: 3.1
   StyleGuideCopsOnly: true
   DisplayCopNames: true
   # Disable recommendations for eg rubocop-rake
