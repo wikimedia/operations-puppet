@@ -13,6 +13,7 @@ profile::ncmonitor::suffix_list_path: '/var/lib/ncmonitor/public_suffix_list.dat
 profile::ncmonitor::markmonitor_ignored_domains:
   # "Beat Wikipedia" is a long-term project that may or may not launch in a few
   # years and don't need to point to anything.
+  - "0wikipedia.org"
   - "beatwikipedia.com"
   - "beatwikipedia.game"
   - "beatwikipedia.net"
@@ -50,6 +51,8 @@ profile::ncmonitor::markmonitor_ignored_domains:
   - "wmftest.org"
   - "wikimedia.ee"
   - "wikimedia.support"
+  - "wikizero.net"
+  - "wikizero.org"
 
 profile::ncmonitor::acmechief::conf_path: 'hieradata/common/certificates.yaml'
 profile::ncmonitor::acmechief::remote_url: 'ssh://ncmonitor@gerrit.wikimedia.org:29418/operations/puppet'
