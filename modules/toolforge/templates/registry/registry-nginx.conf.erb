@@ -117,6 +117,11 @@ server {
       limit_except GET HEAD OPTIONS {
         auth_basic "docker-registry";
         auth_basic_user_file /etc/nginx/htpasswd.registry;
+
+        <%- @allow_push_from.each do |ip| -%>
+        allow <%= ip %>;
+        <%- end -%>
+        deny all;
       }
 
       add_header 'Docker-Distribution-Api-Version' 'registry/2.0' always;
