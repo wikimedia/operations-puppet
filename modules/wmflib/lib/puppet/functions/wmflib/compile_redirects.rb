@@ -10,6 +10,8 @@
 #     content => wmflib::compile_redirects(file('mediawiki/apache/sites/redirects/redirects.dat')),
 #   }
 #
+# The compilation can be tested from the CLI using utils/compile_redirects.rb
+#
 require 'stringio'
 
 module DomainRedirects
@@ -246,7 +248,7 @@ module DomainRedirects
           inbound_domain = inbound_rule[:domain]
           inbound_regex = inbound_rule[:domain_regex]
           if outbound_domain =~ /#{@group_dest.sub('$', '\$')}/
-            if inbound_domain.end_with? $'
+            if inbound_domain.end_with? Regexp.last_match.post_match
               error("double redirect: rule has destination domain #{outbound_domain} "\
                     "which matches relevant suffix of source domain '#{inbound_domain}' "\
                     "from line #{inbound_rule[:line_num]}", outbound_rule[:line_num])
