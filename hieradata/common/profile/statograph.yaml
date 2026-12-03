@@ -6,7 +6,6 @@ profile::statograph::owner: root
 profile::statograph::group: root
 profile::statograph::mode: '0500'
 profile::statograph::thanos_url: https://thanos-query.discovery.wmnet/
-profile::statograph::graphite_url: https://graphite.wikimedia.org/
 profile::statograph::proxies:
   statograph:
     http: http://webproxy:8080
