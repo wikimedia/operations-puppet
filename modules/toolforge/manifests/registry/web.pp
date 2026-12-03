@@ -5,8 +5,6 @@
 # @param ssl_settings an aray of ssl_settings
 # @param use_puppet_certs if true use puppet certs
 # @param use_acme_chief_certs if true use acme certs
-# @param http_endpoint if true configuer a plain text http endpoint
-# @param http_allowed_hosts A loist of host allowed to use http
 # @param cors configuer cors
 # @param ssl_certificate_name The ssl certificate name to use
 # @param index_redirect url to redirect curious people visiting the domain root to
@@ -17,8 +15,6 @@ class toolforge::registry::web (
     Array[String]              $ssl_settings,
     Boolean                    $use_puppet_certs     = false,
     Boolean                    $use_acme_chief_certs = false,
-    Boolean                    $http_endpoint        = false,
-    Array[Stdlib::Host]        $http_allowed_hosts   = [],
     Boolean                    $cors                 = false,
     Optional[String]           $ssl_certificate_name = undef,
     Optional[Stdlib::HTTPSUrl] $index_redirect       = undef,
@@ -47,11 +43,4 @@ class toolforge::registry::web (
     nginx::site { 'registry':
         content => template('toolforge/registry/registry-nginx.conf.erb'),
     }
-
-    if $http_endpoint {
-        nginx::site { 'registry-http':
-            content => template('toolforge/registry/registry-http-nginx.conf.erb'),
-        }
-    }
-
 }
