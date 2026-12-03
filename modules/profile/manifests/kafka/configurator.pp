@@ -39,13 +39,6 @@
 # @param interval
 #   systemd OnCalendar expression for how often to reconcile actual
 #   state with desired state.
-# @param bootstrap
-#   librdkafka bootstrap.servers value, so host:port (or a comma
-#   separated list of them) rather than a bare hostname.
-#   Defaults to this host's own listener, TLS when the broker has
-#   ssl_enabled and plaintext otherwise; metadata discovery finds the
-#   rest of the cluster from there. Not localhost, whose name would
-#   not match the broker certificate.
 # @param tool
 #   Path to the kafka-configurator executable, as installed by the
 #   kafka-configurator package.
@@ -55,7 +48,6 @@ class profile::kafka::configurator (
     Hash[String, Hash[String, Boolean]] $features = lookup('profile::kafka::configurator::features'),
     Boolean                        $dry_run       = lookup('profile::kafka::configurator::dry_run', {'default_value' => true}),
     Systemd::Timer::Datetime       $interval      = lookup('profile::kafka::configurator::interval', {'default_value' => '*-*-* *:00/30:00'}),
-    Optional[String[1]]            $bootstrap     = lookup('profile::kafka::configurator::bootstrap', {'default_value' => undef}),
     Stdlib::Absolutepath           $tool          = lookup('profile::kafka::configurator::tool', {'default_value' => '/usr/bin/kafka-configurator'}),
 ) {
     # We need the broker profile evaluated first because we depend on
@@ -65,6 +57,9 @@ class profile::kafka::configurator (
     $config_dir  = '/etc/kafka-configurator'
     $config_file = "${config_dir}/config.yaml"
     $user        = 'kafka-configurator'
+    # Every broker in the cluster, as resolved by the broker profile, so
+    # we can still connect when this host's own broker is down
+    $brokers = $profile::kafka::broker::config['brokers']
 
     # Installed on every broker, not just the runner, so moving
     # runner_host doesn't depend on a package install
@@ -103,7 +98,7 @@ class profile::kafka::configurator (
                 'require' => Systemd::Sysuser[$user],
             })
             $cluster  = {
-                'bootstrap' => pick($bootstrap, "${facts['networking']['fqdn']}:${profile::kafka::broker::ssl_port}"),
+                'bootstrap' => $brokers['ssl_string'],
                 'ssl'       => {
                     'ca'          => '/etc/ssl/certs/wmf-ca-certificates.crt',
                     'certificate' => $ssl_cert['chained'],
@@ -113,7 +108,7 @@ class profile::kafka::configurator (
             $cert_files = [File[$ssl_cert['chained']]]
         } else {
             $cluster = {
-                'bootstrap' => pick($bootstrap, "${facts['networking']['fqdn']}:${profile::kafka::broker::plaintext_port}"),
+                'bootstrap' => $brokers['string'],
             }
             $cert_files = []
         }
