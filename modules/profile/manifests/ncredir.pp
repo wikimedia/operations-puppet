@@ -14,7 +14,7 @@ class profile::ncredir(
     include ::profile::benthos
 
     class { '::ncredir':
-        ssl_settings           => ssl_ciphersuite('nginx', 'strong'),
+        ssl_settings           => ssl_ciphersuite('nginx', 'strong', false, true),
         redirection_maps       => wmflib::compile_redirects(file('ncredir/nc_redirects.dat'), 'nginx'),
         acme_certificates      => $shared_acme_certificates,
         acme_chief_cert_prefix => $acme_chief_cert_prefix,
