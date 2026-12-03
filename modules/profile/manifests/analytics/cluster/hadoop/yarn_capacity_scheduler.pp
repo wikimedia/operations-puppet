@@ -100,13 +100,15 @@ class profile::analytics::cluster::hadoop::yarn_capacity_scheduler (
         # Specific user limits
         # We have noticed that some users can overwhelm the cluster.
         # As an example, the druid user can launch MapReduce jobs that use 85%+ of the cluster resources.
-        # We want such jobs to use resources if available, but to be deprioritized when needed.
+        # YARN multiplies the user limit by the weight. The user limit has a maximum of
+        # production capacity x user-limit-factor (50% x 2 = 100% of the cluster).
+        # Thus a weight of 0.25 limits the druid user to 25% of the cluster, also when the cluster is idle.
         # From definition of 'yarn.scheduler.capacity.<queue-path>.user-settings.<user-name>.weight':
         # "This floating point value is used when calculating the user limit resource values for users in a queue.
         #  This value will weight each user more or less than the other users in the queue.
         #  For example, if user A should receive 50% more resources in a queue than users B and C, this property
         #  will be set to 1.5 for user A. Users B and C will default to 1.0."
-        'yarn.scheduler.capacity.root.production.user-settings.druid.weight' => 0.5,
+        'yarn.scheduler.capacity.root.production.user-settings.druid.weight' => 0.25,
 
         # Max lifetime for a Yarn application
         'yarn.scheduler.capacity.root.default.maximum-application-lifetime' => 604800, # 1 week in seconds
