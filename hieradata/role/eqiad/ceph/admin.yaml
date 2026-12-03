@@ -65,7 +65,10 @@ profile::ceph::admin::dpe_infra::config:
     analytics-test: {}
     analytics-wikidata: {}
     analytics-wmde: {}
-    ml-liftwing: {}
+    ml-liftwing:
+      users:
+        ml-liftwing-rw: {}
+        ml-liftwing-ro: {}
   oidc_providers:
     dse_k8s:
       fingerprints: [85BB79C04896657DD98A293B71439B15BC1CEFC9]
@@ -162,6 +165,14 @@ profile::ceph::admin::dpe_infra::config:
         trust:
           # ldap_groups: ["analytics-wmde-users"]
           kubernetes_service_accounts: ["analytics-wmde:spark", "airflow-wmde:airflow"]
+    wmf-ml-models:
+      account:
+        name: ml-liftwing
+        id: RGW91961303268472420
+      writer:
+        users: [ml-liftwing-rw]
+      reader:
+        users: [ml-liftwing-ro]
   global_buckets:
     datafusion:
       owner: research

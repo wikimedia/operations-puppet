@@ -3,7 +3,10 @@ profile::ceph::admin::dpe_infra::config:
   site: codfw
   accounts:
     analytics: {}
-    ml-liftwing: {}
+    ml-liftwing:
+      users:
+        ml-liftwing-rw: {}
+        ml-liftwing-ro: {}
   global_users: {}
   oidc_providers:
     dse_k8s:
@@ -20,4 +23,12 @@ profile::ceph::admin::dpe_infra::config:
           ldap_groups: ["analytics-writers"]
           kubernetes_service_accounts: ["analytics:spark"]
           audience: ["https://rgw.codfw.dpe.anycast.wmnet"]
+    wmf-ml-models:
+      account:
+        name: ml-liftwing
+        id: RGW07419016303243667
+      writer:
+        users: [ml-liftwing-rw]
+      reader:
+        users: [ml-liftwing-ro]
   global_buckets: {}
