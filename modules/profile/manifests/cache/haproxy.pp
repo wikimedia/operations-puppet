@@ -239,7 +239,7 @@ class profile::cache::haproxy (
 
     # lint:ignore:puppet_url_without_modules
     $kapow_score_dir = '/etc/haproxy/kapow_score'
-    $kapow_score_file = "${kapow_score_dir}/kapow_scores.map"
+    $kapow_score_file = "${kapow_score_dir}/kapow_score.map"
 
     file { $kapow_score_dir:
         ensure => $use_kapow_score.bool2str('directory', 'absent'),
@@ -253,7 +253,7 @@ class profile::cache::haproxy (
         mode      => '0644',
         owner     => 'haproxy',
         group     => 'haproxy',
-        source    => 'puppet:///volatile/kapow_score/kapow_scores.map',
+        source    => 'puppet:///volatile/kapow_score/kapow_score.map',
         require   => File[$kapow_score_dir],
         notify    => Service['haproxy'],
         before    => [Service['haproxy'], $site_resource],

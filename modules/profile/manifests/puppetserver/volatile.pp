@@ -186,7 +186,7 @@ class profile::puppetserver::volatile (
 
     # Kapow score dir and mock file
     $kapow_score_dir = "${base_path}/kapow_score"
-    $kapow_score_file = "${kapow_score_dir}/kapow_scores.map"
+    $kapow_score_file = "${kapow_score_dir}/kapow_score.map"
     file { $kapow_score_dir:
         ensure => directory,
         owner  => 'analytics-sre',
