@@ -101,13 +101,6 @@ class phabricator (
     #per stdlib merge the dynamic settings will take precedence for conflicts
     $phab_settings = stdlib::merge($fixed_settings, $library_settings, $settings)
 
-    # First installs can trip without this
-    exec {'apt_update_php':
-        command     => '/usr/bin/apt-get update',
-        refreshonly => true,
-        logoutput   => true,
-    }
-
     package { [
         'python3-pygments',
         'python3-phabricator',
