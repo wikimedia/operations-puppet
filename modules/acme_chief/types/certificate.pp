@@ -12,5 +12,5 @@ type Acme_chief::Certificate = Struct[{
     'prevalidate'        => Optional[Boolean],
     'skip_invalid_snis'  => Optional[Boolean],
     'account'            => Optional[String],
-    'key_types'          => Optional[Array[Enum['ec-prime256v1', 'rsa-2048']]],
+    'key_types'          => Optional[Array[Enum['ec-prime256v1', 'rsa-2048', 'p-384']]],
 }]
