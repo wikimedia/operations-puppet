@@ -120,7 +120,7 @@ if [ -f "/sys/firmware/qemu_fw_cfg/by_name/opt/ip6/raw" ]; then
 else
     # Configure ipv6 (sorry this is not pretty)
     IP="$(ip -o -4 address show dev $IFACE | tr -s ' ' | cut -d ' ' -f 4 | cut -d '/' -f 1| tr '.' ':')"
-    IP6_SLAAC="$(ip -o -6 addr show dev ${IFACE} | tr -s ' ' | cut -d ' ' -f4 | head -1)"
+    IP6_SLAAC="$(ip -o -6 addr show dev ${IFACE} scope global | tr -s ' ' | cut -d ' ' -f4 | head -1)"
 
     printf '\tpre-up /sbin/ip token set ::%s dev %s\n' "${IP}" "${IFACE}" >> /target/etc/network/interfaces
     if [ -z "${IP6_SLAAC}" ]
@@ -131,12 +131,15 @@ else
     then
       # Current address is compressed
       PREFIX="${IP6_SLAAC%%::*}::"
+      GW6="${PREFIX}1"
     else
       PREFIX="$(printf '%s' "${IP6_SLAAC}" | cut -d: -f1,2,3,4):"
+      GW6="${PREFIX}:1"
     fi
     if [ "${PREFIX}" != "NO_IPV6" ]
     then
       IP6="${PREFIX}${IP}"
       printf '\tup ip addr replace %s/64 optimistic dev %s\n' "${IP6}" "${IFACE}" >> /target/etc/network/interfaces
+      printf '\tup ip route replace default via %s dev %s pref high\n' "${GW6}" "${IFACE}" >> /target/etc/network/interfaces
     fi
 fi
