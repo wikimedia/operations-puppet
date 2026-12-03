@@ -1,6 +1,7 @@
 # @param user The docker username
 # @param hash The docker password hash
 # @param builder_host The builder host
+# @param proxies Hosts where to trust X-F-F headers from
 # @param active_node  The active node
 # @param standby_node The standby node
 # @param ssl_certificate_name The acme cert to use
@@ -9,6 +10,7 @@ class profile::toolforge::docker::registry(
     String                     $user                 = lookup('docker::username'),
     String                     $hash                 = lookup('docker::password_hash'),
     Stdlib::Host               $builder_host         = lookup('docker::builder_host'),
+    Array[Stdlib::IP::Address] $proxies              = lookup('cache_hosts'),
     Stdlib::Host               $active_node          = lookup('profile::toolforge::docker::registry::active_node'),
     Stdlib::Host               $standby_node         = lookup('profile::toolforge::docker::registry::standby_node'),
     String                     $ssl_certificate_name = lookup('profile::toolforge::docker::registry::ssl_certificate_name', {default_value => 'toolforge'}),
@@ -43,6 +45,7 @@ class profile::toolforge::docker::registry(
         ssl_settings         => ssl_ciphersuite('nginx', 'compat'),
         cors                 => true,
         index_redirect       => $index_redirect,
+        trusted_proxies      => $proxies,
     }
 
     # This may deliberately be un-set for some cases, like toolsbeta

@@ -18,6 +18,7 @@ class toolforge::registry::web (
     Boolean                    $cors                 = false,
     Optional[String]           $ssl_certificate_name = undef,
     Optional[Stdlib::HTTPSUrl] $index_redirect       = undef,
+    Array[Stdlib::Host]        $trusted_proxies      = [],
 ) {
     if (!$use_puppet_certs and ($ssl_certificate_name == undef)) {
         fail('Either puppet certs should be used, or an ssl cert name should be provided')
