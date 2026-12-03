@@ -1,34 +1,9 @@
 # SPDX-License-Identifier: Apache-2.0
-#####################################################################
-### THIS FILE IS MANAGED BY PUPPET
-### puppet:///toolserver_legacy/www.toolserver.org.erb
-#####################################################################
+# THIS FILE IS MANAGED BY PUPPET
 # vim: filetype=apache
 
-<VirtualHost *:80>
-    ServerAdmin root@toolserver.org
-    ServerName www.toolserver.org
-    ServerAlias toolserver.org
-    ServerAlias *.www.toolserver.org
-    ServerAlias stable.toolserver.org
-    ServerAlias wiki.toolserver.org
-    ServerAlias status.toolserver.org
-
-<%- if @ssl_certificate_name -%>
-    DocumentRoot /var/www/www.toolserver.org/
-
-    RewriteEngine on
-    RewriteCond %{SERVER_PORT} !^443$
-    RewriteRule ^/(.*)$ https://www.toolserver.org/$1 [L,NE,R]
-
-    CustomLog /var/log/apache2/www.toolserver.org-access.log wmf
-    ErrorLog /var/log/apache2/www.toolserver.org-error.log
-    LogLevel warn
-    ServerSignature Off
-</VirtualHost>
-
 <VirtualHost *:443>
-    ServerAdmin root@toolserver.org
+    ServerAdmin root@toolforge.org
     ServerName www.toolserver.org
     ServerAlias toolserver.org
     ServerAlias *.www.toolserver.org
@@ -43,7 +18,6 @@
 
     Header always set Report-To '{"group": "wm_nel", "max_age": 604800, "endpoints": [{"url": "https://intake-logging.wikimedia.org/v1/events?stream=w3c.reportingapi.network_error&schema_uri=/w3c/reportingapi/network_error/1.0.0"}]}'
     Header always set NEL '{"report_to": "wm_nel", "max_age": 604800, "failure_fraction": 0.05, "success_fraction": 0.0}'
-<%- end -%>
 
     DocumentRoot /var/www/www.toolserver.org/
 

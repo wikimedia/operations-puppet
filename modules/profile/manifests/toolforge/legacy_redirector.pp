@@ -1,12 +1,10 @@
 class profile::toolforge::legacy_redirector (
-    Optional[String[1]] $ssl_certificate_name = lookup('profile::toolforge::legacy_redirector::ssl_certificate_name', {default_value => 'tools-legacy'}),
+    String[1] $ssl_certificate_name = lookup('profile::toolforge::legacy_redirector::ssl_certificate_name', {default_value => 'tools-legacy'}),
 ) {
     $ssl_settings = ssl_ciphersuite('apache', 'compat')
-    if $ssl_certificate_name {
-        class { 'sslcert::dhparam': }
-        acme_chief::cert { $ssl_certificate_name:
-            puppet_svc => 'apache2',
-        }
+    class { 'sslcert::dhparam': }
+    acme_chief::cert { $ssl_certificate_name:
+        puppet_svc => 'apache2',
     }
 
     class { 'httpd':
@@ -39,31 +37,15 @@ class profile::toolforge::legacy_redirector (
         purge   => true,
     }
 
-    firewall::service { 'http':
-        proto               => 'tcp',
-        port                => 80,
-        desc                => 'HTTP webserver for the entire world',
-        unrestricted_access => true,
-    }
-
-    if $ssl_certificate_name {
-        firewall::service { 'https':
-            proto               => 'tcp',
-            port                => 443,
-            desc                => 'HTTPS webserver for the entire world',
-            unrestricted_access => true,
-        }
-    }
-
-    if $ssl_certificate_name {
-        $monitor_port = 443
-    } else {
-        $monitor_port = 80
+    firewall::service { 'https':
+        proto    => 'tcp',
+        port     => 443,
+        src_sets => ['CACHES'],
     }
 
     prometheus::blackbox::check::http {
         default:
-            port                => $monitor_port,
+            port                => 443,
             prometheus_instance => 'tools',
             team                => 'wmcs',
             timeout             => '10s',
