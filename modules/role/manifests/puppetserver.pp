@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-# @summary puppetserver rol
+# @summary puppetserver role
 class role::puppetserver {
     include profile::base::production
     include profile::firewall
