@@ -130,8 +130,8 @@ listen tls
     http-request set-header X-Client-IP "%[src]"
     http-request set-header X-Client-Port "%[src_port]"
     http-request set-header X-Forwarded-Proto "https"
-    http-request set-header X-Connection-Properties "H2=%[var(req.h2)]; SSR=%[ssl_fc_is_resumed]; SSL=%[ssl_fc_protocol]; C=%[ssl_fc_cipher]; EC=UNKNOWN; KA=%[var(req.auth)];"
-    http-request set-var-fmt(txn.tls) "vers=%[ssl_fc_protocol];keyx=UNKNOWN;auth=%[var(req.auth)];ciph=%[var(req.ciph)];prot=%[var(req.h2s)];sess=%[var(req.sess)]"
+    http-request set-header X-Connection-Properties "H2=%[var(req.h2)]; SSR=%[ssl_fc_is_resumed]; SSL=%[ssl_fc_protocol]; C=%[ssl_fc_cipher]; EC=%[ssl_fc_curve]; KA=%[var(req.auth)];"
+    http-request set-var-fmt(txn.tls) "vers=%[ssl_fc_protocol];keyx=%[ssl_fc_curve];auth=%[var(req.auth)];ciph=%[var(req.ciph)];prot=%[var(req.h2s)];sess=%[var(req.sess)]"
 <%- if @use_etcd_req_filters -%>
 <%= scope.lookupvar('haproxy::hiddenparma::set_headers')%>
 <%- end -%>
