@@ -124,6 +124,8 @@ Function parameters are:
  server - either nginx or apache
  encryption_type - strong, mid, or compat
  hsts - optional boolean, true emits our standard public HSTS
+ pqc  - optional boolean (nginx only), true offers X25519MLKEM768 first
+        on hosts that support it (Debian >= Trixie)
 
 Examples:
 
@@ -135,7 +137,7 @@ END
 
     Puppet::Parser::Functions.function(:notice)
 
-    if args.length < 2 || args.length > 3
+    if args.length < 2 || args.length > 4
       fail(ArgumentError, 'ssl_ciphersuite() requires at least 2 arguments')
     end
 
@@ -149,10 +151,8 @@ END
       fail(ArgumentError, "ssl_ciphersuite(): unknown ciphersuite '#{ciphersuite}'")
     end
 
-    do_hsts = false
-    if args.length == 1
-      do_hsts = args.shift
-    end
+    do_hsts = args.empty? ? false : args.shift
+    do_pqc  = args.empty? ? false : args.shift
 
     # OS / Server -dependant feature flags:
     cipherlist = ciphersuites[ciphersuite].join(":")
@@ -184,7 +184,9 @@ END
         output.push("ssl_protocols #{protocols};")
       end
       output.push("ssl_ciphers #{cipherlist};")
-      output.push("ssl_ecdh_curve X25519:prime256v1;")
+      pqc = do_pqc && call_function('stdlib::os_version_gte', ['Debian', '13'])
+      curves = pqc ? 'X25519MLKEM768:X25519:prime256v1' : 'X25519:prime256v1'
+      output.push("ssl_ecdh_curve #{curves};")
       output.push('ssl_prefer_server_ciphers on;')
       output.push('ssl_dhparam /etc/ssl/dhparam.pem;')
       if do_hsts
