@@ -168,6 +168,11 @@ profile::presto::server::catalogs:
       # Hive and HDFS. We may remove it when https://github.com/prestodb/presto/issues/18474 is fixed. See also #T337335
       hive.copy-on-first-write-configuration-enabled: false
 
+      # Restrict access with the rules in profile::presto::server::access_control_rules. T445963
+      iceberg.security: file
+      security.config-file: /etc/presto/iceberg-rules.json
+      security.refresh-period: 1m
+
   thanos:
     properties:
       connector.name: prometheus
@@ -177,6 +182,54 @@ profile::presto::server::catalogs:
       prometheus.cache-ttl: 30s
       # Preserve the case of metric names, so that mixed-case metrics can be queried. See #T409874
       case-sensitive-name-matching: true
+
+# System access control rules. Only the coordinator enforces them. T445963
+# Without them, any Kerberos-authenticated client can set the user name to
+# 'superset' or 'growthbook' and avoid or get the rules for that user.
+profile::presto::server::system_access_control_rules:
+  catalogs:
+    - allow: true
+  principals:
+    - principal: 'superset/[^@]+@WIKIMEDIA'
+      user: 'superset'
+      allow: true
+    - principal: 'HTTP/growthbook[^@]*@WIKIMEDIA'
+      user: 'growthbook'
+      allow: true
+    - principal: '([^/@]+)(/[^@]+)?@WIKIMEDIA'
+      principal_to_user: '$1'
+      allow: true
+
+# Connector access control rules for the Iceberg catalog. T445963
+# The Iceberg connector reads these rules on each node, so keep this block
+# the same in coordinator.yaml and presto/server.yaml.
+# Superset and GrowthBook must not read wmf_traffic.webrequest_v2 or its
+# metadata tables. The $partitions query on this table runs on the
+# coordinator, outside the Presto memory accounting, and makes it go out of
+# memory. Use Spark for this table.
+# Presto checks $partitions and $properties against the base table, so a
+# rule on these names has no effect. Deny the base table to stop them.
+# The first rule that matches applies, so keep this rule first.
+profile::presto::server::access_control_rules:
+  iceberg:
+    schemas:
+      - user: 'superset|growthbook'
+        owner: false
+      - owner: true
+    tables:
+      - user: 'superset|growthbook'
+        schema: 'wmf_traffic'
+        table: 'webrequest_v2(\$.*)?'
+        privileges: []
+      - user: 'superset|growthbook'
+        privileges: ['SELECT']
+      - privileges: ['SELECT', 'INSERT', 'DELETE', 'UPDATE', 'OWNERSHIP', 'GRANT_SELECT']
+    sessionProperties:
+      - allow: true
+    procedures:
+      - user: 'superset|growthbook'
+        privileges: []
+      - privileges: ['EXECUTE']
 
 profile::presto::server::firewall_access: ['ANALYTICS_NETWORKS', 'DSE_KUBEPODS_NETWORKS']
 
