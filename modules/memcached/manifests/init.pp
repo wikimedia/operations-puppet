@@ -223,6 +223,7 @@ class memcached(
         owner   => $memcached_user,
         group   => $memcached_user,
         mode    => '0700',
+        force   => true,
         require => Package['memcached'],
     }
 
