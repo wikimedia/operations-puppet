@@ -13,15 +13,6 @@
 #limitations under the License.
 
 class dynamicproxy () {
-    redis::instance { '6379':
-        ensure => absent,
-    }
-
-    # Monitoring!
-    prometheus::redis_exporter { '6379':
-        ensure => absent,
-    }
-
     class { '::nginx':
         variant => 'extras',
     }
@@ -29,14 +20,6 @@ class dynamicproxy () {
     logrotate::conf { 'nginx':
         ensure => present,
         source => 'puppet:///modules/dynamicproxy/logrotate',
-    }
-
-    systemd::timer::job { 'dynamicproxy_logrotate':
-        ensure      => absent,
-        description => 'Logrotation for Dynamic Proxy',
-        user        => 'root',
-        command     => '/usr/sbin/logrotate /etc/logrotate.conf',
-        interval    => {'start' => 'OnCalendar', 'interval' => '*-*-* 00/1:00:00'}
     }
 
     file { '/etc/nginx/nginx.conf':
@@ -62,10 +45,6 @@ class dynamicproxy () {
         owner  => 'www-data',
         group  => 'www-data',
         mode   => '0444',
-    }
-
-    file { ['/var/www/error/wmcs-logo.png', '/var/www/error/wmcs-logo-2x.png']:
-        ensure => absent,
     }
 
     mediawiki::errorpage {
@@ -104,10 +83,6 @@ class dynamicproxy () {
             content   => '<p>Access to this web service has been temporarily disabled. Please try again later.</p>';
     }
 
-    file { '/var/www/error/errorpage.html':
-        ensure => absent,
-    }
-
     file { '/etc/security/limits.conf':
         ensure  => file,
         source  => 'puppet:///modules/dynamicproxy/limits.conf',
@@ -117,15 +92,5 @@ class dynamicproxy () {
 
     nginx::site { 'dynamicproxy':
         content => template('dynamicproxy/nginx-site.conf.erb'),
-    }
-
-    package { 'lua-nginx-redis':
-        ensure => absent,
-    }
-    file { '/etc/nginx/lua':
-        ensure  => absent,
-        recurse => true,
-        force   => true,
-        purge   => true,
     }
 }

@@ -86,7 +86,6 @@ class profile::wmcs::novaproxy (
         monitor          => false,
     }
     $lua_version = debian::codename() ? {
-        'bookworm' => '5.3',
         'trixie'   => '5.4',
         defualt    => fail('unsupported OS'),
     }
@@ -153,10 +152,6 @@ class profile::wmcs::novaproxy (
         content => '',
         replace => false,
         notify  => Service['haproxy'],
-    }
-
-    file { '/etc/haproxy/provenance.map':
-        ensure => absent,
     }
 
     if $enable_requestctl {
