@@ -2750,6 +2750,24 @@ class profile::prometheus::ops (
       },
     ]
 
+    # SpiderPig (scap web UI) metrics, served from the active deploy server
+    $spiderpig_jobs = [
+      {
+        'job_name'        => 'spiderpig',
+        'scheme'          => 'http',
+        'file_sd_configs' => [
+          { 'files' => [ "${targets_path}/spiderpig_*.yaml" ] }
+        ],
+      },
+    ]
+
+    prometheus::class_config { "spiderpig_${::site}":
+        dest             => "${targets_path}/spiderpig_${::site}.yaml",
+        class_name       => 'profile::scap::spiderpig',
+        class_parameters => { 'ensure_services' => 'present' },
+        port             => 9000,
+    }
+
     prometheus::server { $instance:
         listen_address                 => "127.0.0.1:${port}",
         storage_retention              => $storage_retention,
@@ -2773,7 +2791,7 @@ class profile::prometheus::ops (
             $mini_textfile_jobs, $gitlab_runner_jobs, $netbox_global_jobs, $ipmi_jobs, $ganeti_jobs, $benthos_jobs,
             $pint_jobs, $swagger_exporter_jobs, $fastnetmon_jobs, $liberica_jobs, $gnmi_jobs, $lvs_realserver_jobs,
             $postfix_jobs, $fifo_log_demux_jobs, $sql_exporter_jobs, $haproxykafka_jobs, $gnmic_jobs, $ircstream_jobs,
-            $otelcol_jobs, $nginx_jobs, $tcp_proxy_jobs, $prometheus_cardinality_exporter_jobs,
+            $otelcol_jobs, $nginx_jobs, $tcp_proxy_jobs, $prometheus_cardinality_exporter_jobs, $spiderpig_jobs,
         ].flatten,
         global_config_extra            => $config_extra,
         alerting_relabel_configs_extra => $alerting_relabel_configs_extra,
