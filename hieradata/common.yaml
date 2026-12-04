@@ -13,8 +13,6 @@ lookup_options:
     merge: unique
   "^profile::pki::(.*)::db_pass$":
     convert_to: 'Sensitive'
-  '^profile::mail::mx::[\w_]+_password$':
-    convert_to: 'Sensitive'
   '^profile::mail::vrts::[\w_]+_password$':
     convert_to: 'Sensitive'
   profile::pki::client::auth_key:
