@@ -714,6 +714,9 @@ profile::installserver::preseed::preseed_per_hostname:
   'phab-test*':
     - partman/flat.cfg
     - virtual.cfg
+  'pki2004*':
+    - partman/standard-efi.cfg
+    - partman/raid1-2dev-efi.cfg
   'pki[12]002*':
     - partman/standard-efi.cfg
     - partman/raid1-2dev-efi.cfg

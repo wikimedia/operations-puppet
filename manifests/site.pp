@@ -1553,6 +1553,10 @@ node /^pki[12]00[23]\.(eqiad|codfw)\./ {
     role(pki::multirootca)
 }
 
+node /^pki2004\.codfw\./ {
+    role(insetup::infrastructure_foundations_nftables)
+}
+
 node /^pki-root1002\.eqiad\./ {
     role(pki::root)
 }
