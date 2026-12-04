@@ -1875,7 +1875,7 @@ node /^mc10(5[5-9]|6[0-9]|7[0-2])\.eqiad\./ {
 }
 
 node /^mc20(3[8-9]|4[0-9]|5[0-5])\.codfw\./ {
-    role(mediawiki::memcached)
+    role(insetup::serviceops_nftables)
 }
 
 # T436273, T426044
@@ -1904,7 +1904,7 @@ node /^mc-misc100[1-2]\.eqiad\./ {
 }
 
 node /^mc-misc200[1-2]\.codfw\./ {
-    role(mediawiki::memcached)
+    role(insetup::serviceops_nftables)
 }
 
 # new mc-wf nodes T313963
