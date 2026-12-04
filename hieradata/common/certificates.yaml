@@ -1838,12 +1838,47 @@ certificates::acme_chief:
     - '*.is-wikipedia.com'
     - 360wikiwriter.com
     - '*.360wikiwriter.com'
-    - 'status.wikidata.org'
-    - 'status.wikifunctions.org'
-    - 'status.wikimedia.org'
-    - 'status.wikipedia.org'
-    - 'status.wikiquote.org'
-    - 'status.wikisource.org'
-    - 'status.wikiversity.org'
-    - 'status.wikivoyage.org'
-    - 'status.wiktionary.org'
+    - status.wikidata.org
+    - status.wikifunctions.org
+    - status.wikimedia.org
+    - status.wikipedia.org
+    - status.wikiquote.org
+    - status.wikisource.org
+    - status.wikiversity.org
+    - status.wikivoyage.org
+    - status.wiktionary.org
+    - wikipublishersllc.net
+    - '*.wikipublishersllc.net'
+    - wikicreationinc.com
+    - '*.wikicreationinc.com'
+    - wikipublishersllc.com
+    - '*.wikipublishersllc.com'
+    - globalwikiservice.com
+    - '*.globalwikiservice.com'
+    - thewikiofficials.com
+    - '*.thewikiofficials.com'
+    - americanwikipro.com
+    - '*.americanwikipro.com'
+    - premierwikipublisher.org
+    - '*.premierwikipublisher.org'
+    - excelwikipublisher.com
+    - '*.excelwikipublisher.com'
+    - premierwikipublisher.com
+    - '*.premierwikipublisher.com'
+    - eternalwikipublishers.com
+    - '*.eternalwikipublishers.com'
+    - primewikipublisher.com
+    - '*.primewikipublisher.com'
+    - elitewikipublishers.org
+    - '*.elitewikipublishers.org'
+  non-canonical-redirect-40:
+    staging_time: 604800
+    challenge: dns-01
+    authorized_regexes:
+    - ^ncredir[0-9]{4,}\..*\.wmnet$
+    prevalidate: true
+    skip_invalid_snis: true
+    CN: wikiadministrators.com
+    SNI:
+    - wikiadministrators.com
+    - '*.wikiadministrators.com'
