@@ -1720,12 +1720,6 @@ class profile::prometheus::ops (
       },
     ]
 
-    prometheus::class_config{ "mtail_mx_${::site}":
-        dest       => "${targets_path}/mtail_mx_${::site}.yaml",
-        class_name => 'role::mail::mx',
-        port       => 3903,
-    }
-
     prometheus::class_config{ "postfix_mx_out_${::site}":
         dest       => "${targets_path}/postfix_mx_out_${::site}.yaml",
         class_name => 'role::postfix::mx_out',
