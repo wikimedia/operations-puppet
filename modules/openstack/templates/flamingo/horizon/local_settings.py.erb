@@ -590,3 +590,7 @@ WEBSSO_INITIAL_CHOICE = "openid"
 WEBSSO_DEFAULT_REDIRECT = True
 WEBSSO_DEFAULT_REDIRECT_PROTOCOL = "openid"
 WEBSSO_DEFAULT_REDIRECT_REGION = OPENSTACK_KEYSTONE_URL
+
+# Validate the token that Keystone posts back against our own Keystone
+#  (OPENSTACK_KEYSTONE_URL), never against a server named in the Referer.
+WEBSSO_USE_HTTP_REFERER = False
