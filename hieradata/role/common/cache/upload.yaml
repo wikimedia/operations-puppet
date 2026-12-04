@@ -37,6 +37,7 @@ profile::cache::varnish::frontend::runtime_params:
     - idle_send_timeout=125
     - send_timeout=3620
     - nuke_limit=1000
+    - transit_buffer=256K
 profile::cache::varnish::frontend::transient_gb: 10
 profile::cache::varnish::frontend::fe_vcl_config:
     # accept only upload purge traffic

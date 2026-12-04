@@ -68,6 +68,7 @@ profile::cache::varnish::frontend::cache_be_opts:
   probe: "varnish"
 profile::cache::varnish::frontend::backends_in_etcd: false
 profile::cache::varnish::frontend::runtime_params:
+  - transit_buffer=0
   - default_ttl=3600
 profile::cache::varnish::frontend::fe_vcl_config:
   block_help: see https://wikitech.wikimedia.org/wiki/Beta/Blocked for more information.
