@@ -21,5 +21,8 @@ keys:
   taavi:
     - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIGKMx+9WZk90oPWb+hTrZuMAtT59FEhhIao44FWerlC+AAAABHNzaDo= taavi@runko wmcs yk1
     - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIDOncihf8FADe8qnja41tv0naqemyOaevzNFZZxZF04xAAAABHNzaDo= taavi@runko wmcs yk2
+  cwhite:
+    - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAII/GPMvNQ7daGVuVKUyed4+LmFauQk10ddghUXczR93YAAAABHNzaDo= 305.wmcs@2026-12-03
+    - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIPiwW114AJjekK0AtYpSTk7z5Xgi5DrolLqV9i/u8niyAAAABHNzaDo= 434.wmcs@2026-12-03
   fnegri:
     - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAID8zAbL5SXM4QOAWU4hc8gEsCSSaLkgiG81Og/1WDMf2AAAABHNzaDo= fnegri@foz wmf_cloud_root
