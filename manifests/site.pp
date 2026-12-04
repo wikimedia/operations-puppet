@@ -2054,24 +2054,6 @@ node /^mwlog[12]003\.(eqiad|codfw)\./ {
     role(logging::mediawiki::udp2log)
 }
 
-node /^mx1001\.wikimedia\./ {
-    role(mail::mx)
-
-    interface::alias { 'wiki-mail-eqiad.wikimedia.org':  # lint:ignore:wmf_styleguide
-        ipv4 => '208.80.154.91',
-        ipv6 => '2620:0:861:3:208:80:154:91',
-    }
-}
-
-node /^mx2001\.wikimedia\./ {
-    role(mail::mx)
-
-    interface::alias { 'wiki-mail-codfw.wikimedia.org':  # lint:ignore:wmf_styleguide
-        ipv4 => '208.80.153.46',
-        ipv6 => '2620:0:860:2:208:80:153:46',
-    }
-}
-
 node /^mx-out[1-9][0-9]{3}\.wikimedia\./ {
     role(postfix::mx_out)
 }
