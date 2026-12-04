@@ -137,6 +137,15 @@ class profile::puppetserver::pontoon (
     # restart automatically puppetserver as needed
     profile::auto_restarts::service { 'puppetserver': }
 
+    # the user is not defined anywhere else and comes from the puppet package.
+    # since the puppetserver::gitsync (and the /usr/local/bin/git-sync-upstream
+    # script) attempt to write some metrics via node-exporter's textfile collector,
+    # it needs write access to the textfile registry.
+    user { 'puppet':
+        groups     => ['prometheus-node-exporter'],
+        membership => minimum,
+    }
+
     class { 'puppetserver::gitsync':
         base_dir => $git_basedir,
         git_user => 'puppet',
