@@ -6734,7 +6734,8 @@ users:
     email: okryva@wikimedia.org
     uid: 100041
     gid: 500
-    ssh_keys: []
+    ssh_keys:
+      - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAILuabChFNd4/M5PWM0ux7fptI0CYJsqTiUp+Rj8p6Y6QAAAABHNzaDo= yubico
     krb: present
   resquito:
     ensure: absent
