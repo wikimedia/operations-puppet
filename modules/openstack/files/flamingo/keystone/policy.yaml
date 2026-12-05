@@ -73,7 +73,7 @@ identity:validate_token: rule:admin_required or (role:reader and system_scope:al
 
 # Override to allow access to the object_storage role
 "object_storage_role": "role:object_storage"
-"identity:ec2_create_credential": "is_admin:True or rule:member_role or rule:object_storage_role"
+identity:ec2_create_credential: is_admin:True or (user_id:%(user_id)s and (rule:member_role or rule:object_storage_role))
 
 # These are custom rules added by WMF to manage the member
 #  panel in Horizon
