@@ -649,6 +649,10 @@ profile::swift::storage::object_replicator_interval: ~
 profile::swift::storage::servers_per_port: ~
 profile::swift::storage::statsd_host: ~
 profile::swift::storage::container_replicator_interval: ~
+profile::swift::storage::container_auto_shard: false
+profile::swift::storage::container_sharder_interval: ~
+profile::swift::storage::shard_container_threshold: ~
+profile::swift::storage::minimum_shard_size: ~
 profile::swift::storage::container_replicator_concurrency: 1
 profile::swift::storage::object_server_default_workers: 12
 profile::swift::storage::object_replicator_concurrency: 1

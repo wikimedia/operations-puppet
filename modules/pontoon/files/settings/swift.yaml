@@ -4,6 +4,8 @@ profile::swift::proxy::memcached_servers: "%{alias('__hosts_for_role_swift__prox
 profile::swift::storagehosts: "%{alias('__hosts_for_role_swift__storage')}"
 profile::swift::proxyhosts: "%{alias('__hosts_for_role_swift__proxy')}"
 profile::swift::storage::loopback_device_count: 1
+profile::swift::storage::shard_container_threshold: 2000
+profile::swift::storage::container_auto_shard: true
 swift_aux_partitions: []
 swift_storage_drives:
   - '/dev/lda'

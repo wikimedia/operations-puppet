@@ -37,6 +37,19 @@ concurrency = 1
 
 [container-auditor]
 
+[container-sharder]
+auto_shard = <%= @container_auto_shard %>
+internal_client_conf_path = /etc/swift/internal-client-nocache.conf
+<% if @container_sharder_interval -%>
+interval = <%= @container_sharder_interval %>
+<% end -%>
+<% if @shard_container_threshold -%>
+shard_container_threshold = <%= @shard_container_threshold %>
+<% end -%>
+<% if @minimum_shard_size -%>
+minimum_shard_size = <%= @minimum_shard_size %>
+<% end -%>
+
 [container-sync]
 # You can override the default log routing for this app here (don't
 # use set!):
