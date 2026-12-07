@@ -99,6 +99,10 @@ acl_check_rcpt:
   accept  authenticated  = *
           control        = submission
 
+  # Mail from inside Toolforge networks would be accepted above.
+  deny    sender_domains = +local_domains
+          message        = Message sent from outside Toolforge using Toolforge domain
+
   require message        = Relay not permitted
           domains        = +local_domains
 
