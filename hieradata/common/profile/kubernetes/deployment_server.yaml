@@ -383,14 +383,6 @@ profile::kubernetes::deployment_server::services:
         - group: deploy-ml-service
           name: ores-legacy-deploy
           owner: root
-    readability:
-      usernames:
-        - group: deploy-ml-service
-          name: readability
-          owner: root
-        - group: deploy-ml-service
-          name: readability-deploy
-          owner: root
     recommendation-api-ng:
       usernames:
         - group: deploy-ml-service
