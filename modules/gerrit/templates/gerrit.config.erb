@@ -102,6 +102,12 @@
     packedGitWindowSize = 16k
     streamFileThreshold = 100m
     useRecursiveMerge = true
+    # Introduced in Gerrit 3.12 with change:
+    # https://gerrit-review.googlesource.com/c/gerrit/+/360646
+    #
+    # The per request ref cache has race conditions
+    # https://issues.gerritcodereview.com/issues/309098227
+    usePerRequestRefCache = false
 [execution]
     defaultThreadPoolSize = 2
 [experiments]
