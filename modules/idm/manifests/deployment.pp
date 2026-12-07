@@ -20,7 +20,8 @@ class idm::deployment (
 
     file { '/usr/bin/bitu':
         ensure => present,
-        source => 'puppet:///modules/idm/bitu_cli.sh'
+        source => 'puppet:///modules/idm/bitu_cli.sh',
+        mode   => '0755'
     }
 
     # Create directory for static files.
