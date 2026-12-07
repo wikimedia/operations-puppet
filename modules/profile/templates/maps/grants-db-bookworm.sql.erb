@@ -21,3 +21,7 @@ GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public to kartotherian;
 GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public to tegola;
 ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT SELECT ON TABLES TO kartotherian;
 ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT SELECT ON TABLES TO tegola;
+
+-- imposm and the water import create their tables as osmupdater, which the defaults above don't cover.
+ALTER DEFAULT PRIVILEGES FOR ROLE osmupdater GRANT SELECT ON TABLES TO kartotherian, tegola;
+ALTER DEFAULT PRIVILEGES FOR ROLE osmupdater GRANT USAGE, SELECT ON SEQUENCES TO kartotherian, tegola;
