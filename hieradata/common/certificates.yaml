@@ -32,7 +32,7 @@ certificates::acme_chief:
     - wikijunior.net
     - '*.wikijunior.org'
     - wikijunior.org
-    staging_time: 604800
+    staging_time: 86400
     challenge: dns-01
     authorized_regexes:
     - ^ncredir[0-9]{4,}\..*\.wmnet$
@@ -77,7 +77,7 @@ certificates::acme_chief:
     - wikinews.com
     - '*.wikinews.de'
     - wikinews.de
-    staging_time: 604800
+    staging_time: 86400
     challenge: dns-01
     authorized_regexes:
     - ^ncredir[0-9]{4,}\..*\.wmnet$
@@ -122,7 +122,7 @@ certificates::acme_chief:
     - wikisource.pl
     - '*.wikispecies.com'
     - wikispecies.com
-    staging_time: 604800
+    staging_time: 86400
     challenge: dns-01
     authorized_regexes:
     - ^ncredir[0-9]{4,}\..*\.wmnet$
@@ -161,7 +161,7 @@ certificates::acme_chief:
     - '*.pywikipedia.org'
     - wikimediaenterprise.com
     - '*.wikimediaenterprise.com'
-    staging_time: 604800
+    staging_time: 86400
     challenge: dns-01
     authorized_regexes:
     - ^ncredir[0-9]{4,}\..*\.wmnet$
@@ -210,7 +210,7 @@ certificates::acme_chief:
     - '*.wikipedia.com.ar'
     - wikipedia.sk
     - '*.wikipedia.sk'
-    staging_time: 604800
+    staging_time: 86400
     challenge: dns-01
     authorized_regexes:
     - ^ncredir[0-9]{4,}\..*\.wmnet$
@@ -259,7 +259,7 @@ certificates::acme_chief:
     - '*.wikipaedia.net'
     - wikepedia.org
     - '*.wikepedia.org'
-    staging_time: 604800
+    staging_time: 86400
     challenge: dns-01
     authorized_regexes:
     - ^ncredir[0-9]{4,}\..*\.wmnet$
@@ -308,14 +308,14 @@ certificates::acme_chief:
     - '*.thediff.news'
     - wiktionary.us
     - '*.wiktionary.us'
-    staging_time: 604800
+    staging_time: 86400
     challenge: dns-01
     authorized_regexes:
     - ^ncredir[0-9]{4,}\..*\.wmnet$
     prevalidate: true
     skip_invalid_snis: true
   non-canonical-redirect-8:
-    staging_time: 604800
+    staging_time: 86400
     challenge: dns-01
     authorized_regexes:
     - ^ncredir[0-9]{4,}\..*\.wmnet$
@@ -364,7 +364,7 @@ certificates::acme_chief:
     - popwikipedia.com
     - '*.popwikipedia.com'
   non-canonical-redirect-9:
-    staging_time: 604800
+    staging_time: 86400
     challenge: dns-01
     authorized_regexes:
     - ^ncredir[0-9]{4,}\..*\.wmnet$
@@ -413,7 +413,7 @@ certificates::acme_chief:
     - wikipdeia.com
     - '*.wikipdeia.com'
   non-canonical-redirect-10:
-    staging_time: 604800
+    staging_time: 86400
     challenge: dns-01
     authorized_regexes:
     - ^ncredir[0-9]{4,}\..*\.wmnet$
@@ -462,7 +462,7 @@ certificates::acme_chief:
     - wikisource.lv
     - '*.wikisource.lv'
   non-canonical-redirect-11:
-    staging_time: 604800
+    staging_time: 86400
     challenge: dns-01
     authorized_regexes:
     - ^ncredir[0-9]{4,}\..*\.wmnet$
@@ -511,7 +511,7 @@ certificates::acme_chief:
     - wikipedia.ar
     - '*.wikipedia.ar'
   non-canonical-redirect-12:
-    staging_time: 604800
+    staging_time: 86400
     challenge: dns-01
     authorized_regexes:
     - ^ncredir[0-9]{4,}\..*\.wmnet$
@@ -560,7 +560,7 @@ certificates::acme_chief:
     - wikimediafunctions.net
     - '*.wikimediafunctions.net'
   non-canonical-redirect-13:
-    staging_time: 604800
+    staging_time: 86400
     challenge: dns-01
     authorized_regexes:
     - ^ncredir[0-9]{4,}\..*\.wmnet$
@@ -607,7 +607,7 @@ certificates::acme_chief:
     - indwiki.in
     - '*.indwiki.in'
   non-canonical-redirect-14:
-    staging_time: 604800
+    staging_time: 86400
     challenge: dns-01
     authorized_regexes:
     - ^ncredir[0-9]{4,}\..*\.wmnet$
@@ -656,7 +656,7 @@ certificates::acme_chief:
     - usawikispecialists.com
     - '*.usawikispecialists.com'
   non-canonical-redirect-15:
-    staging_time: 604800
+    staging_time: 86400
     challenge: dns-01
     authorized_regexes:
     - ^ncredir[0-9]{4,}\..*\.wmnet$
@@ -703,7 +703,7 @@ certificates::acme_chief:
     - wikimoderators.org
     - '*.wikimoderators.org'
   non-canonical-redirect-16:
-    staging_time: 604800
+    staging_time: 86400
     challenge: dns-01
     authorized_regexes:
     - ^ncredir[0-9]{4,}\..*\.wmnet$
@@ -750,7 +750,7 @@ certificates::acme_chief:
     - wikipediapageeditors.com
     - '*.wikipediapageeditors.com'
   non-canonical-redirect-17:
-    staging_time: 604800
+    staging_time: 86400
     challenge: dns-01
     authorized_regexes:
     - ^ncredir[0-9]{4,}\..*\.wmnet$
@@ -797,7 +797,7 @@ certificates::acme_chief:
     - wikivalidates.com
     - '*.wikivalidates.com'
   non-canonical-redirect-18:
-    staging_time: 604800
+    staging_time: 86400
     challenge: dns-01
     authorized_regexes:
     - ^ncredir[0-9]{4,}\..*\.wmnet$
@@ -846,7 +846,7 @@ certificates::acme_chief:
     - wikibooks.tw
     - '*.wikibooks.tw'
   non-canonical-redirect-19:
-    staging_time: 604800
+    staging_time: 86400
     challenge: dns-01
     authorized_regexes:
     - ^ncredir[0-9]{4,}\..*\.wmnet$
@@ -895,7 +895,7 @@ certificates::acme_chief:
     - wikimediadata.services
     - '*.wikimediadata.services'
   non-canonical-redirect-20:
-    staging_time: 604800
+    staging_time: 86400
     challenge: dns-01
     authorized_regexes:
     - ^ncredir[0-9]{4,}\..*\.wmnet$
@@ -944,7 +944,7 @@ certificates::acme_chief:
     - thediff.wiki
     - '*.thediff.wiki'
   non-canonical-redirect-21:
-    staging_time: 604800
+    staging_time: 86400
     challenge: dns-01
     authorized_regexes:
     - ^ncredir[0-9]{4,}\..*\.wmnet$
@@ -993,7 +993,7 @@ certificates::acme_chief:
     - wikidata.ee
     - '*.wikidata.ee'
   non-canonical-redirect-22:
-    staging_time: 604800
+    staging_time: 86400
     challenge: dns-01
     authorized_regexes:
     - ^ncredir[0-9]{4,}\..*\.wmnet$
@@ -1042,7 +1042,7 @@ certificates::acme_chief:
     - wikinews.info
     - '*.wikinews.info'
   non-canonical-redirect-23:
-    staging_time: 604800
+    staging_time: 86400
     challenge: dns-01
     authorized_regexes:
     - ^ncredir[0-9]{4,}\..*\.wmnet$
@@ -1091,7 +1091,7 @@ certificates::acme_chief:
     - wikiedpiedia.org
     - '*.wikiedpiedia.org'
   non-canonical-redirect-24:
-    staging_time: 604800
+    staging_time: 86400
     challenge: dns-01
     authorized_regexes:
     - ^ncredir[0-9]{4,}\..*\.wmnet$
@@ -1140,7 +1140,7 @@ certificates::acme_chief:
     - trwikipedia.org
     - '*.trwikipedia.org'
   non-canonical-redirect-25:
-    staging_time: 604800
+    staging_time: 86400
     challenge: dns-01
     authorized_regexes:
     - ^ncredir[0-9]{4,}\..*\.wmnet$
@@ -1189,7 +1189,7 @@ certificates::acme_chief:
     - dewikipedia.org
     - '*.dewikipedia.org'
   non-canonical-redirect-26:
-    staging_time: 604800
+    staging_time: 86400
     challenge: dns-01
     authorized_regexes:
     - ^ncredir[0-9]{4,}\..*\.wmnet$
@@ -1238,7 +1238,7 @@ certificates::acme_chief:
     - wikimedia.wiki
     - '*.wikimedia.wiki'
   non-canonical-redirect-27:
-    staging_time: 604800
+    staging_time: 86400
     challenge: dns-01
     authorized_regexes:
     - ^ncredir[0-9]{4,}\..*\.wmnet$
@@ -1287,7 +1287,7 @@ certificates::acme_chief:
     - wicipedia.org
     - '*.wicipedia.org'
   non-canonical-redirect-28:
-    staging_time: 604800
+    staging_time: 86400
     challenge: dns-01
     authorized_regexes:
     - ^ncredir[0-9]{4,}\..*\.wmnet$
@@ -1336,7 +1336,7 @@ certificates::acme_chief:
     - wikiversity.es
     - '*.wikiversity.es'
   non-canonical-redirect-29:
-    staging_time: 604800
+    staging_time: 86400
     challenge: dns-01
     authorized_regexes:
     - ^ncredir[0-9]{4,}\..*\.wmnet$
@@ -1385,7 +1385,7 @@ certificates::acme_chief:
     - wikidata.lt
     - '*.wikidata.lt'
   non-canonical-redirect-30:
-    staging_time: 604800
+    staging_time: 86400
     challenge: dns-01
     authorized_regexes:
     - ^ncredir[0-9]{4,}\..*\.wmnet$
@@ -1434,7 +1434,7 @@ certificates::acme_chief:
     - mywikipedia.org
     - '*.mywikipedia.org'
   non-canonical-redirect-31:
-    staging_time: 604800
+    staging_time: 86400
     challenge: dns-01
     authorized_regexes:
     - ^ncredir[0-9]{4,}\..*\.wmnet$
@@ -1483,7 +1483,7 @@ certificates::acme_chief:
     - wiktionary.hk
     - '*.wiktionary.hk'
   non-canonical-redirect-32:
-    staging_time: 604800
+    staging_time: 86400
     challenge: dns-01
     authorized_regexes:
     - ^ncredir[0-9]{4,}\..*\.wmnet$
@@ -1532,7 +1532,7 @@ certificates::acme_chief:
     - wikimobipedia.org
     - '*.wikimobipedia.org'
   non-canonical-redirect-33:
-    staging_time: 604800
+    staging_time: 86400
     challenge: dns-01
     authorized_regexes:
     - ^ncredir[0-9]{4,}\..*\.wmnet$
@@ -1581,7 +1581,7 @@ certificates::acme_chief:
     - wikimanialondon.org
     - '*.wikimanialondon.org'
   non-canonical-redirect-34:
-    staging_time: 604800
+    staging_time: 86400
     challenge: dns-01
     authorized_regexes:
     - ^ncredir[0-9]{4,}\..*\.wmnet$
@@ -1628,7 +1628,7 @@ certificates::acme_chief:
     - mediawiki-hosting.org
     - '*.mediawiki-hosting.org'
   non-canonical-redirect-35:
-    staging_time: 604800
+    staging_time: 86400
     challenge: dns-01
     authorized_regexes:
     - ^ncredir[0-9]{4,}\..*\.wmnet$
@@ -1677,7 +1677,7 @@ certificates::acme_chief:
     - functions.wiki
     - '*.functions.wiki'
   non-canonical-redirect-36:
-    staging_time: 604800
+    staging_time: 86400
     challenge: dns-01
     authorized_regexes:
     - ^ncredir[0-9]{4,}\..*\.wmnet$
@@ -1726,7 +1726,7 @@ certificates::acme_chief:
     - wikidata.tw
     - '*.wikidata.tw'
   non-canonical-redirect-37:
-    staging_time: 604800
+    staging_time: 86400
     challenge: dns-01
     authorized_regexes:
     - ^ncredir[0-9]{4,}\..*\.wmnet$
@@ -1775,7 +1775,7 @@ certificates::acme_chief:
     - allamericanwikiwriters.com
     - '*.allamericanwikiwriters.com'
   non-canonical-redirect-38:
-    staging_time: 604800
+    staging_time: 86400
     challenge: dns-01
     authorized_regexes:
     - ^ncredir[0-9]{4,}\..*\.wmnet$
@@ -1824,7 +1824,7 @@ certificates::acme_chief:
     - wikithinkers.com
     - '*.wikithinkers.com'
   non-canonical-redirect-39:
-    staging_time: 604800
+    staging_time: 86400
     challenge: dns-01
     authorized_regexes:
     - ^ncredir[0-9]{4,}\..*\.wmnet$
@@ -1872,7 +1872,7 @@ certificates::acme_chief:
     - elitewikipublishers.org
     - '*.elitewikipublishers.org'
   non-canonical-redirect-40:
-    staging_time: 604800
+    staging_time: 86400
     challenge: dns-01
     authorized_regexes:
     - ^ncredir[0-9]{4,}\..*\.wmnet$
