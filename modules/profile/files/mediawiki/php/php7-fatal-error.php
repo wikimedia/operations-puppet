@@ -112,6 +112,7 @@ if ( !headers_sent() ) {
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, minimum-scale=0.25, maximum-scale=5.0">
 <title>Wikimedia Error</title>
 <!-- reqId <?php echo htmlspecialchars( $reqId ); ?> -->
 <style>
