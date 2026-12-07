@@ -58,6 +58,7 @@ class profile::mediabackup::new_storage (
             severity       => 'task',
             path           => '/',
             port           => $port,
+            probe_runbook  => 'https://wikitech.wikimedia.org/wiki/Media_storage/Backups#VersityGW_TLS_certiticates',
             force_tls      => true,
             status_matches => [403],
         }
