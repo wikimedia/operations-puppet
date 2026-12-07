@@ -95,6 +95,9 @@ class swift::storage (
             content => template('swift/object-server.conf.erb');
         '/etc/swift/container-reconciler.conf':
             content => template('swift/container-reconciler.conf.erb');
+        # Internal client for swift-container-sharder, without memcache
+        '/etc/swift/internal-client-nocache.conf':
+            source => 'puppet:///modules/swift/internal-client-nocache.conf';
         # The uwsgi configurations are similar to what Debian ships but logging to syslog
         '/etc/swift/swift-account-server-uwsgi.ini':
             content => template('swift/swift-account-server-uwsgi.ini.erb');
@@ -107,7 +110,12 @@ class swift::storage (
             mode    => '0751';
         '/usr/bin/swift-grow-ssd-part':
             mode   => '0555',
-            source => 'puppet:///modules/swift/grow_ssd_part.py',
+            source => 'puppet:///modules/swift/grow_ssd_part.py';
+        '/usr/lib/systemd/system/swift-container-sharder.service':
+            mode   => '0644',
+            owner  => 'root',
+            group  => 'root',
+            source => 'puppet:///modules/swift/swift-container-sharder.service',
     }
 
     service { [
@@ -117,6 +125,7 @@ class swift::storage (
         'swift-account-replicator',
         'swift-container',
         'swift-container-auditor',
+        'swift-container-sharder',
         'swift-container-replicator',
         'swift-container-updater',
         'swift-object',
@@ -126,16 +135,14 @@ class swift::storage (
         ensure => running,
     }
 
-    # object-reconstructor and container-sharder are not used in WMF deployment, yet are enabled
+    # object-reconstructor is not used in WMF deployment, yet is enabled
     # by the Debian package.
     # Remove their unit so 'systemctl <action> swift*' exits zero.
     # If one of the units matching the wildcard is masked then systemctl
     # exits non-zero on e.g. restart.
-    ['swift-object-reconstructor', 'swift-container-sharder'].each |String $unit| {
-        file { "/lib/systemd/system/${unit}.service":
-            ensure => absent,
-            notify => Exec['reload systemd daemon'],
-        }
+    file { "/lib/systemd/system/swift-container-reconstructor.service":
+      ensure => absent,
+      notify => Exec['reload systemd daemon'],
     }
 
     exec { 'reload systemd daemon':
