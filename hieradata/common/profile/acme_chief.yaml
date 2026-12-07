@@ -196,6 +196,9 @@ profile::acme_chief::certificates:
         challenge: dns-01
         authorized_regexes:
         - '^cp[1-9][0-9]{3}\.(eqiad|codfw|esams|ulsfo|eqsin|drmrs|magru)\.wmnet$'
+        key_types:
+        - 'ec-prime256v1'
+        - 'p-384'
     measure-goog:
         CN: 'measure-eqiad.wikimedia.org'
         SNI:
@@ -211,6 +214,9 @@ profile::acme_chief::certificates:
         account: 72f6cee110ecd66620ec200be3990522
         authorized_regexes:
         - '^cp[1-9][0-9]{3}\.(eqiad|codfw|esams|ulsfo|eqsin|drmrs|magru)\.wmnet$'
+        key_types:
+        - 'ec-prime256v1'
+        - 'p-384'
     metamonitoring:
         CN: 'metamonitoring.wikimedia.org'
         SNI:
@@ -317,6 +323,9 @@ profile::acme_chief::certificates:
         challenge: dns-01
         authorized_regexes:
         - '^cp[1-9][0-9]{3}\.(eqiad|codfw|esams|ulsfo|eqsin|drmrs|magru)\.wmnet$'
+        key_types:
+        - 'ec-prime256v1'
+        - 'p-384'
     unified-goog:
         CN: '*.wikipedia.org'
         SNI:
@@ -366,6 +375,9 @@ profile::acme_chief::certificates:
         account: 72f6cee110ecd66620ec200be3990522
         authorized_regexes:
         - '^cp[1-9][0-9]{3}\.(eqiad|codfw|esams|ulsfo|eqsin|drmrs|magru)\.wmnet$'
+        key_types:
+        - 'ec-prime256v1'
+        - 'p-384'
     upload:
       CN: 'upload.wikimedia.org'
       SNI:
@@ -375,6 +387,9 @@ profile::acme_chief::certificates:
       challenge: dns-01
       authorized_regexes:
       - '^cp[1-9][0-9]{3}\.(eqiad|codfw|esams|ulsfo|eqsin|drmrs|magru)\.wmnet$'
+      key_types:
+      - 'ec-prime256v1'
+      - 'p-384'
     upload-goog:
       CN: 'upload.wikimedia.org'
       SNI:
@@ -385,6 +400,9 @@ profile::acme_chief::certificates:
       account: 72f6cee110ecd66620ec200be3990522
       authorized_regexes:
       - '^cp[1-9][0-9]{3}\.(eqiad|codfw|esams|ulsfo|eqsin|drmrs|magru)\.wmnet$'
+      key_types:
+      - 'ec-prime256v1'
+      - 'p-384'
     wikidough:
         CN: 'wikimedia-dns.org'
         SNI:
@@ -401,6 +419,9 @@ profile::acme_chief::certificates:
         challenge: dns-01
         authorized_regexes:
         - '^cp[1-9][0-9]{3}\.(eqiad|codfw|esams|ulsfo|eqsin|drmrs|magru)\.wmnet$'
+        key_types:
+        - 'ec-prime256v1'
+        - 'p-384'
     wikiworkshop:
         CN: 'wikiworkshop.org'
         SNI:
@@ -410,3 +431,6 @@ profile::acme_chief::certificates:
         challenge: dns-01
         authorized_regexes:
         - '^cp[1-9][0-9]{3}\.(eqiad|codfw|esams|ulsfo|eqsin|drmrs|magru)\.wmnet$'
+        key_types:
+        - 'ec-prime256v1'
+        - 'p-384'
