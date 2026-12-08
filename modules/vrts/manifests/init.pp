@@ -116,6 +116,9 @@ class vrts(
         # Added in 6.5.10 as required
         'libdata-uuid-perl',
 
+        # Added in 6.5.26 as required
+        'libhash-merge-perl',
+
         'default-mysql-client',
 
     ]
