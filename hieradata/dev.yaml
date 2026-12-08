@@ -71,7 +71,8 @@ profile::puppet::agent::use_srv_records: false
 profile::puppet::agent::srv_domain: ~
 
 # PKI
-profile::pki::client::signer_host: "pki1001.eqiad.default.svc.k8s.lan"
+# TODO: make this dynamic
+profile::pki::client::signer_host: "pki1002.eqiad.default.svc.k8s.lan"
 profile::pki::multirootca::cfssl_httpd_cert: false
 
 # SSH Setup
