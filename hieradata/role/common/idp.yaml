@@ -374,6 +374,12 @@ profile::idp::services:
     required_groups:
       - nda
       - wmf
+  research_tools:
+    id: 68
+    service_id: 'https://research-tools\.wikimedia\.org(/.*)?'
+    required_groups:
+      - nda
+      - wmf
 profile::idp::ldap_attributes:
   - cn
   - memberOf
