@@ -707,6 +707,32 @@ profile::kubernetes::deployment_server::deploy_service::service_catalog:
         eqiad:
           DEFAULT:
             - manual: Please verify the job before continuing (https://grafana.wikimedia.org/d/K9x0c4aVk/flink-app?from=now-6h&to=now&timezone=utc&var-datasource=000000017&var-namespace=cirrus-streaming-updater&var-helm_release=producer)
+    datahub:
+      cluster_group: dse-k8s
+      namespaces:
+        datahub:
+          environments:
+            - dse-k8s-eqiad:
+                releases:
+                  - opensearch-datahub
+                  - production
+      checks:
+        dse-k8s-eqiad:
+          DEFAULT:
+            - manual: Please check https://datahub.wikimedia.org and ensure things are loading correctly
+    datahub-next:
+      cluster_group: dse-k8s
+      namespaces:
+        datahub-next:
+          environments:
+            - dse-k8s-eqiad:
+                releases:
+                  - opensearch-datahub-next
+                  - staging
+      checks:
+        dse-k8s-eqiad:
+          DEFAULT:
+            - manual: Please check https://datahub-next.wikimedia.org and ensure things are loading correctly
     editcheck-headless:
       cluster_group: wikikube
       namespaces:
