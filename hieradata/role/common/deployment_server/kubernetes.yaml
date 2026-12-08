@@ -896,6 +896,18 @@ profile::kubernetes::deployment_server::deploy_service::service_catalog:
         dse-k8s-eqiad:
           DEFAULT:
             - manual: Please monitor growthbook-next services to verify their health before continuing (https://grafana.wikimedia.org/goto/snq7nn?orgId=default)
+    hive-metastore-next:
+      cluster_group: dse-k8s
+      namespaces:
+        hive-metastore-next:
+          environments:
+            - dse-k8s-eqiad:
+                releases:
+                  - staging
+      checks:
+        dse-k8s-eqiad:
+          DEFAULT:
+            - manual: Please monitor hive-metastore-next services to verify their health before continuing (https://grafana.wikimedia.org/goto/sf6z2w?orgId=default)
     miscweb:
       cluster_group: wikikube
       namespaces:
