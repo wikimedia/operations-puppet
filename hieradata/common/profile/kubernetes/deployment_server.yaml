@@ -1194,6 +1194,10 @@ profile::kubernetes::deployment_server::services:
       usernames:
         - name: etherpad
         - name: etherpad-deploy
+    grafana-public:
+      usernames:
+        - name: grafana-public
+        - name: grafana-public-deploy
     jaeger:
       usernames:
         - name: jaeger
