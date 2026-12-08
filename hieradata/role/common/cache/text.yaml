@@ -211,6 +211,8 @@ cache::alternate_domains:
     caching: 'normal'
   releases-jenkins.wikimedia.org:
     caching: 'normal'
+  research-tools.wikimedia.org:
+    caching: 'normal'
   research.wikimedia.org:
     caching: 'normal'
   schema.wikimedia.org:
