@@ -16,10 +16,11 @@ class profile::mariadb::grants::cloudinfra (
     $backup_ips = $backup_hosts.wmflib::hosts2ips()
 
     file { '/etc/mysql/cloudinfra-grants.sql':
-        ensure  => present,
-        owner   => 'root',
-        group   => 'root',
-        mode    => '0400',
-        content => template('profile/mariadb/grants/cloudinfra.sql.erb'),
+        ensure    => file,
+        owner     => 'root',
+        group     => 'root',
+        mode      => '0400',
+        content   => template('profile/mariadb/grants/cloudinfra.sql.erb'),
+        show_diff => false,
     }
 }
