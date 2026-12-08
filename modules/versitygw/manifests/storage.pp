@@ -59,9 +59,6 @@ define versitygw::storage (
         command     => "/bin/systemctl reload versitygw@${title}",
         onlyif      => "/bin/systemctl is-active versitygw@${title}",
         refreshonly => true,
-        subscribe   => [
-            File[$cert_path],
-        ],
     }
 
     systemd::service { "versitygw@${title}":
