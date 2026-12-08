@@ -1,6 +1,11 @@
 <%#- SPDX-License-Identifier: Apache-2.0 -%>
 sub backend_error_errorpage {
     set beresp.http.Content-Type = "text/html; charset=utf-8";
+    // TODO: Set this to enforce
+    // TODO: Set script-src 'none'. This is currently set to unsafe-inline
+    // because we inject baby globe images based on hostname (error pages are
+    // shared and we only want to show baby globe on wikipedia)
+    set beresp.http.Content-Security-Policy-Report-Only = "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src https://www.wikimedia.org; base-uri 'none'; form-action 'none';";
 
     synthetic(regsub(regsub({"<%= @errorpage_html %>"}, "%error_body_content%",
         "Our servers are currently under maintenance or experiencing a technical issue"),
@@ -19,6 +24,11 @@ sub backend_error_errorpage {
 
 sub synth_errorpage {
     set resp.http.Content-Type = "text/html; charset=utf-8";
+    // TODO: Set this to enforce
+    // TODO: Set script-src 'none'. This is currently set to unsafe-inline
+    // because we inject baby globe images based on hostname (error pages are
+    // shared and we only want to show baby globe on wikipedia)
+    set resp.http.Content-Security-Policy-Report-Only = "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src https://www.wikimedia.org; base-uri 'none'; form-action 'none';";
 
     if (resp.status == 403 && resp.reason == "Sitemap Restricted") {
         var.set("error_body_content", {"Sitemap Restricted. Refer to <a href="https://wikitech.wikimedia.org/wiki/Sitemap_access">wikitech.wikimedia.org/wiki/Sitemap_access</a> or contact bot-traffic@wikimedia.org"});
