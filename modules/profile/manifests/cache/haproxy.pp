@@ -50,7 +50,7 @@ class profile::cache::haproxy (
     Boolean                                  $use_correlation_id          = lookup('profile::cache::haproxy::use_correlation_id', { 'default_value'           => false }),
     Boolean                                  $use_persistent_stats        = lookup('profile::cache::haproxy::use_persistent_stats', { 'default_value'        => false }),
     Boolean                                  $use_kapow_score             = lookup('profile::cache::haproxy::use_kapow_score', { 'default_value'              => false }),
-    Boolean                                  $prefer_pq                   = lookup('profile::cache::haproxy::prefer_pq', { 'default_value'                    => false }),
+    Boolean                                  $prefer_pq                   = lookup('profile::cache::haproxy::prefer_pq', { 'default_value'                    => true }),
     Boolean                                  $prefer_p384                 = lookup('profile::cache::haproxy::prefer_p384', { 'default_value'                  => false }),
 ) {
     class { 'sslcert::dhparam':

@@ -1,4 +1,3 @@
-profile::cache::haproxy::prefer_pq: true
 profile::cache::haproxy::enabled_certificates:
   - upload
   - measure
