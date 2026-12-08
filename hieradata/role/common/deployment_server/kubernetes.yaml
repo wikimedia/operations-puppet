@@ -860,6 +860,18 @@ profile::kubernetes::deployment_server::deploy_service::service_catalog:
             - manual: Please monitor the production eventgate-analytics-external service in eqiad and verify its health before continuing (https://grafana.wikimedia.org/d/ZB39Izmnz/eventgate?var-service=eventgate-analytics-external&var-dc=000000017)
             - manual: Please monitor the production eventgate-logging-external service in eqiad and verify its health before continuing (https://grafana.wikimedia.org/d/ZB39Izmnz/eventgate?var-service=eventgate-logging-external&var-dc=000000017)
             - manual: Please monitor the production eventgate-main service in eqiad and verify its health before continuing (https://grafana.wikimedia.org/d/ZB39Izmnz/eventgate?var-service=eventgate-main&var-dc=000000017)
+    eventstreams-internal:
+      cluster_group: dse-k8s
+      namespaces:
+        eventstreams-internal:
+          environments:
+            - dse-k8s-eqiad:
+                releases:
+                  - production
+      checks:
+        dse-k8s-eqiad:
+          DEFAULT:
+            - manual: Please monitor eventstreams-internal services to verify their health before continuing (https://grafana.wikimedia.org/goto/slql2n?orgId=default)
     growthbook:
       cluster_group: dse-k8s
       namespaces:
