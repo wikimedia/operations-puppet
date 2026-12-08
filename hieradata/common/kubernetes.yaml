@@ -64,6 +64,7 @@ kubernetes::clusters:
   # TODO: main cluster group should be renamed to wikikube: https://phabricator.wikimedia.org/T336861
   main:
     eqiad:
+      version: "1.34"
       dc: eqiad
       master: kubemaster.svc.eqiad.wmnet
       pki_intermediate_base: wikikube
