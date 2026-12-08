@@ -659,6 +659,18 @@ profile::kubernetes::deployment_server::deploy_service::service_catalog:
     #         - commands:
     #             - httpbb --host=example-service.svc.codfw.wmnet /srv/deployment/httpbb-tests/example-service.yaml
     #         - manual: Please monitor example-service in codfw before continuing (<url>)
+    blunderbuss:
+      cluster_group: dse-k8s
+      namespaces:
+        blunderbuss:
+          environments:
+            - dse-k8s-eqiad:
+                releases:
+                  - production
+      checks:
+        dse-k8s-eqiad:
+          DEFAULT:
+            - manual: Please monitor blunderbuss services to verify their health before continuing (https://grafana.wikimedia.org/goto/s8shlq?orgId=default)
     citoid:
       cluster_group: wikikube
       namespaces:
