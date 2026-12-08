@@ -109,6 +109,7 @@ class dumps::web::fetches::stats(
 
     # Copies over MediaWiki Content History from HDFS exports
     # No --delete: let cleanup_old_miscdumps.sh decide how many runs to keep
+    # Skip Spark _temporary dirs.
     # Runs every 4 hours, 2 hours apart from mediawiki_content_current.
     hdfs_tools::hdfs_rsync_job { 'mediawiki_content_history':
       hdfs_source       => "${src_hdfs_exports}/mediawiki_content_history/",
@@ -116,15 +117,18 @@ class dumps::web::fetches::stats(
       interval          => '*-*-* 01/4:00:00',
       user              => $user,
       delete            => false,
+      exclude           => ['readme.html', '_temporary/'],
     }
 
     # Copies over MediaWiki Content Current from HDFS exports
     # No --delete: let cleanup_old_miscdumps.sh decide how many runs to keep
+    # Skip Spark _temporary dirs.
     hdfs_tools::hdfs_rsync_job { 'mediawiki_content_current':
       hdfs_source       => "${src_hdfs_exports}/mediawiki_content_current/",
       local_destination => "${miscdatasetsdir}/mediawiki_content_current/",
       interval          => '*-*-* 03/4:00:00',
       user              => $user,
       delete            => false,
+      exclude           => ['readme.html', '_temporary/'],
     }
 }

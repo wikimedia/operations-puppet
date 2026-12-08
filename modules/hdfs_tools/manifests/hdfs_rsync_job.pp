@@ -24,7 +24,7 @@
 #   Add the --delete if true.
 #
 # [*exclude*]
-#   Add --exclude $value if not undef.
+#   Add --exclude $value for each value, if not undef.
 #
 # [*ensure*]
 #   Ensure status of systemd timer.
@@ -37,7 +37,7 @@ define hdfs_tools::hdfs_rsync_job(
     Boolean $delete = true,
     Boolean $ignore_missing_source = false,
     Wmflib::Ensure $ensure = present,
-    Optional[String] $exclude = undef,
+    Optional[Variant[String, Array[String]]] $exclude = undef,
 ) {
 
     require ::hdfs_tools
@@ -59,7 +59,7 @@ define hdfs_tools::hdfs_rsync_job(
     # to parse it as a single value
     $exclude_option = $exclude ? {
         undef   => '',
-        default => " --exclude \"${exclude}\""
+        default => [$exclude].flatten.map |$pattern| { " --exclude \"${pattern}\"" }.join('')
     }
 
     # If $ignore_missing_source is enabled, add a check that prevents
