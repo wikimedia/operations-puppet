@@ -65,6 +65,11 @@ profile::tlsproxy::envoy::listen_ipv6: true
 # ref T420993
 profile::tlsproxy::envoy::cfssl_label: 'discovery2026'
 
+# No envoy retries. A query that hits Blazegraph's 60s timeout returns
+# 500, and a retry of it holds a query slot for another 60s while
+# envoy's own 65s deadline has already answered the client
+profile::tlsproxy::envoy::retries: false
+
 profile::query_service::blazegraph::monitoring_enabled: true
 profile::query_service::oauth: false
 profile::query_service::federation_user_agent: 'Wikidata Query Service Main; https://query-main.wikidata.org/'
