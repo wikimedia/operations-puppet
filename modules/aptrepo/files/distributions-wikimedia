@@ -283,6 +283,7 @@ Update:
  node22
  node24
  node26
+ python3-docker-report
  routinator-trixie
  thirdparty/docker-trixie
  thirdparty/haproxy32
