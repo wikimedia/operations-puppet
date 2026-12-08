@@ -1201,11 +1201,15 @@ sub uniques_deliver {
         }
     }
 
-    set resp.http.X-WUTIMING = {"WMF-Uniq;desc=""} + wu_cfg.get_abtests_stiming() + {"""};
-    if (resp.http.X-WUTIMING != {"WMF-Uniq;desc="""}) {
-        header.append(resp.http.Server-Timing, resp.http.X-WUTIMING);
+    // It's not useful to send Server-Timing in response to eventgate
+    // submissions, and future versions of the vmod will disallow doing so.
+    if (req.url !~ "^/evt-103e/v2/events") {
+        set resp.http.X-WUTIMING = {"WMF-Uniq;desc=""} + wu_cfg.get_abtests_stiming() + {"""};
+        if (resp.http.X-WUTIMING != {"WMF-Uniq;desc="""}) {
+            header.append(resp.http.Server-Timing, resp.http.X-WUTIMING);
+        }
+        unset resp.http.X-WUTIMING;
     }
-    unset resp.http.X-WUTIMING;
 <% end -%>
 }
 
