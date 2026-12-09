@@ -30,89 +30,89 @@ class profile::openstack::eqiad1::cumin::master(
     Optional[Stdlib::Host]     $puppetdb_host             = lookup('profile::openstack::eqiad1::cumin::master::puppetdb_host', {default_value => undef}),
     Integer                    $cumin_connect_timeout     = lookup('profile::cumin::master::connect_timeout', {'default_value' => 10}),
 ) {
-        keyholder::agent { "cumin_openstack_${::wmcs_project}_master":
-            trusted_groups => ['root'],
-            priv_key_path  => $project_ssh_priv_key_path,
-        }
+    keyholder::agent { "cumin_openstack_${::wmcs_project}_master":
+        trusted_groups => ['root'],
+        priv_key_path  => $project_ssh_priv_key_path,
+    }
 
-        # Explicitely require cumin's suggested packages to enable OpenStack backend,
-        # --install-suggests would recursively install many more unwanted dependencies.
-        # Install clustershell as it provides nodeset CLI that is useful to mangle host lists.
-        package { ['clustershell', 'cumin']:
-            ensure => present,
-        }
+    # Explicitely require cumin's suggested packages to enable OpenStack backend,
+    # --install-suggests would recursively install many more unwanted dependencies.
+    # Install clustershell as it provides nodeset CLI that is useful to mangle host lists.
+    package { ['clustershell', 'cumin']:
+        ensure => present,
+    }
 
-        # Variables used also in config.yaml
-        $cumin_log_path = '/var/log/cumin'
-        $ssh_config_path = '/etc/cumin/ssh_config'
+    # Variables used also in config.yaml
+    $cumin_log_path = '/var/log/cumin'
+    $ssh_config_path = '/etc/cumin/ssh_config'
 
-        file { $cumin_log_path:
-            ensure  => directory,
-            owner   => 'root',
-            group   => 'root',
-            mode    => '0750',
-            require => Package['cumin'],
-        }
+    file { $cumin_log_path:
+        ensure  => directory,
+        owner   => 'root',
+        group   => 'root',
+        mode    => '0750',
+        require => Package['cumin'],
+    }
 
-        file { '/etc/cumin':
-            ensure  => directory,
-            owner   => 'root',
-            group   => 'root',
-            mode    => '0750',
-            require => Package['cumin'],
-        }
+    file { '/etc/cumin':
+        ensure  => directory,
+        owner   => 'root',
+        group   => 'root',
+        mode    => '0750',
+        require => Package['cumin'],
+    }
 
-        file { '/etc/cumin/config.yaml':
-            ensure  => 'present',
-            owner   => 'root',
-            group   => 'root',
-            mode    => '0640',
-            content => template('profile/openstack/eqiad1/cumin/config.yaml.erb'),
-            require => File['/etc/cumin'],
-        }
+    file { '/etc/cumin/config.yaml':
+        ensure  => 'present',
+        owner   => 'root',
+        group   => 'root',
+        mode    => '0640',
+        content => template('profile/openstack/eqiad1/cumin/config.yaml.erb'),
+        require => File['/etc/cumin'],
+    }
 
-        file { '/etc/cumin/aliases.yaml':
-            ensure  => present,
-            owner   => 'root',
-            group   => 'root',
-            mode    => '0640',
-            content => template('profile/openstack/eqiad1/cumin/aliases.yaml.erb'),
-            require => File['/etc/cumin'],
-        }
+    file { '/etc/cumin/aliases.yaml':
+        ensure  => present,
+        owner   => 'root',
+        group   => 'root',
+        mode    => '0640',
+        content => template('profile/openstack/eqiad1/cumin/aliases.yaml.erb'),
+        require => File['/etc/cumin'],
+    }
 
-        file { $ssh_config_path:
-            ensure  => present,
-            owner   => 'root',
-            group   => 'root',
-            mode    => '0640',
-            content => template('profile/openstack/eqiad1/cumin/ssh_config.erb'),
-            require => File['/etc/cumin'],
-        }
+    file { $ssh_config_path:
+        ensure  => present,
+        owner   => 'root',
+        group   => 'root',
+        mode    => '0640',
+        content => template('profile/openstack/eqiad1/cumin/ssh_config.erb'),
+        require => File['/etc/cumin'],
+    }
 
-        $python_version = debian::codename() ? {
-            'bullseye' => '3.9',
-            'trixie'   => '3.13',
-            default    => fail("unsupported on ${debian::codename()}"),
-        }
+    $python_version = debian::codename() ? {
+        'bullseye' => '3.9',
+        'trixie'   => '3.13',
+        default    => fail("unsupported on ${debian::codename()}"),
+    }
 
-        file { "/usr/local/lib/python${python_version}/dist-packages/cumin_file_backend.py":
-            ensure  => 'present',
-            owner   => 'root',
-            group   => 'root',
-            mode    => '0640',
-            source  => 'puppet:///modules/profile/openstack/eqiad1/cumin/cumin_file_backend.py',
-            require => File['/etc/cumin'],
-        }
+    file { "/usr/local/lib/python${python_version}/dist-packages/cumin_file_backend.py":
+        ensure  => 'present',
+        owner   => 'root',
+        group   => 'root',
+        mode    => '0640',
+        source  => 'puppet:///modules/profile/openstack/eqiad1/cumin/cumin_file_backend.py',
+        require => File['/etc/cumin'],
+    }
 
-        cloudnfs::volume_config { '/etc/nfs-mounts.yaml':
-            host_scratch => false,
-        }
+    cloudnfs::volume_config { '/etc/nfs-mounts.yaml':
+        host_scratch => false,
+    }
 
-        file { '/usr/local/sbin/nfs-hostlist':
-            ensure => file,
-            owner  => 'root',
-            group  => 'root',
-            mode   => '0550',
-            source => 'puppet:///modules/profile/openstack/eqiad1/cumin/nfs_hostlist.py',
-        }
+    file { '/usr/local/sbin/nfs-hostlist':
+        ensure => file,
+        owner  => 'root',
+        group  => 'root',
+        mode   => '0550',
+        source => 'puppet:///modules/profile/openstack/eqiad1/cumin/nfs_hostlist.py',
+    }
 }
