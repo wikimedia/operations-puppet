@@ -15,7 +15,7 @@ profile::base::enable_rp_filter:
   all_rp_filter: 0
   default_rp_filter: 1
 
-profile::contacts::role_contacts: ['Machine Learning']
+profile::contacts::role_contacts: ['Data Platform']
 profile::base::production::role_description: 'ML staging Kubernetes master server'
 
 # Configuration to add the Kubelet to Master nodes for limited use cases

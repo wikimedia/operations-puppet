@@ -25,7 +25,7 @@ prometheus::node_exporter::collectors_extra:
 
 profile::admin::groups:
   - ml-team-admins
-profile::contacts::role_contacts: ['Machine Learning']
+profile::contacts::role_contacts: ['Data Platform']
 profile::base::production::role_description: 'ML staging Kubernetes worker node'
 
 # Defined in the private repo
