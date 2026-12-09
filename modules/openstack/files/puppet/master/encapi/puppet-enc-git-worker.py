@@ -91,10 +91,7 @@ def main():
 
     git_env = {
         "SSH_AUTH_SOCK": "/run/keyholder/proxy.sock",
-        "GIT_SSH_COMMAND": (
-            f"/usr/bin/ssh -i /etc/keyholder.d/{cfg.CONF.enc.git_keyholder_key}"
-            + ' -o "StrictHostKeyChecking=no"'
-        ),
+        "GIT_SSH_COMMAND": f"/usr/bin/ssh -i /etc/keyholder.d/{cfg.CONF.enc.git_keyholder_key}",
     }
 
     repo_root = Path(cfg.CONF.enc.git_repository_path)

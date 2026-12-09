@@ -17,6 +17,9 @@ class profile::openstack::base::puppetmaster::encapi (
 ) {
     include ::network::constants
 
+    # Ensure Gerrit SSH key is available for checking
+    profile::gerrit::sshkey { 'gerrit': }
+
     # needed by ssl_ciphersuite('nginx', 'strong') inside the encapi class
     class { '::sslcert::dhparam': }
 
