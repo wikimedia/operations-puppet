@@ -804,18 +804,6 @@ kubernetes::clusters:
               kubeconfig: "/etc/cni/net.d/calico-kubeconfig"
           - name: "istio-cni"
             type: "istio-cni"
-            # log_level and kubernetes.* are read by istio-cni 1.15,
-            # plugin_log_level, cni_agent_run_dir and exclude_namespaces by 1.29.
-            # 1.29 reads its kubeconfig from <cni_agent_run_dir>/istio-cni-kubeconfig.
-            # TODO: drop the 1.15 keys once all ML nodes run 1.29 (T434198)
-            plugin_log_level: "info"
-            cni_agent_run_dir: "/etc/cni/istio"
-            exclude_namespaces:
-              - istio-system
-              - kube-system
-              - knative-serving
-              - cert-manager
-              - kserve
             log_level: "info"
             kubernetes:
               kubeconfig: "/etc/cni/net.d/istio-kubeconfig"
