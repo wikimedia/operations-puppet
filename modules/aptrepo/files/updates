@@ -632,10 +632,19 @@ Architectures: amd64
 VerifyRelease: 671B51EA4CC7E5B2
 ListShellHook: grep-dctrl -e -S '^prometheus-atlas-exporter$' || [ $? -eq 1 ]
 
-Name: python3-docker-report
+Name: python3-docker-report-trixie
 Method: https://apt-staging.wikimedia.org/wikimedia-staging/
 Components: main
 Suite: trixie-wikimedia
+UDebComponents:
+Architectures: amd64
+VerifyRelease: 671B51EA4CC7E5B2
+ListShellHook: grep-dctrl -e -S '^docker-report$' || [ $? -eq 1 ]
+
+Name: python3-docker-report-bookworm
+Method: https://apt-staging.wikimedia.org/wikimedia-staging/
+Components: main
+Suite: bookworm-wikimedia
 UDebComponents:
 Architectures: amd64
 VerifyRelease: 671B51EA4CC7E5B2

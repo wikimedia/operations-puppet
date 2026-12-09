@@ -204,6 +204,7 @@ Update:
  hwraid-megacli
  matomo
  node20
+ python3-docker-report-bookworm
  thirdparty/ceph-reef
  thirdparty/ceph-squid
  thirdparty/docker-bookworm
@@ -283,7 +284,7 @@ Update:
  node22
  node24
  node26
- python3-docker-report
+ python3-docker-report-trixie
  routinator-trixie
  thirdparty/docker-trixie
  thirdparty/haproxy32
