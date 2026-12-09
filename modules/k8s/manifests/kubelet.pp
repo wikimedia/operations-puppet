@@ -36,8 +36,20 @@ class k8s::kubelet (
     }
     $authorization = { mode => 'Webhook' }
 
+    if versioncmp($version, '1.31') > 0 {
+        # For Kubernetes versions > 1.31, add the unschedulable taint to the node configuration
+        # to add new nodes as unschedulable by default.
+        $merged_node_taints = $node_taints + [{
+            key    => 'node.kubernetes.io/unschedulable',
+            effect => 'NoSchedule',
+            value  => 'true',
+        }]
+    } else {
+        $merged_node_taints = $node_taints
+    }
+
     # Create the KubeletConfiguration YAML (compatible with 1.23)
-    $base_config_yaml = {
+    $config = {
         apiVersion               => 'kubelet.config.k8s.io/v1beta1',
         kind                     => 'KubeletConfiguration',
         address                  => $listen_address,
@@ -48,7 +60,7 @@ class k8s::kubelet (
         containerRuntimeEndpoint => 'unix:///run/containerd/containerd.sock',
         authentication           => $authentication,
         authorization            => $authorization,
-        registerWithTaints       => $node_taints,
+        registerWithTaints       => $merged_node_taints,
         seccompDefault           => true,
         # Use systemd cgroup driver
         # With Kubernetes >=1.34 (KubeletCgroupDriverFromCRI enabled by default) the kubelet will detect
@@ -70,19 +82,7 @@ class k8s::kubelet (
         # Lowest disk usage to garbage collect to. Defaults to 80
         imageGCLowThresholdPercent  => 75,
     }
-    if versioncmp($version, '1.31') > 0 {
-        # For Kubernetes versions > 1.31, add the unschedulable taint to the node configuration
-        # to add new nodes as unschedulable by default.
-        $config = $base_config_yaml.merge({
-            registerWithTaints => [{
-                key    => 'node.kubernetes.io/unschedulable',
-                effect => 'NoSchedule',
-                value  => 'true',
-            }],
-        })
-    } else {
-        $config = $base_config_yaml
-    }
+
     $config_file = '/etc/kubernetes/kubelet-config.yaml'
     $filtered_config_yaml = $config.filter |$k, $v| {
         $v ? {
