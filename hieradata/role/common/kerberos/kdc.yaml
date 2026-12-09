@@ -25,7 +25,6 @@ profile::logrotate::hourly: true
 # Don't add back dns_canonicalize_hostname=false!
 # TODO: Revisit this when upgrading to Debian 11.
 profile::contacts::role_contacts:
-  - 'Infrastructure Foundations'
   - 'Data Platform'
 profile::base::production::role_description: 'Kerberos KDC'
 
