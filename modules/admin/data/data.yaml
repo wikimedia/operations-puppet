@@ -8559,3 +8559,7 @@ ldap_only_users:
     ensure: present
     realname: Tim Stallmann
     email: tstallmann@wikimedia.org
+  tgorski:
+    ensure: present
+    realname: Tomasz Gorski
+    email: tgorski@wikimedia.org
