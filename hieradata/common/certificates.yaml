@@ -1882,3 +1882,11 @@ certificates::acme_chief:
     SNI:
     - wikiadministrators.com
     - '*.wikiadministrators.com'
+    - greystonewikipublishers.com
+    - '*.greystonewikipublishers.com'
+    - globalwikipublishers.com
+    - '*.globalwikipublishers.com'
+    - wikipublishers.net
+    - '*.wikipublishers.net'
+    - wikipediasupport.org
+    - '*.wikipediasupport.org'
