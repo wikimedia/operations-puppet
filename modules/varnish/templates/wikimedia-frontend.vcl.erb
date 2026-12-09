@@ -1225,6 +1225,9 @@ sub vcl_deliver {
             return(synth(resp.status));
         }
 
+        // Stash for analytics_deliver_post, obj is not accessible from vcl_synth. T447670
+        var.set("esi_includes", obj.esi_includes);
+
         // Do not leak Vary: X-Experiment-Enrollments to the user
         if (resp.http.Vary) {
             if (resp.http.Vary == "X-Experiment-Enrollments") {

@@ -495,6 +495,11 @@ sub analytics_deliver_post {
         set resp.http.X-Analytics = resp.http.X-Analytics + ";thumb_generated=1";
     }
 
+    // Add to X-Analytics the number of ESI fragments included. T447670
+    if (resp.http.Content-Type ~ "^text/html" && var.get("esi_includes")) {
+        set resp.http.X-Analytics = resp.http.X-Analytics + ";esi_includes=" + var.get("esi_includes");
+    }
+
     // Clean up header from setting to empty at the start...
     if (resp.http.X-Analytics == "") {
         unset resp.http.X-Analytics;
