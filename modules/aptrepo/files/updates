@@ -637,6 +637,6 @@ Method: https://apt-staging.wikimedia.org/wikimedia-staging/
 Components: main
 Suite: trixie-wikimedia
 UDebComponents:
-Architectures: all>amd64
+Architectures: amd64
 VerifyRelease: 671B51EA4CC7E5B2
-ListShellHook: grep-dctrl -e -S '^python3-docker-report$' || [ $? -eq 1 ] # Change to your package name
+ListShellHook: grep-dctrl -e -S '^docker-report$' || [ $? -eq 1 ]
