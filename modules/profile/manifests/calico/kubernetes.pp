@@ -84,6 +84,23 @@ class profile::calico::kubernetes (
         require     => File['/etc/cni/net.d'],
     }
 
+    # istio-cni >= 1.2x reads its kubeconfig from <cni_agent_run_dir>/istio-cni-kubeconfig,
+    # with cni_agent_run_dir set to /etc/cni/istio in the cni_config.
+    file { '/etc/cni/istio':
+        ensure => stdlib::ensure($ensure_istio_cni, 'directory'),
+        owner  => 'root',
+        group  => 'root',
+        mode   => '0755',
+        force  => true,
+    }
+    k8s::kubeconfig { '/etc/cni/istio/istio-cni-kubeconfig':
+        ensure      => $ensure_istio_cni,
+        master_host => $k8s_config['master'],
+        username    => $istio_cni_username,
+        auth_cert   => $istio_cni,
+        require     => File['/etc/cni/istio'],
+    }
+
     # TODO: We need to configure BGP peers in calico datastore (helm chart) as well.
     # Allow by default all the infra IPs (eg. routers loopback) as well as the server's gateway (eg. ToR)
     $gateways = $facts['default_routes']['ipv6'] ? {
