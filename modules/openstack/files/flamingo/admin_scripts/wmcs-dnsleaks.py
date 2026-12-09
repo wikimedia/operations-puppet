@@ -60,7 +60,7 @@ def recordset_is_service(recordset):
         # Should eventually be unnecesssary once T262562 is resolved
         return True
 
-    if recordset["type"] == "A":
+    if recordset["type"] in ("A", "AAAA"):
         if ".svc." in recordset["name"].lower():
             return True
         return False
@@ -127,12 +127,13 @@ def purge_duplicates(project_id, deployment, delete=False):
                 #  Leave them be.
                 continue
             recordsetid = recordset["id"]
-            if recordset["type"] == "A":
-                # For an A record, we can just delete the whole recordset
+            if recordset["type"] in ("A", "AAAA"):
+                # For an A(AAA) record, we can just delete the whole recordset
                 #  if it's for a missing instance.
                 if name not in all_possible_names:
-                    straystring = "%s is linked to missing instance %s" % (
+                    straystring = "%s (%s) is linked to missing instance %s" % (
                         recordsetid,
+                        recordset["type"],
                         name,
                     )
                     strayrecords.append(straystring)
@@ -141,7 +142,8 @@ def purge_duplicates(project_id, deployment, delete=False):
                         designateclient.recordsets.delete(zone["id"], recordsetid)
                 # If the instance exists, check to see that it doesn't have multiple IPs.
                 if len(recordset["records"]) > 1:
-                    straystring = "A record for %s has multiple IPs: %s" % (
+                    straystring = "%s record for %s has multiple IPs: %s" % (
+                        recordset["type"],
                         name,
                         recordset["records"],
                     )
