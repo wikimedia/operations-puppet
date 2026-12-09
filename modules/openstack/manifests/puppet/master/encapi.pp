@@ -12,31 +12,23 @@ class openstack::puppet::master::encapi (
     String[1]        $token_validator_username,
     String[1]        $token_validator_password,
     String[1]        $token_validator_project,
-    Wmflib::Ensure   $ensure = present,
 ) {
-    # for new enough python3-keystonemiddleware versions
-    debian::codename::require('bullseye', '>=')
-
     acme_chief::cert { $acme_certname:
-        ensure     => $ensure,
         puppet_svc => 'nginx',
     }
 
-    if $ensure == 'present' {
-        stdlib::ensure_packages([
-            'python3-flask',
-            'python3-flask-keystone',  # this one is built and maintained by us
-            'python3-oslo.context',
-            'python3-oslo.policy',
-            'python3-oslo.log',
-            'python3-git',
-            'python3-pymysql',
-            'python3-yaml',
-        ])
-    }
+    stdlib::ensure_packages([
+        'python3-flask',
+        'python3-flask-keystone',  # this one is built and maintained by us
+        'python3-oslo.context',
+        'python3-oslo.policy',
+        'python3-oslo.log',
+        'python3-git',
+        'python3-pymysql',
+        'python3-yaml',
+    ])
 
     keyholder::agent { $git_repository_ssh_key:
-        ensure         => $ensure,
         trusted_groups => ['www-data'],
     }
 
@@ -49,12 +41,11 @@ class openstack::puppet::master::encapi (
     }
 
     $python_version = debian::codename() ? {
-        'bullseye' => 'python3.9',
-        'trixie'   => 'python3.13',
+        'trixie' => 'python3.13',
     }
 
     file { "/usr/local/lib/${python_version}/dist-packages/puppet-enc.py":
-        ensure => stdlib::ensure($ensure, 'file'),
+        ensure => file,
         owner  => 'root',
         group  => 'root',
         mode   => '0444',
@@ -62,7 +53,7 @@ class openstack::puppet::master::encapi (
     }
 
     file { '/usr/local/bin/puppet-enc-git-worker':
-        ensure => stdlib::ensure($ensure, 'file'),
+        ensure => file,
         owner  => 'root',
         group  => 'root',
         mode   => '0555',
@@ -70,7 +61,7 @@ class openstack::puppet::master::encapi (
     }
 
     file {'/etc/logrotate.d/puppet-enc':
-        ensure => stdlib::ensure($ensure, 'file'),
+        ensure => file,
         owner  => 'root',
         group  => 'root',
         mode   => '0644',
@@ -79,7 +70,7 @@ class openstack::puppet::master::encapi (
 
     # Make sure we can write to our logfile
     file { '/var/log/puppet-enc.log':
-        ensure  => stdlib::ensure($ensure, 'file'),
+        ensure  => file,
         owner   => 'www-data',
         group   => 'www-data',
         replace => false,
@@ -92,6 +83,7 @@ class openstack::puppet::master::encapi (
     }
 
     file { '/etc/puppet-enc-api/config.ini':
+        ensure    => file,
         content   => template('openstack/puppet/master/encapi/config.ini.erb'),
         owner     => 'root',
         group     => 'www-data',
@@ -103,7 +95,7 @@ class openstack::puppet::master::encapi (
     # We override service_settings because the default includes autoload
     #  which insists on using python2
     uwsgi::app { 'puppet-enc':
-        ensure    => $ensure,
+        ensure    => present,
         settings  => {
             uwsgi => {
                 plugins             => 'python3',
@@ -122,7 +114,7 @@ class openstack::puppet::master::encapi (
     $ssl_settings  = ssl_ciphersuite('nginx', 'strong')
 
     nginx::site { 'puppet-enc':
-        ensure  => $ensure,
+        ensure  => present,
         content => template('openstack/puppet/master/encapi/nginx-puppet-enc.conf.erb'),
     }
 
