@@ -1,7 +1,6 @@
 # db1216
 # Buffer pool sizes/instance enabled
 profile::mariadb::dbstore_multiinstance::instances:
-  s5: 100G
   x1: 85G
   x3: 200G
 mariadb::package: 'wmf-mariadb1011'

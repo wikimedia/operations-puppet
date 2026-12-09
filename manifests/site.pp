@@ -795,7 +795,7 @@ node /^db2183|db2184\.codfw\./ {
 }
 
 # eqiad backup sources
-## s5, x1 & x3
+## x1 & x3
 node /^db1216\.eqiad\./ {
     role(mariadb::backup_source)
 }
@@ -819,7 +819,7 @@ node /^db1245\.eqiad\./ {
 node /^db1164\.eqiad\./ {
     role(mariadb::backup_source)
 }
-## s3 & s4
+## s3 & x4
 node /^db1265\.eqiad\./ {
     role(mariadb::backup_source)
 }
