@@ -153,6 +153,9 @@ dns-rec: P{R:Class = profile::dns::recursor}
 dns-rec-canary: P{dns2004.wikimedia.org}
 dnsbox: P{O:dnsbox}
 dnsbox-canary: P{dns1004.wikimedia.org}
+<% @datacenters.each do |dc| -%>
+dnsbox-<%= dc %>: A:dnsbox and A:<%= dc %>
+<% end -%>
 doc: P{O:doc}
 docker-registry: P{O:docker_registry}
 dragonfly-peer: P{R:Class = dragonfly::dfdaemon}
