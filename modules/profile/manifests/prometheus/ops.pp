@@ -16,6 +16,8 @@ class profile::prometheus::ops (
     #TODO: define a custom type
     Array $pdu_families                                        = lookup('profile::prometheus::ops::pdu_families', {'default_value' => []}),
     Boolean $scrape_gerrit                                     = lookup('profile::prometheus::ops::scrape_gerrit', {'default_value' => true}),
+    Stdlib::Fqdn $gerrit_active_host                           = lookup('profile::gerrit::active_host'),
+    Stdlib::Fqdn $gerrit_replica_host                          = lookup('profile::gerrit::replica_host'),
 ){
     include ::passwords::gerrit
     $gerrit_client_token = $passwords::gerrit::prometheus_bearer_token
@@ -2812,13 +2814,26 @@ class profile::prometheus::ops (
         backup  => false,
     }
 
+    # The first digit of a host name is the site it is in, so the site
+    # labels follow the hosts on a Gerrit switchover. Gerrit only
+    # runs in eqiad and codfw.
+    $site_by_digit = {
+      '1' => 'eqiad',
+      '2' => 'codfw',
+    }
+    $gerrit_active_site = $site_by_digit[$gerrit_active_host.match(/^[a-z-]+(\d)/)[1]]
+    $gerrit_replica_site = $site_by_digit[$gerrit_replica_host.match(/^[a-z-]+(\d)/)[1]]
+    unless $gerrit_active_site and $gerrit_replica_site {
+      fail('cannot derive the Gerrit sites from the host names')
+    }
+
     $gerrit_targets = {
       'targets' => ['gerrit.wikimedia.org:443'],
-      'labels'  => {'cluster' => 'misc', 'site' => 'eqiad'},
+      'labels'  => {'cluster' => 'misc', 'site' => $gerrit_active_site},
     }
     $gerrit_replica_targets = {
         'targets' => ['gerrit-replica.wikimedia.org:443'],
-        'labels'  => { 'cluster' => 'misc', 'site' => 'codfw' },
+        'labels'  => { 'cluster' => 'misc', 'site' => $gerrit_replica_site },
       }
 
     $node_site_data = wmflib::get_clusters({'site' => [$::site]}).map |$cluster, $data| {
