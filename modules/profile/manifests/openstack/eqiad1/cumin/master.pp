@@ -80,6 +80,10 @@ class profile::openstack::eqiad1::cumin::master(
         require => File['/etc/cumin'],
     }
 
+    # If we have PuppetDB available on this project, we can use PuppetDB
+    # to distribute host keys across the project and so Cumin can validate them.
+    $strict_host_key_checking = wmflib::have_puppetdb()
+
     file { $ssh_config_path:
         ensure  => present,
         owner   => 'root',

@@ -1,8 +1,10 @@
 Host *
     BatchMode yes
-    StrictHostKeyChecking no
+    StrictHostKeyChecking <%= @strict_host_key_checking ? 'yes' : 'no' %>
     UserKnownHostsFile /dev/null
+<%- unless @strict_host_key_checking -%>
     GlobalKnownHostsFile /dev/null
+<%- end -%>
     LogLevel ERROR
     # Note: do not set ConnectTimeout here, because Cumin will ignore it.
     # Instead use clustershell.connect_timeout in /etc/cumin/config.yaml
