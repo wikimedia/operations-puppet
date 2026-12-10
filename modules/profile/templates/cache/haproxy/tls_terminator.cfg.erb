@@ -153,6 +153,8 @@ listen tls
     http-response set-var(res.bt_d) 'res.fhdr(Backend-Timing),word(2,"= ")'  # it is always produced in this order
     http-response set-var(res.bt_t) 'res.fhdr(Backend-Timing),word(4,"= ")'
     http-response set-var(txn.x_analytics,ifset) 'var(txn.x_analytics),add_item(";backend_dur_usec=",res.bt_d),add_item(";backend_ts_usec=",res.bt_t)'
+    # Record in x-analytics if the response has an X-Search-Id header (was a response from CirrusSearch)
+    http-response set-var(txn.x_analytics,ifset) var(txn.x_analytics),add_item(";",,"was_search_response=1") if { res.fhdr(X-Search-Id) -m found }
     http-response del-header Backend-Timing if missing_xwd
     http-response del-header X-ATS-Timestamp if missing_xwd
     http-response del-header X-Envoy-Upstream-Service-Time if missing_xwd

@@ -75,6 +75,7 @@ pipeline:
       root.x_wmf_ratelimit_class = root.x_analytics_data.rl_class.or("-")
       root.is_thumb_generated = root.x_analytics_data.thumb_generated.or("0")
       root.esi_includes = root.x_analytics_data.esi_includes.or("-")
+      root.was_search_response = root.x_analytics_data.was_search_response.or("0")
 
       root.x_analytics_data = deleted()
       root.x_analytics = deleted()
@@ -156,7 +157,7 @@ tests:
     target_processors: 'analytics'
     environment: {}
     input_batch:
-      - content: '{"x_analytics":"https=1;client_port=4181;nocookies=1;public_cloud=1;authorization=OAuth;wmfuniq_days=8;wmfuniq_weeks=5;wmfuniq_freq=10;ja3n=4cc9d9021e1f6b341f186aa7fa099388;ja4h=ge11cr130000_e2cffb44404f_b32290e48515;x_is_browser=50;res_proxy=squirrel;trusted_req=req1;rl_class=class1;thumb_generated=1;esi_includes=4"}'
+      - content: '{"x_analytics":"https=1;client_port=4181;nocookies=1;public_cloud=1;authorization=OAuth;wmfuniq_days=8;wmfuniq_weeks=5;wmfuniq_freq=10;ja3n=4cc9d9021e1f6b341f186aa7fa099388;ja4h=ge11cr130000_e2cffb44404f_b32290e48515;x_is_browser=50;res_proxy=squirrel;trusted_req=req1;rl_class=class1;thumb_generated=1;esi_includes=4;was_search_response=1"}'
 
     output_batches:
       -
@@ -166,6 +167,7 @@ tests:
              is_from_public_cloud: "1"
              is_pageview: "-"
              is_thumb_generated: "1"
+             was_search_response: "1"
              requestctl: "0"
              nocookies: "1"
              authorization: "OAuth"
