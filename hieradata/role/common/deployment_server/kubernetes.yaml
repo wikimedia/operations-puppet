@@ -1128,10 +1128,10 @@ profile::kubernetes::deployment_server::deploy_service::service_catalog:
       checks:
         dse-k8s-eqiad:
           DEFAULT:
-            - manual: Please monitor wdqs-next services to verify their health before continuing (https://grafana.wikimedia.org/goto/s4489v?orgId=default)
+            - manual: Please monitor wdqs-next services (main and scholarly) to verify their health before continuing (https://grafana.wikimedia.org/d/gmq64rt/wdqsv2-ga?var-namespace=wdqs-next&var-datacenter=eqiad&var-cluster=P0AF0B00C3C579A2D)
         dse-k8s-codfw:
           DEFAULT:
-            - manual: Please monitor wdqs-next services to verify their health before continuing (https://grafana.wikimedia.org/goto/swdp9q?orgId=default)
+            - manual: Please monitor wdqs-next services (main and scholarly) to verify their health before continuing (https://grafana.wikimedia.org/d/gmq64rt/wdqsv2-ga?var-namespace=wdqs-next&var-datacenter=codfw&var-cluster=P0AF0B00C3C579A2D)
     wikifunctions:
       cluster_group: wikikube
       namespaces:
