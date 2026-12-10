@@ -1305,7 +1305,7 @@ node /^wikikube-ctrl100[2-6]\.eqiad\./ {
     role(kubernetes::master_stacked)
 }
 
-node /^wikikube-ctrl200[1-3]\.codfw\./ {
+node /^wikikube-ctrl200[1-2]\.codfw\./ {
     role(kubernetes::master_stacked)
 }
 
