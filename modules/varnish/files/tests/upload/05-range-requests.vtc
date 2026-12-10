@@ -3,6 +3,8 @@ varnishtest "Range requests"
 
 server s1 {
     rxreq
+    expect req.http.Range == "bytes=0-9"
+    expect req.http.X-Range == <undef>
     txresp -bodylen 20
     rxreq
     txresp -bodylen 20

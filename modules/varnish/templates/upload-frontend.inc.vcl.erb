@@ -470,9 +470,6 @@ sub cluster_fe_ratelimit_hit {
 sub cluster_fe_miss {
     // Convert range requests into pass
     if (req.http.Range) {
-        // Varnish strips the Range header before copying req into bereq. Save it into
-        // a header and restore it in cluster_fe_backend_fetch
-        set req.http.X-Range = req.http.Range;
         return (pass);
     }
 
@@ -483,12 +480,7 @@ sub cluster_fe_pass {
     call cluster_fe_ratelimit;
 }
 
-sub cluster_fe_backend_fetch {
-    if (bereq.http.X-Range) {
-        set bereq.http.Range = bereq.http.X-Range;
-        unset bereq.http.X-Range;
-    }
-}
+sub cluster_fe_backend_fetch { }
 
 sub cluster_fe_backend_response_early { }
 
