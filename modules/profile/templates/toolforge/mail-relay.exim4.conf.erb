@@ -76,7 +76,7 @@ acl_check_rcpt:
           domains        = !+local_domains
           local_parts    = ^[./|] : ^.*[@%!] : ^.*/\\.\\./
 
-  accept  local_parts    = postmaster : abuse
+  warn    local_parts    = postmaster : abuse
           domains        = +local_domains
           # accept mail for postmaster and abuse without filtering for compliance with RFC
           set acl_m2     = skip_spamd
@@ -105,6 +105,9 @@ acl_check_rcpt:
 
   require message        = Relay not permitted
           domains        = +local_domains
+
+  # Skip if so requested (typically postmaster@ and abuse@)
+  accept  condition      = ${if eq{$acl_m2}{skip_spamd}}
 
   require verify         = sender
 
