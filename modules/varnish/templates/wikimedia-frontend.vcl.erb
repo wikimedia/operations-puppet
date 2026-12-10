@@ -147,7 +147,7 @@ backend <%= 'be_' + backend.gsub(/[-.]/, '_') %> {
 sub shutdown_public_clouds {
 <% if @vcl_config.fetch("public_clouds_shutdown") -%>
     // Unconditionally return 403 to all traffic from public clouds like ec2
-    if (req.http.X-Provenance ~ "cloud=\w+")) {
+    if (req.http.X-Provenance ~ "cloud=\w+") {
         return (synth(403));
     }
 <% end -%>
