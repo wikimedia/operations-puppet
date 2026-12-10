@@ -5,7 +5,8 @@ class profile::mariadb::ferm_idm {
         proto   => 'tcp',
         port    => 3306,
         notrack => true,
-        srange  => ['idm1001.wikimedia.org', 'idm2001.wikimedia.org'],
+        srange  => ['idm1001.wikimedia.org', 'idm2001.wikimedia.org',
+                    'idm1002.wikimedia.org', 'idm2002.wikimedia.org'],
     }
     firewall::service { 'idm-test':
         proto   => 'tcp',

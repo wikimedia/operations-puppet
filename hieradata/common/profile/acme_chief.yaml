@@ -97,10 +97,14 @@ profile::acme_chief::certificates:
         - 'idm.wikimedia.org'
         - 'idm1001.wikimedia.org'
         - 'idm2001.wikimedia.org'
+        - 'idm1002.wikimedia.org'
+        - 'idm2002.wikimedia.org'
         challenge: dns-01
         authorized_hosts:
         - 'idm1001.wikimedia.org'
         - 'idm2001.wikimedia.org'
+        - 'idm1002.wikimedia.org'
+        - 'idm2002.wikimedia.org'
     idm-test:
         CN: 'idm-test.wikimedia.org'
         SNI:
