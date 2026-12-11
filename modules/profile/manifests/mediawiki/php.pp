@@ -122,7 +122,7 @@ class profile::mediawiki::php(
 
         # Install explicitly php-common from the php85 component.
         package { 'php-common':
-            ensure  => '2:100+wmf12u1',
+            ensure  => '2:100+wmf12u2',
             require => Exec['apt_update_php'],
             before  => Package['php8.5-common']
         }
