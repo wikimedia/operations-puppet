@@ -30,16 +30,20 @@ local function extract_email_address(ua_string)
 end
 
 
--- Extract url domain from User-Agent string
--- returns the url schema+domain if found, otherwise nil
-local function extract_url_domain(ua_string)
+-- Extract url from User-Agent string
+-- returns the url if found, otherwise nil
+local function extract_url(ua_string)
     if ua_string == nil then
         return nil
     end
-    -- Very liberal URL domain pattern matching.
+    -- Very liberal URL pattern matching.
     -- The reason to do this is we don't really care about the URL being valid,
     -- but rather to capture what the user provided in the UA string.
-    local url_pattern = "https?://[%w%-_/%.%%]+"
+    -- After "://", capture everything up to the first delimiter: whitespace,
+    -- ";" (contact-list separator), or a parenthesis/bracket (UA comment or
+    -- wiki-markup boundary). Blacklisting delimiters keeps colons and query
+    -- strings intact. See T448086.
+    local url_pattern = "https?://[^%s;%)%[%]]+"
     return string.match(ua_string, url_pattern)
 end
 
@@ -89,9 +93,9 @@ function set_contact_info(txn)
         return
     end
 
-    local url_domain = extract_url_domain(ua_string)
-    if url_domain then
-        txn:set_var("req.contact_info", url_domain)
+    local url = extract_url(ua_string)
+    if url then
+        txn:set_var("req.contact_info", url)
         return
     end
 
