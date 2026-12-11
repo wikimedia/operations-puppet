@@ -156,7 +156,7 @@ profile::druid::historical::properties:
   # to sustain, at worst, the maximum amount of concurrent reqs from all
   # brokers plus a safe margin.
   druid.server.http.numThreads: 110
-  druid.server.maxSize: 2748779069440 # 2.5 TB
+  druid.server.maxSize: 3628388371660 # 3.3 TB
   druid.segmentCache.locations: '[{"path":"/srv/druid/segment-cache","maxSize"\:2748779069440}]'
   # https://druid.apache.org/docs/latest/querying/caching.html#query-caching-on-historicals
   # For clusters of 5+ nodes it is recommended to enable segment query caching on Historicals
