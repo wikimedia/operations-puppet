@@ -4,15 +4,26 @@
       Boolean                 $append_only,
       Stdlib::Unixpath        $config_dir,
 
-      Optional[Stdlib::HTTPUrl]  $http_proxy = undef,
-      Optional[Stdlib::Unixpath] $tls_cert,
-      Optional[Stdlib::Unixpath] $tls_key,
+      Optional[Stdlib::IP::Address::V4] $bind_address = '127.0.0.1',
+      Optional[Stdlib::HTTPUrl]         $http_proxy = undef,
+      Optional[Stdlib::Unixpath]        $tls_cert,
+      Optional[Stdlib::Unixpath]        $tls_key,
+      Optional[Boolean]                 $use_htpasswd = false,
 | -%>
 <%#- SPDX-License-Identifier: Apache-2.0 -%>
 ---
 # This file is managed by Puppet (extbackups::server). DO NOT EDIT.
-x-rclone-environment:
-  environment: &rclone-environment
+
+x-hardening: &hardening
+  cap_drop:
+    - ALL
+  security_opt:
+    - no-new-privileges:true
+  read_only: true
+  pids_limit: 100
+  restart: unless-stopped
+
+x-rclone-environment: &rclone-environment
     PODMAN_COMPOSE_MANAGED: yes
     RCLONE_CONFIG: /run/secrets/rclone_conf
 <% if $http_proxy { -%>
@@ -24,14 +35,15 @@ x-rclone-environment:
     NO_PROXY: 127.0.0.1,::1,localhost,.wmnet,.wikimedia.org
 <% } -%>
 
-services:
-  rclone1: &rclone
+x-rclone-service: &rclone-service
     image: <%= $image %>
     command: >
       serve restic <%= $serve_target %>
       --addr :<%= $port %>
+<% if $use_htpasswd { -%>
       --htpasswd /run/secrets/rclone_htpasswd
-<% if $tls_cert =~ String[1] and  $tls_key =~ String[1] { -%>
+<% } -%>
+<% if $tls_cert =~ String[1] and $tls_key =~ String[1] { -%>
       --cert /run/secrets/tls_cert
       --key /run/secrets/tls_key
 <% } -%>
@@ -40,63 +52,70 @@ services:
 <% } -%>
     environment:
       <<: *rclone-environment
-    networks:
-      rclone_net:
-        ipv4_address: "${NETWORK_SUBNET:-172.30.1}.11"
     restart: unless-stopped
     secrets:
       - rclone_conf
+<% if $use_htpasswd { -%>
       - rclone_htpasswd
+<% } -%>
+<%- if $tls_cert =~ String[1] and $tls_key =~ String[1] { -%>
       - tls_cert
       - tls_key
+<% } -%>
+    <<: *hardening
+
+services:
+  rclone1: &rclone
+    <<: *rclone-service
+    networks:
+      rclone_net:
+        ipv4_address: 192.168.100.11
 
   rclone2:
     <<: *rclone
     networks:
       rclone_net:
-        ipv4_address: "${NETWORK_SUBNET:-172.30.1}.12"
+        ipv4_address: 192.168.100.12
 
   rclone3:
     <<: *rclone
     networks:
       rclone_net:
-        ipv4_address: "${NETWORK_SUBNET:-172.30.1}.13"
+        ipv4_address: 192.168.100.13
 
   lb:
     image: "${DOCKER_IMAGE_HAPROXY:-docker.io/library/haproxy:lts}"
     ports:
-      - <%= $port %>
+      - <%= $bind_address %>:<%= $port %>:<%= $port %>/tcp
     depends_on:
       - rclone1
       - rclone2
       - rclone3
-    extra_hosts:
-      - "rclone1:${NETWORK_SUBNET:-172.30.1}.10"
-      - "rclone2:${NETWORK_SUBNET:-172.30.1}.11"
-      - "rclone3:${NETWORK_SUBNET:-172.30.1}.12"
     networks:
       - rclone_net
       - rclone_pub
     restart: unless-stopped
     volumes:
       - <%= $config_dir %>/haproxy.cfg:/usr/local/etc/haproxy/haproxy.cfg:ro
+    <<: *hardening
 
 networks:
-  rclone_net:
-    internal: true
   rclone_pub:
+  rclone_net:
     driver: bridge
     ipam:
       config:
-        - subnet: "${NETWORK_SUBNET:-172.30.1}.0/24"
-        - gateway: "${NETWORK_SUBNET:-172.30.1}.1"
+        - subnet: 192.168.100.0/24
+        - gateway: 192.168.100.1
 
 secrets:
   rclone_conf:
     file: "<%= $config_dir %>/rclone.conf"
+<% if $use_htpasswd { -%>
   rclone_htpasswd:
     file: "<%= $config_dir %>/htpasswd"
-<%- if $tls_cert =~ String[1] and  $tls_key =~ String[1] { -%>
+<% } -%>
+<%- if $tls_cert =~ String[1] and $tls_key =~ String[1] { -%>
   tls_cert:
     file: "<%= $tls_cert %>"
   tls_key:

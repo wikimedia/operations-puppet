@@ -20,7 +20,7 @@ describe 'extbackups::client' do
       it { is_expected.to contain_file('/etc/extbackups/restic.key').with_mode('0400') }
       it 'writes the repository URL' do
         content = catalogue.resource('File', '/etc/extbackups/restic.env')[:content]
-        expect(content).to match(%r{RESTIC_REPOSITORY='rest:https://host1:secret1@backup\.example\.org:8443/host1/'})
+        expect(content).to match(%r{RESTIC_REPOSITORY='rest:https://host1:secret1@backup\.example\.org:8443/'})
         expect(content).to match(%r{RESTIC_PASSWORD_FILE='/etc/extbackups/restic\.key'})
       end
       it 'writes the instance key' do

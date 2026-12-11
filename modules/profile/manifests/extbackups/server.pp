@@ -30,10 +30,11 @@ class profile::extbackups::server (
     Boolean                        $append_only     = lookup('profile::extbackups::server::append_only'),
     Array[Stdlib::Host]            $allowed_clients = lookup('profile::extbackups::server::allowed_clients'),
     Optional[Stdlib::HTTPUrl]      $http_proxy      = lookup('http_proxy'),
+    Optional[Boolean]              $use_tls         = lookup('profile::extbackups::server::use_tls', {default_value => true}),
     Optional[Wmflib::Team]         $team            = lookup('profile::extbackups::server::team', {default_value => undef}),
 ) {
     # TODO: later we will probably want to force TLS, until then $pki_label != 'disabled' is a workaround
-    if $ensure == 'present' and $pki_label != 'disabled' {
+    if $ensure == 'present' and $use_tls {
         $ssl_paths = profile::pki::get_cert($pki_label, $facts['networking']['fqdn'], {
             'outdir'          => '/etc/extbackups/tls',
             'owner'           => 'root',

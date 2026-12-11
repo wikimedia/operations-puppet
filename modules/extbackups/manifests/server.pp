@@ -31,6 +31,7 @@ class extbackups::server (
     Optional[Sensitive[String[8,8]]]                    $htpasswd_salt = undef,
     Boolean                                             $append_only   = true,
     Optional[Stdlib::HTTPUrl]                           $http_proxy    = undef,
+    Optional[Boolean]                                   $use_tls       = true,
     Optional[Wmflib::Team]                              $team          = undef,
 ) {
     $config_dir = '/etc/extbackups'
@@ -80,14 +81,19 @@ class extbackups::server (
             config_dir   => $config_dir,
             tls_cert     => $tls_cert,
             tls_key      => $tls_key,
+            bind_address => '127.0.0.1',
             http_proxy   => $http_proxy,
+            use_htpasswd => !$users.empty,
         }),
         default   => '',
     }
     $haproxy_content = $ensure ? {
         'present' => epp('extbackups/haproxy.cfg.epp', {
             port     => $port,
-            tls_cert => $tls_cert,
+            tls_cert => $use_tls ? {
+                false   => undef,
+                default => $tls_cert,
+            },
             tls_key  => $tls_key,
         }),
         default   => '',

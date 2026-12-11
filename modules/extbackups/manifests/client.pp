@@ -18,8 +18,9 @@ class extbackups::client (
     Sensitive[String[1]] $instance_key,
     Wmflib::Ensure       $ensure        = 'present',
     Stdlib::Port         $port          = 8443,
-    String[1]            $username      = $facts['networking']['fqdn'],
     Stdlib::Unixpath     $ca_bundle     = '/etc/ssl/certs/ca-certificates.crt',
+    Optional[String[1]]  $username      = undef,
+    Optional[Boolean]    $use_tls       = true,
 ) {
     $config_dir = '/etc/extbackups'
     $file_ensure = $ensure ? {
@@ -49,7 +50,16 @@ class extbackups::client (
         content   => Sensitive("${instance_key.unwrap}\n"),
     }
 
-    $repository = "rest:https://${username}:${rest_password.unwrap}@${server}:${port}/${username}/"
+    $scheme = $use_tls ? {
+        false   => 'http',
+        default => 'https',
+    }
+
+    if $username != undef {
+        $repository = "rest:${scheme}://${username}:${rest_password.unwrap}@${server}:${port}/"
+    } else {
+        $repository = "rest:${scheme}://${server}:${port}/"
+    }
 
     file { "${config_dir}/restic.env":
         ensure    => $file_ensure,
