@@ -17,4 +17,10 @@ export JUPYTER_CONFIG_PATH="${JUPYTER_SERVER_CONFIG_DIR}"
 # jupyter_app_launcher reads the launcher tiles from this directory.
 export JUPYTER_APP_LAUNCHER_PATH="${JUPYTER_SERVER_CONFIG_DIR}"
 
+# Kaleido (Plotly image export) does not find chromium-headless-shell by name.
+# Give it the path on hosts that have the package. See T435660.
+if [[ -x /usr/bin/chromium-headless-shell ]]; then
+    export BROWSER_PATH=/usr/bin/chromium-headless-shell
+fi
+
 exec "${JUPYTER_ENV_PREFIX}/bin/jupyterhub-singleuser" "$@"

@@ -13,6 +13,15 @@ class profile::statistics::explorer {
     # enable CPU performance governor; see T362922
     class { 'cpufrequtils': }
 
+    # A headless browser for Plotly image export (Kaleido); see T435660
+    stdlib::ensure_packages('chromium-headless-shell')
+
+    # Kaleido does not find this browser by name. The JupyterLab launch script sets this too.
+    file { '/etc/profile.d/chromium-headless-shell.sh':
+        content => "export BROWSER_PATH=/usr/bin/chromium-headless-shell\n",
+        require => Package['chromium-headless-shell'],
+    }
+
     # Include the MySQL research password at
     # /etc/mysql/conf.d/analytics-research-client.cnf
     # and only readable by users in the
