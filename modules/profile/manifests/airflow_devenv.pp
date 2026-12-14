@@ -22,4 +22,11 @@ class profile::airflow_devenv {
       'interval' => '*-*-* 01:00:00',
     },
   }
+
+  prometheus::node_textfile { 'prometheus-export-airflow-devenv-metrics':
+    ensure   => 'present',
+    interval => '*:00:00',
+    run_cmd  => '/usr/bin/airflow-devenv report --outfile /var/lib/prometheus/node.d/airflow_devenv.prom',
+  }
+
 }
