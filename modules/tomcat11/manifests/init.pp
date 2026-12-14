@@ -15,6 +15,8 @@ class tomcat11 (
     Boolean                $default_servlet_debug    = false,
     Boolean                $default_servlet_listings = false,
     Boolean                $remote_ip_logging        = true,
+    Optional[String[1]]    $remote_ip_internal_proxies = undef,
+    Array[String[1]]       $rewrite_rules            = [],
     String[1]              $java_agent               = '',
     Hash[String[1], String[1]] $java_opts            = {'java.awt.headless'         => 'true',
                                                         'log4j2.formatMsgNoLookups' => 'true'},
@@ -42,6 +44,18 @@ class tomcat11 (
             group   => 'root',
             content => "JAVA_OPTS=\"${_java_opts} ${java_agent}\"\n";
     }
+
+    # Rules for the RewriteValve of the host (see server.xml)
+    unless $rewrite_rules.empty {
+        file { "${config_basedir}/Catalina/${hostname}/rewrite.config":
+        ensure  => file,
+        mode    => '0640',
+        content => "${rewrite_rules.join("\n")}\n",
+        notify  => Service['tomcat11'],
+        }
+    }
+
+
     service{'tomcat11':
         ensure => 'running',
         enable => true,
