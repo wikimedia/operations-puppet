@@ -664,6 +664,18 @@ class profile::kubernetes::deployment_server::global_config (
           'wikimedia' => wmflib::role::ips('redis::lock::instance'),
         }
       },
+      'debmonitor' => {
+        '_meta' => {
+          'ports' => [
+            'name' => 'https',
+            'port' => 443
+          ]
+        },
+        'instances' => {
+          'debmonitor' => wmflib::role::ips('debmonitor::server'),
+          'debmonitor-test' => wmflib::role::ips('debmonitor::server_dev'),
+        }
+      },
       $external_service_redis,
     )
 
