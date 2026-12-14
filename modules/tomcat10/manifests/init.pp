@@ -49,6 +49,7 @@ class tomcat10 (
     unless $rewrite_rules.empty {
         file { "${config_basedir}/Catalina/${hostname}/rewrite.config":
         ensure  => file,
+        group   => $group,
         mode    => '0640',
         content => "${rewrite_rules.join("\n")}\n",
         notify  => Service['tomcat10'],
