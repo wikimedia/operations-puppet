@@ -38,6 +38,10 @@ UPLOAD_DIR = Path("/var/lib/fundraising-data-uploader")
 FILE_GLOB = "*.csv.age"
 # Reject input files larger than 2 GiB to keep k8s Job payload bounded.
 MAX_INPUT_SIZE = 2 * 1024 * 1024 * 1024  # 2 GiB
+# The maintenance job gets this activeDeadlineSeconds value.
+JOB_TIMEOUT = "2h"
+# The wait for job completion must be longer than JOB_TIMEOUT.
+JOB_WAIT_TIMEOUT = "3h"
 
 logger = logging.getLogger(__name__)
 
@@ -46,7 +50,7 @@ def _kubectl(
     kubeconfig: str, args: list[str], check: bool = True,
 ) -> subprocess.CompletedProcess[str]:
     """Run kubectl with the given kubeconfig."""
-    cmd = ["/usr/local/bin/kubectl", "--kubeconfig", kubeconfig] + args
+    cmd = ["/usr/bin/kubectl", "--kubeconfig", kubeconfig] + args
     return subprocess.run(cmd, capture_output=True, text=True, check=check)
 
 
@@ -83,7 +87,7 @@ def process_file(
     # The maintenance script is expected to poll for its input file before processing.
     remote_path = f"/tmp/{decrypted.name}"
     mwscript_cmd = (
-        ["/usr/local/bin/mwscript-k8s", "-o", "json", "--timeout", "2h"]
+        ["/usr/local/bin/mwscript-k8s", "-o", "json", "--timeout", JOB_TIMEOUT]
         + mwscript_args
         + [remote_path]
     )
@@ -99,19 +103,23 @@ def process_file(
     status = json.loads(result.stdout)
     mscript = status["mwscript"]
     job_name = mscript["job"]
-    container_name = status["mediawiki_container"]
+    container_name = mscript["mediawiki_container"]
     namespace = mscript["namespace"]
     kubeconfig = mscript["config"]
+    # The mw-script user cannot kubectl cp or exec (both need `create` on `pods/exec`)
+    deploy_kubeconfig = mscript["deploy_config"]
+    logger.info("Started job %s for %s", job_name, path)
 
     # Wait for the pod to be in Ready state so we can kubectl cp into it.
     logger.info("Waiting for pod of job %s to become ready...", job_name)
+    pod_selector = f"job-name={job_name}"
     wait_result = _kubectl(
         kubeconfig,
         [
             "-n", namespace,
-            "wait", f"job/{job_name}",
-            "--for=condition=ready",
-            "--timeout=120s",
+            "wait", "pod", "-l", pod_selector,
+            "--for=condition=Ready",
+            "--timeout=300s",
         ],
         check=False,
     )
@@ -119,6 +127,15 @@ def process_file(
         raise RuntimeError(
             f"kubectl wait pod ready failed: {wait_result.stderr.strip()}"
         )
+    # kubectl cp needs a pod name, not job/NAME.
+    pod_name = _kubectl(
+        kubeconfig,
+        [
+            "-n", namespace,
+            "get", "pod", "-l", pod_selector,
+            "-o", "jsonpath={.items[0].metadata.name}",
+        ],
+    ).stdout
 
     # Copy decrypted file to a temp location in the container first, then atomically
     # rename it to the final path. The maintenance script polls for the final path
@@ -128,11 +145,11 @@ def process_file(
 
     logger.info("Copying decrypted data to container...")
     cp_result = _kubectl(
-        kubeconfig,
+        deploy_kubeconfig,
         [
             "-n", namespace, "cp",
             str(decrypted),
-            f"job/{job_name}:{remote_tmp}",
+            f"{pod_name}:{remote_tmp}",
             "--container", container_name,
         ],
         check=False,
@@ -142,13 +159,15 @@ def process_file(
             f"kubectl cp failed (rc={cp_result.returncode}): "
             f"{cp_result.stderr.strip()}"
         )
+    # Do not keep decrypted donor data on local disk longer than necessary.
+    decrypted.unlink()
 
     logger.info("Moving file into place in container...")
     mv_result = _kubectl(
-        kubeconfig,
+        deploy_kubeconfig,
         [
             "-n", namespace, "exec",
-            f"job/{job_name}",
+            f"pod/{pod_name}",
             "--container", container_name,
             "--", "/bin/mv", remote_tmp, remote_path,
         ],
@@ -168,7 +187,8 @@ def process_file(
         kubeconfig,
         "-n",
         namespace,
-        job_ref,
+        f"--timeout={JOB_WAIT_TIMEOUT}",
+        job_name,  # wait-job prepends "job/" internally
     ]
 
     # kubectl-wait-job exits 0 (complete), 1 (failed), or 3 (transient error).
@@ -243,8 +263,8 @@ def main() -> int:
         for path in candidates:
             try:
                 process_file(path, args.identity_file, mwscript_args, Path(tmpdir))
-            except Exception as exc:  # noqa: BLE001
-                logger.error("%s", exc)
+            except Exception:  # noqa: BLE001
+                logger.exception("Failed to import %s", path)
                 return 1
 
     return 0
