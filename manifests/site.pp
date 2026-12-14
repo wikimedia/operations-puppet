@@ -1962,7 +1962,7 @@ node /^ml-lab1002\.eqiad\./ {
 }
 
 node /^ml-build1001\.eqiad\./ {
-    role(ml_builder)
+    role(ml_gitlab_runner)
 }
 
 node /^moss-fe100[12]\.eqiad\./ {

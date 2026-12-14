@@ -1,0 +1,118 @@
+# Group runner on repos/machine-learning: tags and the protected flag are
+# set in GitLab, not here.
+# Based on hieradata/role/common/gitlab_runner.yaml, keep the two in sync.
+profile::admin::groups:
+  - gitlab-roots
+profile::gitlab::runner::ensure: present
+profile::gitlab::runner::concurrent: 1
+profile::gitlab::runner::docker_image: docker-registry.discovery.wmnet/bookworm:latest
+profile::gitlab::runner::pull_policy:
+  - "always"
+profile::gitlab::runner::docker_volume: false
+profile::gitlab::runner::docker_volume_min: 40
+profile::gitlab::runner::docker_volume_max: 40
+profile::gitlab::runner::docker_network: gitlab-runner
+profile::gitlab::runner::docker_subnet: '172.20.0.0/16'
+profile::gitlab::runner::ensure_docker_network: present
+profile::gitlab::runner::docker_settings:
+  data-root: "/srv/docker"
+profile::gitlab::runner::docker_gc_interval: 5m
+profile::gitlab::runner::docker_gc_timeout: 90
+profile::gitlab::runner::docker_gc_images_high_water_mark: 135gb
+profile::gitlab::runner::docker_gc_images_low_water_mark: 130gb
+profile::gitlab::runner::docker_gc_volumes_high_water_mark: 135gb
+profile::gitlab::runner::docker_gc_volumes_low_water_mark: 130gb
+profile::gitlab::runner::buildkitd_gckeepstorage: 67Gb
+profile::gitlab::runner::gitlab_url: https://gitlab.wikimedia.org/
+# profile::gitlab::runner::token: private
+profile::gitlab::runner::environment:
+  # environment variables expected by kokkuri when publishing images
+  # See https://gitlab.wikimedia.org/repos/releng/kokkuri
+  KOKKURI_REGISTRY_INTERNAL: docker-registry.discovery.wmnet
+  KOKKURI_REGISTRY_PUBLIC: docker-registry.wikimedia.org
+profile::gitlab::runner::enable_exporter: true
+profile::gitlab::runner::user: 'gitlab-runner'
+profile::gitlab::runner::restrict_firewall: true
+profile::gitlab::runner::block_dockerhub: true
+profile::gitlab::runner::internal_ip_range: '10.0.0.0/8'
+profile::gitlab::runner::allowed_services:
+  dns:
+    host: 'recdns.anycast.wmnet'
+    port: 53
+    proto: udp
+  docker-internal-dns:
+    host: '127.0.0.11'
+    port: 53
+    proto: udp
+  gitlab-https:
+    host: 'gitlab.wikimedia.org'
+    port: 443
+  gitlab-replica-https: # for failover between instances without restarting ferm on runners
+    host: 'gitlab-replica-a.wikimedia.org'
+    port: 443
+  docker-registry-wikimedia-https:
+    host: 'docker-registry.wikimedia.org'
+    port: 443
+  docker-registry-wikimedia-internal-https:
+    host: 'docker-registry.discovery.wmnet'
+    port: 443
+  docker-registry-eqiad-https: # explicitly allow both DCs, not just the active one
+    host: 'docker-registry.svc.eqiad.wmnet'
+    port: 443
+  docker-registry-codfw-https: # explicitly allow both DCs, not just the active one
+    host: 'docker-registry.svc.codfw.wmnet'
+    port: 443
+  webproxy-eqiad-http:
+    host: 'webproxy.eqiad.wmnet'
+    port: 80
+  webproxy-eqiad-https:
+    host: 'webproxy.eqiad.wmnet'
+    port: 443
+  webproxy-codw-http:
+    host: 'webproxy.codfw.wmnet'
+    port: 80
+  webproxy-codfw-https:
+    host: 'webproxy.codfw.wmnet'
+    port: 443
+profile::gitlab::runner::ensure_buildkitd: present
+profile::gitlab::runner::buildkitd_image: docker-registry.discovery.wmnet/repos/releng/buildkit:wmf-v0.35.2
+profile::gitlab::runner::buildkitd_nameservers: "%{alias('profile::resolving::nameservers')}"
+profile::gitlab::runner::buildkitd_dockerfile_frontend_enabled: false
+profile::gitlab::runner::buildkitd_gateway_frontend_enabled: true
+profile::gitlab::runner::buildkitd_allowed_gateway_sources:
+  - 'docker-registry.wikimedia.org/repos/releng/blubber/buildkit'
+  - 'docker-registry.wikimedia.org/repos/releng/buildkit-syntax-forwarder'
+profile::gitlab::runner::clear_interval:
+  start: 'OnCalendar'
+  interval: 'hourly'
+profile::gitlab::runner::enable_clear_cache: true
+profile::base::overlayfs: true
+profile::gitlab::runner::enable_registry_proxy: false
+profile::gitlab::runner::registry_proxy_environment: {}
+profile::gitlab::runner::registry_proxy_image: 'docker-registry.wikimedia.org/registry:2'
+profile::gitlab::runner::enable_webproxy: true
+profile::gitlab::runner::http_proxy: 'http://webproxy:8080'
+profile::gitlab::runner::https_proxy: 'http://webproxy:8080'
+profile::gitlab::runner::no_proxy: '127.0.0.1,::1,localhost,.wmnet,.wikimedia.org,.wikipedia.org,.wikibooks.org,.wikiquote.org,.wiktionary.org,.wikisource.org,.wikispecies.org,.wikiversity.org,.wikidata.org,.mediawiki.org,.wikinews.org,.wikivoyage.org'
+profile::gitlab::runner::allowed_images:
+  # Everything in Wikimedia registry:
+  - "docker-registry.wikimedia.org/**/*"
+  - "docker-registry.discovery.wmnet/**/*"
+profile::gitlab::runner::allowed_docker_services:
+  - "docker-registry.wikimedia.org/**/*"
+  - "docker-registry.discovery.wmnet/**/*"
+
+profile::gitlab::runner::output_limit: 20480
+
+profile::contacts::role_contacts: ['Machine Learning', 'Data Platform']
+profile::base::production::role_description: 'Trusted GitLab runner for Machine Learning image builds'
+
+profile::amd_gpu::use_rocm_amd_smi: true
+profile::amd_gpu::is_basic_gpu_node: true
+
+profile::server_depool:
+  policy: local_command
+  command: depool
+profile::server_pool:
+  policy: local_command
+  command: pool
