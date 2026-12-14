@@ -111,6 +111,7 @@ codfw:
     restbase2036.codfw.wmnet: [restbase, restbase-ssl, restbase-backend]
     restbase2037.codfw.wmnet: [restbase, restbase-ssl, restbase-backend]
     restbase2038.codfw.wmnet: [restbase, restbase-ssl, restbase-backend]
+    restbase2039.codfw.wmnet: [restbase, restbase-ssl, restbase-backend]
   eventschemas:
     schema2003.codfw.wmnet: [eventschemas]
     schema2004.codfw.wmnet: [eventschemas]

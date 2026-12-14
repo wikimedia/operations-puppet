@@ -2289,13 +2289,8 @@ node /^restbase10(3[1-9]|4[0-5])\.eqiad\./ {
 }
 
 # restbase codfw cluster
-node /^restbase20(2[4-9]|3[0-8])\.codfw\./ {
+node /^restbase20(2[4-9]|3[0-9])\.codfw\./ {
     role(restbase::production)
-}
-
-# T416538: FY2526 Q3:rack/setup/install restbase2039
-node /^restbase2039\.codfw\./ {
-    role(insetup::data_persistence_ferm)
 }
 
 # decommissioning
