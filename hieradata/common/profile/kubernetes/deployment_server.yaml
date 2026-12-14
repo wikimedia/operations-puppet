@@ -54,11 +54,6 @@ profile::kubernetes::deployment_server::services:
       usernames:
         - name: device-analytics
         - name: device-analytics-deploy
-    dmarc-tools:
-      ensure: absent
-      usernames:
-        - name: dmarc-tools
-        - name: dmarc-tools-deploy
     echostore:
       usernames:
         - name: echostore
@@ -207,11 +202,6 @@ profile::kubernetes::deployment_server::services:
       usernames:
         - name: mw-wikifunctions
         - name: mw-wikifunctions-deploy
-    ncmonitor:
-      ensure: absent
-      usernames:
-        - name: ncmonitor
-        - name: ncmonitor-deploy
     opentelemetry-collector:
       usernames:
         - name: opentelemetry-collector
@@ -220,11 +210,6 @@ profile::kubernetes::deployment_server::services:
       usernames:
         - name: page-analytics
         - name: page-analytics-deploy
-    parsedmarc:
-      ensure: absent
-      usernames:
-        - name: parsedmarc
-        - name: parsedmarc-deploy
     proton:
       usernames:
         - name: proton
