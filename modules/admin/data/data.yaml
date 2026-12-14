@@ -1761,7 +1761,8 @@ users:
     gid: 500
     name: aude
     realname: Katie Filbert
-    ssh_keys: []
+    ssh_keys:
+      - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIF0qbrNeLgh7l7KKCPfqZV5j5/4jSUQubJRwjRSQQ/AiAAAABHNzaDo= yubi_primary
     uid: 1185
     email: kfilbert@wikimedia.org
   awight:
@@ -5578,7 +5579,8 @@ users:
     gid: 500
     expiry_date: "2026-12-31"
     expiry_contact: bgerdemann@wikimedia.org
-    ssh_keys: []
+    ssh_keys:
+      - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIEzDRfbRkE0yP5whLYCyvL3p9PV3iqN+s60NZq9GvWvKAAAABHNzaDo=
   bgwiki:
     ensure: present
     realname: Bethany Gerdemann
