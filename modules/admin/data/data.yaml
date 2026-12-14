@@ -3966,6 +3966,7 @@ users:
     shell: /usr/bin/zsh
     ssh_keys:
       - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIHdGWkGoEcw2OCEC1d5xn9u8WzHvZviU2++pJQ5ctNnaAAAAC3NzaDp3bWZwcm9k cdanis@yubi5c
+      - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIM1TaMBnzmoVWksB5DMLKctGwEazYNbn80C/JrpWOEX8AAAABHNzaDo= old yubic
     uid: 20431
     email: cdanis@wikimedia.org
     krb: present
