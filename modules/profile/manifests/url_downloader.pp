@@ -17,8 +17,8 @@ class profile::url_downloader (
     } else {
         fail('Dont use this role outside of wikimedia')
     }
-    # Don't allow using the proxy to reach internal hosts
-    $towikimedia = $network::constants::mw_appserver_networks_private
+    # Don't allow using the proxy to reach internal services on private addressing
+    $private_networks = $network::constants::private_networks
 
     $syslog_facility = 'local0'
     $syslog_priority = 'info'

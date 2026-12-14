@@ -5,9 +5,12 @@ class network::constants {
     $all_network_subnets = $network_data['network::subnets']
 
     # Note this name (external_networks) is misleading.  Most of these are "external" networks,
-    # but some subnets of the IPv6 space are not externally routed, even if
-    # they're externally route-able (the ones used for private vlans).
+    # but some subnets of the IPv6 space are not externally reachable, even if
+    # they're externally routed (the ones used for private vlans).
     $external_networks = $network_data['network::external']
+
+    # RFC1918 ranges and IPv6 aggregate blocks reserved for internal use, blocked from internet.
+    $private_networks = $network_data['network::private']
 
     $customers_networks = $network_data['network::customers']
 

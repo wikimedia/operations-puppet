@@ -44,8 +44,8 @@ acl CONNECT method CONNECT
 acl wikimedia src <%= x %>
 <%- end -%>
 
-<%- @towikimedia.each do |x| -%>
-acl to-wikimedia dst <%= x %>
+<%- @private_networks.each do |x| -%>
+acl to-private dst <%= x %>
 <%- end -%>
 
 http_access allow manager localhost
@@ -58,7 +58,7 @@ http_access deny CONNECT !SSL_ports
 http_access deny !CONNECT SSL_ports
 http_access deny to_localhost
 
-http_access deny to-wikimedia
+http_access deny to-private
 
 http_access allow localhost
 http_access allow wikimedia
