@@ -28,15 +28,3 @@
 "get_auto_allocated_topology": "rule:admin_only"
 "get_security_group": "rule:regular_user"
 "get_security_group_rule": "rule:regular_user"
-
-# The following allow heat/magnum to do necessary setup. There's a bit of explanation
-#  at https://bugs.launchpad.net/neutron/+bug/1833455 although experimentation
-#  shows the extra three rules are needed.
-#
-# See also upstream patch https://review.opendev.org/c/openstack/neutron/+/886214
-"create_port:fixed_ips:ip_address": "(rule:shared) or (rule:admin_only) or (rule:context_is_advsvc) or (rule:service_api) or role:manager and project_id:%(project_id)s or role:member and rule:network_owner or rule:shared"
-"create_port:fixed_ips:ip_address": "(rule:admin_only) or (rule:service_api) or role:manager and project_id:%(project_id)s or role:member and rule:network_owner or rule:shared"
-"create_port:allowed_address_pairs": "(rule:admin_only) or (role:member and rule:network_owner) or role:manager and project_id:%(project_id)s or rule:shared"
-"update_port:allowed_address_pairs": "(rule:admin_only) or (role:member and rule:network_owner) or role:manager and project_id:%(project_id)s or rule:shared"
-"create_port:allowed_address_pairs:ip_address": "(rule:admin_only) or (role:member and rule:network_owner) or role:manager and project_id:%(project_id)s or rule:shared"
-"update_port:allowed_address_pairs:ip_address": "(rule:admin_only) or (role:member and rule:network_owner) or role:manager and project_id:%(project_id)s or rule:shared"
