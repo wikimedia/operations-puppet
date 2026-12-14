@@ -116,6 +116,9 @@ mw_web_clusters: testserver
 # of which will execute concurrently.
 testservers_check_cmd_baremetal: httpbb /srv/deployment/httpbb-tests/appserver/* --hosts=$BAREMETAL_TESTSERVERS --retry_on_timeout
 
+# T317403: Sync commands check etcd health in Thanos before deploying
+thanos_query_url: https://thanos-query.discovery.wmnet
+
 beta_only_config_files: wmf-config/CirrusSearch-labs.php
                         wmf-config/CommonSettings-labs.php
                         wmf-config/InitialiseSettings-labs.php
