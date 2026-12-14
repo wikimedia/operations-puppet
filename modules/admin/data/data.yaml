@@ -7060,6 +7060,7 @@ users:
     gid: 500
     ssh_keys:
       - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAILWIhr9HaXtf41n7Fu+AUYZGN4hNMDNHmDPQHUDEvYa0AAAABHNzaDo= yubikey-keychain
+      - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIO66UzfOApr1V4fnpRikjbAB9yML9qyy8kwPBA83dVInAAAABHNzaDo= yubikey-nano
     krb: present
   alexsanford:
     ensure: present
