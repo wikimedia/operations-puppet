@@ -253,6 +253,7 @@ Components: main
  thirdparty/confluent77
  thirdparty/docker
  thirdparty/documentdb
+ thirdparty/gitlab-runner
  thirdparty/gvisor
  thirdparty/haproxy32
  thirdparty/haproxy32-awslc
@@ -287,6 +288,7 @@ Update:
  python3-docker-report-trixie
  routinator-trixie
  thirdparty/docker-trixie
+ thirdparty/gitlab-runner-trixie
  thirdparty/haproxy32
  thirdparty/haproxy32-awslc
  thirdparty/kubeadm-k8s-1-34

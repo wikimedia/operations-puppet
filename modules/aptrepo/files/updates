@@ -254,6 +254,15 @@ Architectures: amd64 all>amd64
 VerifyRelease: 3F01618A51312F3F
 ListShellHook: grep-dctrl \( \( -P 'gitlab-runner' -o -P 'gitlab-runner-helper-images' \) -a -FVersion --lt 19.6 -a -FVersion --ge 19.5 \) || [ $? -eq 1 ]
 
+Name: thirdparty/gitlab-runner-trixie
+Method: https://packages.gitlab.com/runner/gitlab-runner/debian/
+Components: main>thirdparty/gitlab-runner
+UDebComponents:
+Suite: trixie
+Architectures: amd64 all>amd64
+VerifyRelease: 3F01618A51312F3F
+ListShellHook: grep-dctrl \( \( -P 'gitlab-runner' -o -P 'gitlab-runner-helper-images' \) -a -FVersion --lt 19.6 -a -FVersion --ge 19.5 \) || [ $? -eq 1 ]
+
 Name: routinator-trixie
 Method: https://packages.nlnetlabs.nl/linux/debian/
 Suite: trixie
