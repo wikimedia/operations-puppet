@@ -8,7 +8,7 @@
 # Actions:
 #   Create bare git repository
 #   Set git remotes
-#   Add post-update hook so that it will work with an HTTP server.
+#   Add reference-transaction hook so that it will work with an HTTP server.
 #
 # Parameters:
 #   $title = the name of the git repository (which will be "title.git" in the end)
@@ -47,9 +47,13 @@ define netbox::autogit (
         require => File[$repofullpath],
     }
 
-    # Deploy a post-update script so we can serve this via http.
+    # Refresh info/refs on every ref update (push, fetch, commit) so the repo
+    # can be served via dumb HTTP.
     file { "${repofullpath}/hooks/post-update":
-        source => 'puppet:///modules/netbox/autogit-post-update.sh',
+        ensure => absent,
+    }
+    file { "${repofullpath}/hooks/reference-transaction":
+        source => 'puppet:///modules/netbox/autogit-reference-transaction.sh',
         owner  => $owner,
         group  => $group,
         mode   => '0550',

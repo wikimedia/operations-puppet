@@ -3,6 +3,6 @@
 
 # MANAGED BY PUPPET DO NOT EDIT
 
-# Based on default post-update script shipped with git.
-
+# See https://git-scm.com/docs/githooks#_reference_transaction or man githooks
+[ "$1" = committed ] || exit 0
 exec git update-server-info
