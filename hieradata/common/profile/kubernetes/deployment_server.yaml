@@ -55,6 +55,7 @@ profile::kubernetes::deployment_server::services:
         - name: device-analytics
         - name: device-analytics-deploy
     dmarc-tools:
+      ensure: absent
       usernames:
         - name: dmarc-tools
         - name: dmarc-tools-deploy
@@ -207,6 +208,7 @@ profile::kubernetes::deployment_server::services:
         - name: mw-wikifunctions
         - name: mw-wikifunctions-deploy
     ncmonitor:
+      ensure: absent
       usernames:
         - name: ncmonitor
         - name: ncmonitor-deploy
@@ -219,6 +221,7 @@ profile::kubernetes::deployment_server::services:
         - name: page-analytics
         - name: page-analytics-deploy
     parsedmarc:
+      ensure: absent
       usernames:
         - name: parsedmarc
         - name: parsedmarc-deploy
@@ -1190,6 +1193,10 @@ profile::kubernetes::deployment_server::services:
       usernames:
         - name: codesearch
         - name: codesearch-deploy
+    dmarc-tools:
+      usernames:
+        - name: dmarc-tools
+        - name: dmarc-tools-deploy
     etherpad:
       usernames:
         - name: etherpad
@@ -1214,6 +1221,10 @@ profile::kubernetes::deployment_server::services:
       usernames:
         - name: miscweb
         - name: miscweb-deploy
+    ncmonitor:
+      usernames:
+        - name: ncmonitor
+        - name: ncmonitor-deploy
     oncall:
       usernames:
         - name: oncall
@@ -1222,6 +1233,10 @@ profile::kubernetes::deployment_server::services:
       usernames:
         - name: pampinus
         - name: pampinus-deploy
+    parsedmarc:
+      usernames:
+        - name: parsedmarc
+        - name: parsedmarc-deploy
     redioscope:
       usernames:
         - name: redioscope
