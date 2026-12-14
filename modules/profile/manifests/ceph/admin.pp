@@ -81,6 +81,8 @@ class profile::ceph::admin (
         show_diff => false,
     }
 
+    # Some OpenTofu state files hold secret keys, for example the state of rgw_account_user.
+    # OpenTofu creates the state files with mode 0644, so only root can open the checkout.
     git::clone { 'repos/sre/dpe-infra':
         ensure        => 'latest',
         branch        => 'main',
@@ -88,6 +90,7 @@ class profile::ceph::admin (
         directory     => '/srv/tofu-infra',
         owner         => 'root',
         group         => 'root',
+        mode          => '0700',
         update_method => 'checkout',
         before        => File['/srv/tofu-infra/config.yaml'],
     }

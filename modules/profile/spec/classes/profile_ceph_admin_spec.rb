@@ -22,6 +22,15 @@ describe 'profile::ceph::admin' do
       context 'on the eqiad administration host' do
         it { is_expected.to compile.with_all_deps }
 
+        it 'lets only root open the dpe-infra checkout' do
+          is_expected.to contain_git__clone('repos/sre/dpe-infra').with(
+            directory: '/srv/tofu-infra', mode: '0700'
+          )
+          is_expected.to contain_file('/srv/tofu-infra').with(
+            ensure: 'directory', owner: 'root', group: 'root', mode: '0700'
+          )
+        end
+
         describe 'OpenTofu state snapshots' do
           [
             '/srv/tofu-state-snapshots',
