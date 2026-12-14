@@ -66,7 +66,6 @@ class profile::idp(
     String                            $heap_mem                  = lookup('profile::idp::tomcat_heap_mem', {'default_value'      => ''}),
     Optional[String[1]]               $tomcat_internal_proxies   = lookup('profile::idp::tomcat_internal_proxies', {'default_value' => undef}),
     Array[String[1]]                  $tomcat_rewrite_rules      = lookup('profile::idp::tomcat_rewrite_rules', {'default_value' => []}),
-    Hash[String[1], String]           $cas_extra_properties      = lookup('profile::idp::cas_extra_properties', {'default_value' => {}}),
 ){
 
     stdlib::ensure_packages(['python3-pymysql', 'python3-redis'])
