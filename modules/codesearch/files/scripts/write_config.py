@@ -549,6 +549,7 @@ def make_conf(name, args, core=False, exts=False, skins=False, ooui=False,
         conf['repos']['toolforge/video2commons'] = gh_repo('toolforge/video2commons')
         # T371992
         conf['repos'].update(wmf_gitlab_group_projects('toolforge-repos'))
+        conf['repos'].update(wmf_gitlab_group_projects('cloudvps-repos/deployment-prep'))
 
     if apps:
         conf['repos']['Wikipedia Android app'] = gh_repo('wikimedia/apps-android-wikipedia')
