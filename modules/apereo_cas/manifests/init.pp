@@ -26,6 +26,7 @@
 # @param groovy_source source of groovy authentication script
 # @param prometheus_nodes list of preometheus nodes
 # @param actuators list of actuators
+# @param extra_properties additional cas.properties settings, written as key=value at the end of the file
 # @param base_dir base directory for config
 # @param log_dir logging directory
 # @param tomcat_basedir tomecat base directory
@@ -100,6 +101,7 @@ class apereo_cas (
     Optional[Stdlib::Filesource]      $groovy_source                 = undef,
     Array[Stdlib::Host]               $prometheus_nodes              = [],
     Array[String]                     $actuators                     = [],
+    Hash[String[1], String]           $extra_properties              = {},
     Stdlib::Unixpath                  $base_dir                      = '/etc/cas',
     Stdlib::Unixpath                  $log_dir                       = '/var/log/cas',
     Stdlib::Unixpath                  $tomcat_basedir                = "${log_dir}/tomcat",

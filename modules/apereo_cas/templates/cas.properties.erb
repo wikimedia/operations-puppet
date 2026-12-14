@@ -279,3 +279,7 @@ cas.authn.mfa.web-authn.core.allow-untrusted-attestation=True
 cas.authn.mfa.web-authn.core.enabled=false
 <%- end -%>
 
+<%- @extra_properties.sort.each do |key, value| -%>
+# Additional cas.properties settings
+<%= key %>=<%= value %>
+<%- end -%>
