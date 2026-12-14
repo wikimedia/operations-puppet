@@ -11,7 +11,9 @@ profile::ceph::auth::deploy::selected_creds:
   - admin
 
 # The OpenTofu root modules in dpe-infra. A path unit watches the state file of each one.
+# Add each new root module here. Until then, only the 10-minute timer takes its snapshots.
 profile::ceph::admin::tofu_root_modules:
+  - rgw_account_user
   - rgw_accounts
   - rgw_bucket_access
   - rgw_global_bucket

@@ -55,6 +55,7 @@ describe 'profile::ceph::admin' do
             is_expected.to contain_file('/lib/systemd/system/tofu-state-snapshot.path')
               .with_content(%r{
                 ^\[Path\]\n
+                PathChanged=/srv/tofu-infra/resources/rgw_account_user/terraform\.tfstate\n
                 PathChanged=/srv/tofu-infra/resources/rgw_accounts/terraform\.tfstate\n
                 PathChanged=/srv/tofu-infra/resources/rgw_bucket_access/terraform\.tfstate\n
                 PathChanged=/srv/tofu-infra/resources/rgw_global_bucket/terraform\.tfstate\n
