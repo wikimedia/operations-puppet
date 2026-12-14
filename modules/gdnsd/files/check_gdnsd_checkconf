@@ -1,8 +1,8 @@
 #!/bin/sh
 # SPDX-License-Identifier: Apache-2.0
-if /usr/bin/nice /usr/sbin/gdnsd -S checkconf; then
-    echo "OK: gdnsd -S checkconf success"
+if /usr/bin/nice /usr/sbin/gdnsd checkconf; then
+    echo "OK: gdnsd checkconf success"
     exit 0
 fi
-echo "CRITICAL: gdnsd -S checkconf failure"
+echo "CRITICAL: gdnsd checkconf failure"
 exit 2
