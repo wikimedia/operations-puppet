@@ -49,9 +49,6 @@ define netbox::autogit (
 
     # Refresh info/refs on every ref update (push, fetch, commit) so the repo
     # can be served via dumb HTTP.
-    file { "${repofullpath}/hooks/post-update":
-        ensure => absent,
-    }
     file { "${repofullpath}/hooks/reference-transaction":
         source => 'puppet:///modules/netbox/autogit-reference-transaction.sh',
         owner  => $owner,
