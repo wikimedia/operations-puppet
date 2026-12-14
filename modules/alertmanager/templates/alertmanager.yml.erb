@@ -156,6 +156,17 @@ route:
             prometheus: 'k8s-mlserve'
           receiver: 'ml-slack-alerts'
           continue: true
+        # Also send the ML service alerts to the ML team (T448703). These alert
+        # names exist only for ML, and ORESFetchScoreJobKafkaLag has no
+        # prometheus label, so match on the name only.
+        - match_re:
+            alertname: 'LiftWingServiceErrorRate|ORESFetchScoreJobKafkaLag'
+          receiver: 'ml-ircmail'
+          continue: true
+        - match_re:
+            alertname: 'LiftWingServiceErrorRate|ORESFetchScoreJobKafkaLag'
+          receiver: 'ml-slack-alerts'
+          continue: true
         - match:
             severity: task
           receiver: 'data-platform-task'
