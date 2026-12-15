@@ -1,46 +1,36 @@
 # A list of all sensitive LDAP groups
 # The following attributes are tracked:
-# sync_to_posix: Specifies the POSIX group to sync a user against
 # bitu: Indicates whether that group is requested in Bitu (if the
 #       attribute is absent, it's not)
 
 [cn=airflow-analytics-ops,ou=groups,dc=wikimedia,dc=org]
-sync_to_posix = airflow-analytics-ops
 bitu = yes
 
 [cn=airflow-analytics-product-ops,ou=groups,dc=wikimedia,dc=org]
-sync_to_posix = airflow-analytics-product-ops
 bitu = yes
 
 [cn=airflow-experiment-platform-ops,ou=groups,dc=wikimedia,dc=org]
-sync_to_posix = airflow-experiment-platform-ops
 bitu = yes
 
 [cn=airflow-fr-tech-ops,ou=groups,dc=wikimedia,dc=org]
 bitu = yes
 
 [cn=airflow-ml-ops,ou=groups,dc=wikimedia,dc=org]
-sync_to_posix = airflow-ml-ops
 bitu = yes
 
 [cn=airflow-platform-eng-ops,ou=groups,dc=wikimedia,dc=org]
-sync_to_posix = airflow-platform-eng-ops
 bitu = yes
 
 [cn=airflow-research-ops,ou=groups,dc=wikimedia,dc=org]
-sync_to_posix = airflow-research-ops
 bitu = yes
 
 [cn=airflow-search-ops,ou=groups,dc=wikimedia,dc=org]
-sync_to_posix = airflow-search-ops
 bitu = yes
 
 [cn=airflow-wikidata-ops,ou=groups,dc=wikimedia,dc=org]
-sync_to_posix = airflow-wikidata-ops
 bitu = yes
 
 [cn=airflow-wmde-ops,ou=groups,dc=wikimedia,dc=org]
-sync_to_posix = airflow-wmde-ops
 bitu = yes
 
 [cn=archiva-deployers,ou=groups,dc=wikimedia,dc=org]
