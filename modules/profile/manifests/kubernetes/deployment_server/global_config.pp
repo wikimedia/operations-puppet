@@ -192,6 +192,8 @@ class profile::kubernetes::deployment_server::global_config (
     $public_druid_coord_ips = dnsquery::lookup('druid-public-coordinator.svc.eqiad.wmnet', true).flatten.unique
     $urldownloader_svc_ips = $services_proxy['urldownloader']['ip'].map |$k, $v| { $v.values() }.flatten().unique().sort()
     $pki_svc_ips = $services_proxy['pki']['ip'].map |$k, $v| { $v.values() }.flatten().unique().sort()
+      $docker_registry_eqiad_ips = dnsquery::lookup('docker-registry.svc.eqiad.wmnet', true).flatten.unique
+      $docker_registry_codfw_ips = dnsquery::lookup('docker-registry.svc.codfw.wmnet', true).flatten.unique
 
     $external_service_opts = deep_merge(
       {
@@ -674,6 +676,18 @@ class profile::kubernetes::deployment_server::global_config (
         'instances' => {
           'debmonitor' => wmflib::role::ips('debmonitor::server'),
           'debmonitor-test' => wmflib::role::ips('debmonitor::server_dev'),
+        }
+      },
+      'docker-registry' => {
+        '_meta' => {
+          'ports' => [
+            'name' => 'https',
+            'port' => 443
+          ]
+        },
+        'instances' => {
+          'eqiad' => $docker_registry_eqiad_ips,
+          'codfw' => $docker_registry_codfw_ips,
         }
       },
       $external_service_redis,
