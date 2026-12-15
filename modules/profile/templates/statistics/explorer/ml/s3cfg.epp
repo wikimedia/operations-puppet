@@ -1,0 +1,11 @@
+<%#- SPDX-License-Identifier: Apache-2.0 -%>
+<%- | String $access_key,
+      String $secret_key,
+      String $endpoint,
+| -%>
+[default]
+access_key = <%= $access_key %>
+secret_key = <%= $secret_key %>
+host_base = <%= $endpoint %>
+host_bucket = <%= $endpoint %>
+signature_v2 = false

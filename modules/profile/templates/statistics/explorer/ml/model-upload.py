@@ -17,6 +17,7 @@ import argparse
 import configparser
 import hashlib
 import os
+import re
 import shutil
 import sys
 from datetime import datetime
@@ -75,6 +76,51 @@ BOTO_CONFIG = {
 CA_BUNDLE_PATH = "/etc/ssl/certs/wmf-ca-certificates.crt"
 PUBLISHED_MODELS_DIR = "/srv/published/wmf-ml-models"
 PUBLISHED_MODELS_URL = "https://analytics.wikimedia.org/published/wmf-ml-models"
+
+CONFIG_DIR = "/etc/s3cmd/cfg.d"
+# Known S3 clusters and the config file each one uploads through.
+# "thanos-swift" keeps the pre-existing ml-team.cfg name/path rather than a
+# new one, since that cluster is going away again in the mid-term anyway.
+CLUSTER_CONFIG_FILES = {
+    "thanos-swift": f"{CONFIG_DIR}/ml-team.cfg",
+    "dpe-ceph-eqiad": f"{CONFIG_DIR}/dpe-ceph-eqiad.cfg",
+    "dpe-ceph-codfw": f"{CONFIG_DIR}/dpe-ceph-codfw.cfg",
+}
+# Group aliases for --s3-cluster, expanded before individual names are looked up.
+CLUSTER_ALIASES = {
+    "all": ["thanos-swift", "dpe-ceph-eqiad", "dpe-ceph-codfw"],
+    "dpe-ceph": ["dpe-ceph-eqiad", "dpe-ceph-codfw"],
+}
+# The default --s3-cluster value. Flip this to "dpe-ceph" once Thanos-Swift is
+# fully decommissioned as a model storage target.
+DEFAULT_S3_CLUSTERS = "all"
+
+
+def _resolve_clusters(spec: str) -> list[str]:
+    """Expand a comma-separated --s3-cluster spec (aliases included) into a
+    deduplicated, order-preserving list of config file paths."""
+    names = []
+    for token in spec.split(","):
+        token = token.strip()
+        if not token:
+            continue
+        names.extend(CLUSTER_ALIASES.get(token, [token]))
+
+    config_files = []
+    seen = set()
+    for name in names:
+        if name in seen:
+            continue
+        seen.add(name)
+        if name not in CLUSTER_CONFIG_FILES:
+            known = ", ".join(sorted(CLUSTER_CONFIG_FILES))
+            aliases = ", ".join(sorted(CLUSTER_ALIASES))
+            raise ValueError(
+                f"Unknown S3 cluster '{name}'. "
+                f"Known clusters: {known}. Aliases: {aliases}."
+            )
+        config_files.append(CLUSTER_CONFIG_FILES[name])
+    return config_files
 
 
 class S3ModelUploader:
@@ -226,13 +272,21 @@ def main():
     For directories, the internal structure is preserved under the timestamp folder.
 
     Examples:
-        # Upload a single model file
+        # Upload a single model file (uploads to every cluster in --s3-cluster's
+        # default, currently "all": thanos-swift, dpe-ceph-eqiad, dpe-ceph-codfw)
         model-upload model.bin goodfaith enwiki
 
         # Upload a model directory to custom bucket
         model-upload /path/to/model/dir damaging frwiki --bucket custom-bucket
 
-        # Use custom config file and skip publishing
+        # Upload to one specific cluster only
+        model-upload model.bin goodfaith enwiki --s3-cluster dpe-ceph-eqiad
+
+        # Catch up a cluster missed in an earlier run, at the same version
+        model-upload model.bin goodfaith enwiki \\
+            --s3-cluster dpe-ceph-codfw --timestamp 20261215130512 --no-publish
+
+        # Use an explicit config file and skip publishing
         model-upload model.bin goodfaith enwiki --config-file /custom/config.cfg --no-publish
     """
     parser = argparse.ArgumentParser(
@@ -244,6 +298,7 @@ def main():
         epilog="""Examples:
   %(prog)s model.bin goodfaith enwiki
   %(prog)s /path/to/model/dir damaging frwiki --bucket custom-bucket
+  %(prog)s model.bin goodfaith enwiki --s3-cluster dpe-ceph-eqiad
   %(prog)s model.bin goodfaith enwiki --config-file /custom/config.cfg --no-publish""",
     )
 
@@ -258,10 +313,34 @@ def main():
         help="S3 bucket name (default: %(default)s)",
     )
     parser.add_argument(
+        "--s3-cluster",
+        "-s",
+        default=DEFAULT_S3_CLUSTERS,
+        help=(
+            "Comma-separated list of S3 clusters to upload to. Known clusters: "
+            f"{', '.join(sorted(CLUSTER_CONFIG_FILES))}. Aliases: "
+            f"{', '.join(sorted(CLUSTER_ALIASES))}. (default: %(default)s)"
+        ),
+    )
+    parser.add_argument(
         "--config-file",
         "-c",
-        default="/etc/s3cmd/cfg.d/ml-team.cfg",
-        help="S3 config file path (default: %(default)s)",
+        action="append",
+        help=(
+            "Explicit s3cmd-style config file to upload to, for fine-grained "
+            "control. Repeatable. Overrides --s3-cluster when given."
+        ),
+    )
+    parser.add_argument(
+        "--timestamp",
+        "-t",
+        default=None,
+        help=(
+            "Model version timestamp (YYYYMMDDHHMMSS) to upload under. "
+            "Defaults to the current time. Pass an existing value to upload "
+            "the same version to an additional cluster later, e.g. to catch "
+            "up a cluster that was missed or failed in an earlier run."
+        ),
     )
     parser.add_argument(
         "--no-publish", action="store_true", help="Skip the local publishing step"
@@ -269,22 +348,38 @@ def main():
 
     args = parser.parse_args()
 
-    # Validate config file exists
-    if not os.path.exists(args.config_file):
-        print(f"ERROR: Config file not found: {args.config_file}")
-        sys.exit(1)
+    if args.config_file:
+        config_files = args.config_file
+    else:
+        try:
+            config_files = _resolve_clusters(args.s3_cluster)
+        except ValueError as e:
+            print(f"ERROR: {e}")
+            sys.exit(1)
 
-    timestamp = datetime.now().strftime("%Y%m%d%H%M%S")
+    for config_file in config_files:
+        if not os.path.exists(config_file):
+            print(f"ERROR: Config file not found: {config_file}")
+            sys.exit(1)
+
+    if args.timestamp:
+        if not re.fullmatch(r"\d{14}", args.timestamp):
+            print("ERROR: --timestamp must look like YYYYMMDDHHMMSS (14 digits)")
+            sys.exit(1)
+        timestamp = args.timestamp
+    else:
+        timestamp = datetime.now().strftime("%Y%m%d%H%M%S")
 
     try:
-        uploader = S3ModelUploader(args.config_file)
-        print(
-            f"UPLOADING {args.model_path} to "
-            f"s3://{args.bucket}/{args.model_type}/{args.model_lang}/{timestamp}"
-        )
-        uploader.upload(
-            args.model_path, args.model_type, args.model_lang, args.bucket, timestamp
-        )
+        for config_file in config_files:
+            uploader = S3ModelUploader(config_file)
+            print(
+                f"UPLOADING {args.model_path} ({config_file}) to "
+                f"s3://{args.bucket}/{args.model_type}/{args.model_lang}/{timestamp}"
+            )
+            uploader.upload(
+                args.model_path, args.model_type, args.model_lang, args.bucket, timestamp
+            )
         # Ask about local publishing (unless --no-publish flag is used)
         if not args.no_publish:
             response = input(
