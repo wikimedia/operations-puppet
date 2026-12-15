@@ -280,11 +280,6 @@ eqiad:
     wikikube-worker1164.eqiad.wmnet: [kubesvc]
     wikikube-worker1165.eqiad.wmnet: [kubesvc]
     # This space intentionally left blank - new hosts start at 1240 (T369743), below reserved for renames
-    wikikube-worker1240.eqiad.wmnet: [kubesvc]
-    wikikube-worker1241.eqiad.wmnet: [kubesvc]
-    wikikube-worker1242.eqiad.wmnet: [kubesvc]
-    wikikube-worker1243.eqiad.wmnet: [kubesvc]
-    wikikube-worker1244.eqiad.wmnet: [kubesvc]
     wikikube-worker1245.eqiad.wmnet: [kubesvc]
     wikikube-worker1246.eqiad.wmnet: [kubesvc]
     wikikube-worker1247.eqiad.wmnet: [kubesvc]
