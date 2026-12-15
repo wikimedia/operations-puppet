@@ -22,10 +22,14 @@ class codesearch(
     Optional[Pattern[/\A[^"$%\\]+\z/]] $banner = undef,
     # where the hound gitconfig is mounted in the containers
     Stdlib::Unixpath $hound_gitconfig_path = '/root/.gitconfig',
+    # read the repos to index from the codesearch-config repo instead of
+    # the lists in write_config.py
+    Boolean $repos_from_config = false,
 ){
     # labs/codesearch hardcodes both (write_config.py, app.py)
     $hound_dir  = '/srv/hound'
     $clone_dir  = '/srv/codesearch'
+    $config_dir = '/srv/codesearch-config'
     $scripts_dir = $scripts_from_puppet ? {
         true    => '/usr/local/lib/codesearch',
         default => $clone_dir,
@@ -34,6 +38,10 @@ class codesearch(
     $write_config_args = $wmf_only ? {
         true    => '--restart --wmf-only',
         default => '--restart',
+    }
+    $write_config_repos = $repos_from_config ? {
+        true    => " --repos ${config_dir}/repos.json",
+        default => '',
     }
     # write_config.py fetches the nonwmf-extensions/nonwmf-skins lists from
     # GitHub, everything else it talks to is direct
@@ -103,6 +111,17 @@ class codesearch(
         $scripts_require = [Git::Clone['labs/codesearch']]
     }
 
+    if $repos_from_config {
+        git::clone { 'codesearch-config':
+            ensure    => present,
+            directory => $config_dir,
+            branch    => 'master',
+            owner     => 'codesearch',
+            group     => 'codesearch',
+            before    => Systemd::Timer::Job['codesearch-write-config'],
+        }
+    }
+
     # only the clones from the external hosts go through the proxy
     file { '/etc/hound-gitconfig':
         ensure  => present,
@@ -113,7 +132,7 @@ class codesearch(
 
     systemd::timer::job { 'codesearch-write-config':
         description => 'Generate hound configuration files',
-        command     => "${scripts_dir}/write_config.py ${write_config_args}",
+        command     => "${scripts_dir}/write_config.py ${write_config_args}${write_config_repos}",
         user        => 'root',
         environment => $write_config_env,
         interval    => {

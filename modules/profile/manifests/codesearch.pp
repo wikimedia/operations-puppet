@@ -14,6 +14,7 @@ class profile::codesearch (
     Optional[Stdlib::HTTPUrl] $http_proxy = lookup('http_proxy', {'default_value' => undef}),
     Optional[String[1]] $banner = lookup('profile::codesearch::banner', {'default_value' => undef}),
     Stdlib::Unixpath $hound_gitconfig_path = lookup('profile::codesearch::hound_gitconfig_path', {'default_value' => '/root/.gitconfig'}),
+    Boolean $repos_from_config = lookup('profile::codesearch::repos_from_config', {'default_value' => false}),
 ) {
 
     # envoy terminates TLS for the CDN in production
@@ -52,5 +53,6 @@ class profile::codesearch (
         http_proxy           => $http_proxy,
         banner               => $banner,
         hound_gitconfig_path => $hound_gitconfig_path,
+        repos_from_config    => $repos_from_config,
     }
 }

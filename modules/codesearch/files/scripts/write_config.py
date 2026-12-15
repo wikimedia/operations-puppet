@@ -590,6 +590,92 @@ def make_conf(name, args, core=False, exts=False, skins=False, ooui=False,
             print(f'{dirname}: config unchanged, skipping restart')
 
 
+def entry_repos(entry: dict, args) -> dict:
+    """repos for one entry of a group in repos.json"""
+    if 'gerrit' in entry:
+        return {entry.get('name', entry['gerrit']): repo_info(entry['gerrit'])}
+    if 'gerrit_prefix' in entry:
+        return gerrit_prefix_list(entry['gerrit_prefix'])
+    if 'gitlab' in entry:
+        return {entry.get('name', entry['gitlab']): wmf_gitlab_repo(entry['gitlab'])}
+    if 'gitlab_group' in entry:
+        return wmf_gitlab_group_projects(entry['gitlab_group'])
+    if 'github' in entry:
+        return {entry.get('name', entry['github']): gh_repo(entry['github'])}
+    if 'gogs' in entry:
+        return {entry.get('name', entry['gogs']): gogs_repo(entry['gogs'], host=entry['host'])}
+    if 'extdist' in entry:
+        # "extensions" or "skins"
+        kind = entry['extdist']
+        names = get_extdist_repos()['query']['extdistrepos'][kind]
+        # Sanity check (T223771)
+        if kind == 'extensions' and not names:
+            raise RuntimeError('Why are there no Gerrit extensions?')
+        label = {'extensions': 'Extension', 'skins': 'Skin'}[kind]
+        return {f'{label}:{n}': repo_info(f'mediawiki/{kind}/{n}') for n in names}
+    if 'gitmodules' in entry:
+        if args.wmf_only:
+            return {}
+        return dict(parse_gitmodules(entry['gitmodules']))
+    if 'release_bundle' in entry:
+        return {n: repo_info(n) for n in _settings_yaml()['bundles'][entry['release_bundle']]}
+    if 'hound' in entry:
+        return {entry['name']: {**entry['hound'], 'ms-between-poll': POLL}}
+    raise ValueError(f'Unknown entry in repos.json: {entry}')
+
+
+def make_conf_from_json(name, groups, repos_json, args):
+    """like make_conf(), with the groups and repos from repos.json"""
+    unknown = set(groups) - set(repos_json['groups'])
+    if unknown:
+        raise ValueError(f'{name}: unknown groups {sorted(unknown)}')
+    conf = {
+        'max-concurrent-indexers': 2,
+        'dbpath': 'data',
+        'vcs-config': {
+            'git': {
+                'detect-ref': True
+            },
+        },
+        'repos': {}
+    }
+    # in the order of the file, so later entries win on the same name
+    for group, entries in repos_json['groups'].items():
+        if group in groups:
+            for entry in entries:
+                conf['repos'].update(entry_repos(entry, args))
+
+    if args.wmf_only:
+        conf['repos'] = filter_wmf_hosts(conf['repos'])
+
+    dirname = f'hound-{name}'
+    directory = os.path.join(DATA, dirname)
+    if not os.path.isdir(directory):
+        os.mkdir(directory)
+    dest = os.path.join(directory, 'config.json')
+    if os.path.exists(dest):
+        with open(dest) as f:
+            old = extract_urls(json.load(f))
+    else:
+        old = set()
+    new = extract_urls(conf)
+    # Write the new config always, in case names or other stuff changed
+    print(f'{dirname}: writing new config')
+    with open(dest, 'w') as f:
+        json.dump(conf, f, indent='\t')
+    if args.restart:
+        if new != old:
+            try:
+                subprocess.check_call(['systemctl', 'status', dirname])
+            except subprocess.CalledProcessError:
+                print(f'{dirname}: not in systemd yet, skipping restart')
+                return
+            print(f'{dirname}: restarting...')
+            subprocess.check_call(['systemctl', 'restart', dirname])
+        else:
+            print(f'{dirname}: config unchanged, skipping restart')
+
+
 def filter_wmf_hosts(repos: dict) -> dict:
     """only keep repos hosted by Wikimedia"""
     return {name: repo for name, repo in repos.items()
@@ -608,11 +694,20 @@ def parse_args(argv=None):
     parser.add_argument('--wmf-only', help='Only index repos hosted by Wikimedia, '
                         'e.g. where there is no access to external code hosts',
                         action='store_true')
+    parser.add_argument('--repos', help='Read the repos to index from this '
+                        'repos.json (codesearch-config) instead of the lists here')
     return parser.parse_args(args=argv)
 
 
 def main():
     args = parse_args()
+    if args.repos:
+        with open(args.repos) as f:
+            repos_json = json.load(f)
+        for name, groups in repos_json['profiles'].items():
+            make_conf_from_json(name, groups, repos_json, args)
+        return
+
     # "Search" profile should include everything unless there's a good reason
     make_conf('search', args,
               core=True,
