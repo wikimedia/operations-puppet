@@ -658,6 +658,8 @@ profile::installserver::preseed::preseed_per_hostname:
   'ml-build*':
     - partman/standard-efi.cfg
     - partman/raid1-2dev-efi.cfg
+  'apus-be[1-2]00[7-9]':
+    - partman/custom/cephadm_raid1_leavelvm-efi.cfg
   'apus-be*':
     - partman/hwraid-1dev-nvme.cfg
     - partman/custom/boss_leavelvm.cfg

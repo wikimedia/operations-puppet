@@ -174,7 +174,7 @@ if [ "$(debconf-get detect_os_device/enabled)" == "true" ]; then
 fi
 
 case $(hostname) in
-  apus-fe*|ms-be2050|ms-be206[2-9]|ms-be20[7-9]*|ms-be21*|ms-be106[4-9]|ms-be10[7-9]*|ms-be11*|moss-*|thanos-be100[5-9]|thanos-be200[5-9]|sretest2010)
+  apus-fe*|ms-be2050|ms-be206[2-9]|ms-be20[7-9]*|ms-be21*|ms-be106[4-9]|ms-be10[7-9]*|ms-be11*|moss-*|thanos-be100[5-9]|thanos-be200[5-9]|sretest2010|apus-be[12]00[7-9])
     configure_swift_disks
     ;;
   cephosd100[6-9]|cephosd101[0-5])
