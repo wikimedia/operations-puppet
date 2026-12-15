@@ -239,7 +239,7 @@ class gitlab (
 
     # These parameters are installed by gitlab when the package is updated
     # However we purge this directory in puppet as such we need to add them here
-    # TODO: Ensure theses values actually make sense
+    # TODO: Ensure these values actually make sense
     sysctl::parameters {'omnibus-gitlab':
         priority => 90,
         values   => {

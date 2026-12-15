@@ -13,7 +13,7 @@ elif [ -z ${backup_destination_host} ];
 then
   echo "Backup destination host ${backup_destination_host} should be set, but isn't"
   echo "This script should be run as:"
-  echo "# ${0} [BACKUP_TYPE] [BACKUP_DIR] [DESTINTION_HOST]"
+  echo "# ${0} [BACKUP_TYPE] [BACKUP_DIR] [DESTINATION_HOST]"
   exit 1
 fi
 

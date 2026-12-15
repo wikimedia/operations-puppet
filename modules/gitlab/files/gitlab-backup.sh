@@ -19,7 +19,7 @@
 # pages         Pages content
 # repositories  Git repositories data + Wiki data
 #
-# tar           Leave backup archives in the intermediate directory, skip tar creatio
+# tar           Leave backup archives in the intermediate directory, skip tar creation
 
 . /srv/gitlab-backup/gitlab-backup-restore-common.sh
 . /srv/gitlab-backup/gitlab-backup-config.sh

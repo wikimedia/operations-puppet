@@ -149,7 +149,7 @@ else
 fi
 
 echo "running gitlab-backup restore"
-BACKUP=$(basename $DATA_BACKUP_FILE | sed 's/_gitlab_backup.tar//') #GitLab referes to the timestamp, not full file names
+BACKUP=$(basename $DATA_BACKUP_FILE | sed 's/_gitlab_backup.tar//') #GitLab refers to the timestamp, not full file names
 /usr/bin/gitlab-backup restore GITLAB_ASSUME_YES=1 BACKUP=$BACKUP
 if [ $? == 0 ]; then
    echo "Successfully Restored Backup: $BACKUP"

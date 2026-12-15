@@ -260,7 +260,7 @@ a:hover {
  * with fragile negative offsets, or by using absolute position.
  *
  * The logo is taller than gerrit_topmenu. As such, a later CSS rule
- * ensures gerrit_topmenu has a minimum height that accomodates the
+ * ensures gerrit_topmenu has a minimum height that accommodates the
  * logo as well, to avoid page content from overlapping the logo.
  */
 #gerrit_header {

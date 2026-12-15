@@ -54,7 +54,7 @@
     }
 
     /**
-     * The gerrit markup has no real placeholder. So we need to grap the table
+     * The gerrit markup has no real placeholder. So we need to grab the table
      * headline and define this as placeholder.
      *
      * @return {void}

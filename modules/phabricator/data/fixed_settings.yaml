@@ -201,7 +201,7 @@ user.require-real-name: false
 # Allow the "view" policy setting of public to be available
 policy.allow-public: true
 
-# Adminstrators do not need to approve all accounts
+# Administrators do not need to approve all accounts
 auth.require-approval: false
 
 # Require an email verification for all users
@@ -226,7 +226,7 @@ phabricator.serious-business: true
 # Replaces show-beta applications
 phabricator.show-prototypes: true
 
-# Do not try to call out for external resouces such as avatars
+# Do not try to call out for external resources such as avatars
 security.outbound-blacklist: ['0.0.0.0/0']
 
 translation.override:
