@@ -847,6 +847,24 @@ profile::kubernetes::deployment_server::services:
         - group: analytics-wmde-users
           name: airflow-wmde-deploy
           owner: root
+    airflow-wme:
+      private_files:
+        group: analytics-wme-users
+        mode: '0640'
+        owner: root
+      usernames:
+        - group: root
+          name: postgresql-airflow-wme
+          owner: root
+        - group: root
+          name: postgresql-airflow-wme-deploy
+          owner: root
+        - group: analytics-wme-users
+          name: airflow-wme
+          owner: root
+        - group: analytics-wme-users
+          name: airflow-wme-deploy
+          owner: root
     # The Spark namespace of each team has the same group as the Airflow instance of the team.
     analytics-experiment:
       private_files:
@@ -955,6 +973,18 @@ profile::kubernetes::deployment_server::services:
           owner: root
         - group: analytics-wmde-users
           name: analytics-wmde-deploy
+          owner: root
+    analytics-wme:
+      private_files:
+        group: analytics-wme-users
+        mode: '0640'
+        owner: root
+      usernames:
+        - group: analytics-wme-users
+          name: analytics-wme
+          owner: root
+        - group: analytics-wme-users
+          name: analytics-wme-deploy
           owner: root
     blunderbuss:
       usernames:
