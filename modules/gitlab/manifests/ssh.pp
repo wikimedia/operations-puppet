@@ -19,7 +19,12 @@ class gitlab::ssh (
     Integer[1]                 $max_auth_tries       = 3,
     Array[String]              $accept_env           = ['LANG', 'LC_*'],
     Array[String]              $host_key_algos       = ['ecdsa', 'ed25519', 'rsa'],
-    Array[String]              $kex_algorithms       = ['curve25519-sha256@libssh.org', 'diffie-hellman-group-exchange-sha256'],
+    Array[String]              $kex_algorithms       = [
+                                                        'sntrup761x25519-sha512',
+                                                        'sntrup761x25519-sha512@openssh.com',
+                                                        'curve25519-sha256@libssh.org',
+                                                        'diffie-hellman-group-exchange-sha256',
+    ],
     Array[String]              $sshd_options         = [],
     Array[String]              $ciphers              = [
         'chacha20-poly1305@openssh.com', 'aes256-gcm@openssh.com', 'aes128-gcm@openssh.com',
