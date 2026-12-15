@@ -2958,7 +2958,6 @@ users:
     name: lucaswerkmeister-wmde
     realname: Lucas Werkmeister
     ssh_keys:
-      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIO4WNJFQK9YY/j6vsxJtiMTZ9xELmAC7zZwucweRWmwU cardno:20_560_947
       - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIPeR32ExC9yN2//pjxAfK5ooWyfeHuHM2qn1RDOeBgk7AAAABHNzaDo= hasufel
     uid: 16753
     email: lucas.werkmeister@wikimedia.de
