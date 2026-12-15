@@ -22,7 +22,6 @@ profile::restbase::hosts:
   - restbase2036.codfw.wmnet
   - restbase2037.codfw.wmnet
   - restbase2038.codfw.wmnet
-  - restbase2039.codfw.wmnet
 
 lvs::realserver::realserver_ips:
   - '10.2.1.17' # restbase.svc.codfw.wmnet
