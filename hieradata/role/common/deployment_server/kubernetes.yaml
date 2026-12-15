@@ -363,7 +363,8 @@ profile::kubernetes::deployment_server::mediawiki::release::mw_deployments:
           - commands:
               - "httpbb /srv/deployment/httpbb-tests/pretrain/* --hosts=mw-pretrain.discovery.wmnet --https_port=30443 --request_header 'x-wikimedia-debug: backend=k8s-mw-pretrain' --retry_on_timeout"
         canaries:
-          # scap analyze-logstash canaries --wiki testwiki  (T435419, 2026-09-30)
+          # scap analyze-logstash canaries --scope pretrain found no errors in
+          # 90 days (T435419, 2026-12-15), so this remains at 6.
           - logstash_check:
               threshold: 6
         production:
@@ -373,9 +374,9 @@ profile::kubernetes::deployment_server::mediawiki::release::mw_deployments:
           # organic testwiki traffic).
           - commands:
               - "httpbb /srv/deployment/httpbb-tests/pretrain/* --hosts=mw-pretrain.discovery.wmnet --https_port=30443 --retry_on_timeout"
-          # scap analyze-logstash production --wiki testwiki  (T435419, 2026-09-30)
+          # scap analyze-logstash production --scope pretrain  (T435419, 2026-12-15)
           - logstash_check:
-              threshold: 16
+              threshold: 4
           - logstash_check:
               scope: train
               threshold: 150
