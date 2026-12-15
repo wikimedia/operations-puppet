@@ -7035,7 +7035,8 @@ users:
     email: kim.pham@wikimedia.de
     uid: 101371
     gid: 500
-    ssh_keys: []
+    ssh_keys:
+      - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAID7Quq5fX+iX6Zyvlw51Has50R2LjRThQoALkD3ScqXSAAAABHNzaDo= yubi-primary
     krb: present
   ssalgaonkar-wmf:
     ensure: present
