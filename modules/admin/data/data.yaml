@@ -93,7 +93,7 @@ groups:
       - Kavitha Appakayala
   # System-wide GIDs managed in Puppet which are up for re-use since the old group vanished
   # completely from all our servers
-  # 726 739 743 749 776 801 825 754 753 758 799 713 797 824 780 781 785 810 839
+  # 739 743 749 776 801 825 754 753 758 799 713 797 824 780 781 785 810 839
   datacenter-ops:
     # Moved upward to allow to be referenced in 'ops-limited'.
     # The group is used on a subset of nodes (puppet/install/apt/etc..) to
@@ -513,7 +513,7 @@ groups:
 
     privileges: ['ALL = (analytics-privatedata) NOPASSWD: ALL']
     system_members: [analytics-search, analytics, analytics-privatedata, analytics-product,
-              analytics-research, analytics-platform-eng, analytics-wmde, spark, analytics-ml, analytics-wikidata, growthbook, analytics-sre, analytics-fr-tech, analytics-experiment]
+              analytics-research, analytics-platform-eng, analytics-wmde, spark, analytics-ml, analytics-wikidata, growthbook, analytics-sre, analytics-fr-tech, analytics-experiment, analytics-wme]
     # NOTE:
     # Explicit approval is not required for WMF or WMDE Staff.
     # Any Wikimedia Foundation or Wikimedia Deutchland staff that has fulfilled
@@ -1087,6 +1087,12 @@ groups:
     privileges: ['ALL = (analytics-experiment) NOPASSWD: ALL']
     approval:
       - Katherine Reid
+  analytics-wme-users:
+    gid: 726
+    description: Group owning Wikimedia Enterprise related data in HDFS
+    # analytics-admins are members so that they can deploy the airflow instance of this team.
+    members: [*analytics_admins_members]
+    system_members: [analytics-wme]
   swift:
     gid: 902
     system: true
@@ -1293,6 +1299,10 @@ groups:
     members: []
   analytics-experiment:
     gid: 937
+    system: true
+    members: []
+  analytics-wme:
+    gid: 938
     system: true
     members: []
 users:
@@ -1563,6 +1573,14 @@ users:
     system: true
     uid: 937
     gid: 937
+    home_dir: none
+    shell: /bin/bash
+    krb: present
+  analytics-wme:
+    ensure: present
+    system: true
+    uid: 938
+    gid: 938
     home_dir: none
     shell: /bin/bash
     krb: present

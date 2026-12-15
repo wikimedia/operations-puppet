@@ -16,6 +16,7 @@ profile::admin::groups:
   - analytics-wikidata-users
   - analytics-fr-tech-users
   - analytics-experiment-users
+  - analytics-wme-users
 profile::admin::managelingering: true
 
 cluster: analytics
