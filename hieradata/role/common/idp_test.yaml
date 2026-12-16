@@ -97,7 +97,7 @@ profile::idp::services:
   prometheus_oidc:
     id: 13
     service_class: 'OidcRegisteredService'
-    service_id: 'https://prometheus-(.+)\.o11y\.wmcloud\.org(/.*)?'
+    service_id: 'https://prometheus-[a-z0-9-]+\.o11y\.wmcloud\.org(/.*)?'
     required_groups:
       - nda
       - wmf

@@ -119,7 +119,7 @@ profile::idp::services:
     service_id: 'https://idp\.wmcloud\.org(/.*)?'
   prometheus:
     id: 27
-    service_id: 'https://prometheus-[^.]+\.wikimedia.org(/.*)?'
+    service_id: 'https://prometheus-(eqiad|codfw|esams|ulsfo|eqsin|drmrs|magru)\.wikimedia\.org(/.*)?'
     required_groups:
       - nda
       - wmf
@@ -212,7 +212,7 @@ profile::idp::services:
   prometheus_oidc:
     id: 42
     service_class: 'OidcRegisteredService'
-    service_id: 'https://prometheus-(.+)\.wikimedia\.org(/.*)?'
+    service_id: 'https://prometheus-(eqiad|codfw|esams|ulsfo|eqsin|drmrs|magru)\.wikimedia\.org(/.*)?'
     required_groups:
       - nda
       - wmf
