@@ -1961,6 +1961,7 @@ users:
     email: ssapaty@wikimedia.org
     ssh_keys:
       - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIPdrixGRifTVF37EERRm1qFqrpSC1OEcraBUrgtRdriqAAAABHNzaDo= komla_primary_ykey_5_nfc
+      - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIIkqSDXQHlJQxlNE33PVA6w76HjKlDybzf1Z1jtFKdylAAAABHNzaDo= komla_secondary_ykey_5_nfc
   krinkle:
     ensure: present
     gid: 500
