@@ -75,6 +75,12 @@ class profile::idp(
     if $envoy_termination {
       include profile::tlsproxy::envoy
       $firewall_port = 443
+
+      envoyproxy::cluster { 'cluster_idp_endpoints':
+        priority => 1,
+        content  => file('profile/idp/envoy_rules.yaml'),
+      }
+
       profile::auto_restarts::service { 'envoyproxy': }
     } else {
       # In Cloud VPS we use the shared web proxy for tls termination
