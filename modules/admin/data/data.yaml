@@ -5676,7 +5676,8 @@ users:
     uid: 40604
     gid: 500
     krb: present
-    ssh_keys: []
+    ssh_keys:
+      - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIIjyu0u6QUhLxc+kA0HPgIQM9TkbBrn88Ub12XnuYaRzAAAABHNzaDo= yubikey_wmf
   wubwubwub:
     ensure: present
     realname: Amanda Bittaker
@@ -6203,7 +6204,8 @@ users:
     email: rkhan@wikimedia.org
     uid: 45721
     gid: 500
-    ssh_keys: []
+    ssh_keys:
+      - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIHnIrHrvzG5+QPtuxkhVW62LcsuhrE2Z7M2d7V7NRarNAAAABHNzaDo= pistashio
   dreamyjazz:
     ensure: present
     realname: William Brown
