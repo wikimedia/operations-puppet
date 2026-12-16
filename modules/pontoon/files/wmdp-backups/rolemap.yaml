@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: Apache-2.0
+puppetserver::pontoon:
+- backup-puppet-01.wmdp-backups.eqiad1.wikimedia.cloud
+pki::multirootca:
+- backup-pki-01.wmdp-backups.eqiad1.wikimedia.cloud
+puppetdb:
+- backup-puppetdb-01.wmdp-backups.eqiad1.wikimedia.cloud
