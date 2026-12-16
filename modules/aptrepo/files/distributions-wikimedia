@@ -250,6 +250,7 @@ Components: main
  component/thumbor
  component/zookeeper34
  thirdparty/amd-rocm702
+ thirdparty/amd-rocm723
  thirdparty/confluent77
  thirdparty/docker
  thirdparty/documentdb
@@ -276,6 +277,7 @@ UDebComponents: main
 Update:
 # sorted list, leading whitespace matters!
  amd-rocm702
+ amd-rocm723
  cidergrinder-trixie
  confluent77
  conftool-trixie
