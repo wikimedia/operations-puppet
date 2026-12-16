@@ -1636,6 +1636,11 @@ node /^wikikube-worker23([0-3][0-9]|[4-6][0-9]|7[0-4])\.codfw\./ {
     role(kubernetes::worker)
 }
 
+# new codfw nodes T439428
+node /^wikikube-worker23(7[5-9]|8[0-2])\.codfw\./ {
+    role(insetup::serviceops_ferm)
+}
+
 # mw-experimental workers T276994 T397051
 node /^wikikube-worker-exp1001\.eqiad\./ {
     role(kubernetes::worker)
