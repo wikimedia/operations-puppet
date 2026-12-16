@@ -8,7 +8,12 @@ describe 'community_civicrm' do
       let(:facts) { os_facts }
       let(:params) do
         {
+          civi_mail_user: 'test_user',
+          civicrm_site_key: 'site_key',
+          civicrm_cred_keys: 'cred_key',
+          civicrm_sign_keys: 'sign_key',
           config_nonce: 'random',
+          db_pass: 'fake_pass',
           git_branch: 'main',
           hash_salt: 'salt',
           site_name: 'community.example.org',

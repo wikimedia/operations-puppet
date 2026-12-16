@@ -346,7 +346,7 @@ $civicrm_setting['Extension Preferences']['ext_repo_url'] = false;
  * More info at https://docs.civicrm.org/sysadmin/en/latest/setup/site-key/
  */
 if (!defined('CIVICRM_SITE_KEY')) {
-  define( 'CIVICRM_SITE_KEY', 'HiAhkQ3YoKJuGBAKcySimU6muUefm3INbm8FNyWAY');
+  define( 'CIVICRM_SITE_KEY', '<%= @civicrm_site_key -%>');
 }
 
 /**
@@ -367,7 +367,7 @@ if (!defined('CIVICRM_SITE_KEY')) {
  * More info at https://docs.civicrm.org/sysadmin/en/latest/setup/cred-key/
  */
 if (!defined('CIVICRM_CRED_KEYS') ) {
-  define( '_CIVICRM_CRED_KEYS', 'aes-cbc:hkdf-sha256:fOJBesVOBQ9qWKUq4754iD6Z0ZFdXouHNFaUFVcJyYVGUzaTQ');
+  define( '_CIVICRM_CRED_KEYS', 'aes-cbc:hkdf-sha256:<%= @civicrm_cred_keys -%>');
   define( 'CIVICRM_CRED_KEYS', _CIVICRM_CRED_KEYS === '%%' . 'credKeys' . '%%' ? '' : _CIVICRM_CRED_KEYS );
   // Some old installers may not set a decent value, and this extra complexity is a failsafe.
   // Feel free to simplify post-install.
@@ -394,7 +394,7 @@ if (!defined('CIVICRM_DEPLOY_ID') ) {
  * If key-encoding is blank, it will default to "hkdf-sha256".
  */
 if (!defined('CIVICRM_SIGN_KEYS') ) {
-  define( '_CIVICRM_SIGN_KEYS', 'jwt-hs256:hkdf-sha256:CB9R9UY7BrAXzvYptoMjNRaktK6fLbepoRiAWEv2oH5cAwfUHg');
+  define( '_CIVICRM_SIGN_KEYS', 'jwt-hs256:hkdf-sha256:<%= @civicrm_sign_keys -%>');
   define( 'CIVICRM_SIGN_KEYS', _CIVICRM_SIGN_KEYS === '%%' . 'signKeys' . '%%' ? '' : _CIVICRM_SIGN_KEYS );
   // Some old installers may not set a decent value, and this extra complexity is a failsafe.
   // Feel free to simplify post-install.

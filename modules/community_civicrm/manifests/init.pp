@@ -11,27 +11,33 @@
 # To report bugs use https://phabricator.wikimedia.org and
 # tag a ticket with 'Fundraising-Backlog'.
 #
+# @param civicrm_site_key civicrm instance specific site key
+# @param civicrm_cred_keys civicrm instance specific credentials keys list
+# @param civicrm_sign_keys civicrm instance specific signing keys list
 # @param config_nonce a unique value to use in the site configuration dir
+# @param db_pass password for civicrm admin db user
 # @param hash_salt salt for one-time login links, cancel links, form tokens, etc.
 # @param git_branch branch to check out of git for civicrm code
 # @param site_name endpoint dns name for civicrm web interface
-# @param civi_mail_user local user account for civicrm mail default mailbox
 # @param db_host host of where the civicrm db is located
+# @param civi_mail_user local user account for civicrm mail default mailbox
 # @param db_user civicrm admin db user
-# @param db_pass password for civicrm admin db user
 # @param db_name database containing the civicrm tables
 # @param file_root path for web site and vendor directories
 # @param web_root path that holds web files for reference by the webserver
 
 class community_civicrm (
+    String $civicrm_site_key,
+    String $civicrm_cred_keys,
+    String $civicrm_sign_keys,
     String $config_nonce,
+    String $db_pass,
     String $hash_salt,
     String $git_branch,
     Stdlib::Fqdn $site_name,
     Stdlib::Host $db_host = 'localhost',
     String $civi_mail_user = 'civimail',
     String $db_user = 'civi_admin',
-    String $db_pass = 'FAKEFAKEFAKE',
     String $db_name = 'drupal',
     Stdlib::Unixpath $file_root = '/var/www/community_civicrm',
     Stdlib::Unixpath $web_root = "${file_root}/web",
