@@ -96,7 +96,7 @@ services:
       - rclone_pub
     restart: unless-stopped
     volumes:
-      - <%= $config_dir %>/haproxy.cfg:/usr/local/etc/haproxy/haproxy.cfg:ro
+      - <%= $config_dir %>/haproxy.cfg:/usr/local/etc/haproxy/haproxy.cfg:ro,U
     <<: *hardening
 
 networks:
