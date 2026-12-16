@@ -3524,7 +3524,6 @@ users:
     ssh_keys:
       - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIOidsqsK5AaanOt4dc7laWSsEpUgC2lmLtd8LzyPgURBAAAABHNzaDo= Yubikey-USB-C
       - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIBkaCNIfpOprn5s7aNt35GPFB1dnth61pSDIxTlvOsbrAAAABHNzaDo= Yubikey-USB-A
-      - ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBGpnYTTqqhxMFBvHT2Muj3vXUhASg32ybeGx/Cs9AUTRI/bDBppKhpUktVrjno9NM3fwvi3Gq0kZXmkCmr7s8wU= roygbiv-enclave
     uid: 17187
     email: kherron@wikimedia.org
   dworley:
