@@ -21,6 +21,15 @@
 #   watches the state file of each one.
 # @param state_hosts The administration host of each site. Each host keeps a copy of the
 #   OpenTofu state snapshots of the other sites.
+# @param swift_access_key Read-only access key for Thanos-Swift, used by s3-cluster-sync
+# @param swift_secret_key Read-only secret key for Thanos-Swift, used by s3-cluster-sync
+# @param swift_endpoint The S3-compatible endpoint of Thanos-Swift
+# @param ceph_eqiad_access_key Access key of the ml-liftwing-rw user on the eqiad Ceph cluster
+# @param ceph_eqiad_secret_key Secret key of the ml-liftwing-rw user on the eqiad Ceph cluster
+# @param ceph_eqiad_endpoint The S3 endpoint of the eqiad Ceph cluster
+# @param ceph_codfw_access_key Access key of the ml-liftwing-rw user on the codfw Ceph cluster
+# @param ceph_codfw_secret_key Secret key of the ml-liftwing-rw user on the codfw Ceph cluster
+# @param ceph_codfw_endpoint The S3 endpoint of the codfw Ceph cluster
 class profile::ceph::admin (
     Array[String[1]]                   $packages            = lookup('profile::ceph::admin::packages'),
     Array[String[1], 1]                $tofu_root_modules   = lookup('profile::ceph::admin::tofu_root_modules'),
@@ -31,7 +40,15 @@ class profile::ceph::admin (
     Hash[String, Hash[String, String]] $accounts            = lookup('profile::ceph::admin::accounts', {default_value => {}}),
     Hash[String, Hash[String, String]] $global_users        = lookup('profile::ceph::admin::global_users', {default_value => {}}),
     Hash[String, Any]                  $dpe_infra_config    = lookup('profile::ceph::admin::dpe_infra::config', {default_value => {}}),
-
+    String                             $swift_access_key    = lookup('profile::ceph::admin::swift_access_key'),
+    String                             $swift_secret_key    = lookup('profile::ceph::admin::swift_secret_key'),
+    String                             $swift_endpoint      = lookup('profile::ceph::admin::swift_endpoint', {default_value => 'https://thanos-swift.discovery.wmnet'}),
+    String                             $ceph_eqiad_access_key = lookup('profile::ceph::admin::ceph_eqiad_access_key'),
+    String                             $ceph_eqiad_secret_key = lookup('profile::ceph::admin::ceph_eqiad_secret_key'),
+    String                             $ceph_eqiad_endpoint   = lookup('profile::ceph::admin::ceph_eqiad_endpoint', {default_value => 'https://rgw.eqiad.dpe.anycast.wmnet'}),
+    String                             $ceph_codfw_access_key = lookup('profile::ceph::admin::ceph_codfw_access_key'),
+    String                             $ceph_codfw_secret_key = lookup('profile::ceph::admin::ceph_codfw_secret_key'),
+    String                             $ceph_codfw_endpoint   = lookup('profile::ceph::admin::ceph_codfw_endpoint', {default_value => 'https://rgw.codfw.dpe.anycast.wmnet'}),
 ) {
     stdlib::ensure_packages($packages)
 
@@ -217,5 +234,55 @@ class profile::ceph::admin (
         environment         => {'TF_IN_AUTOMATION' => '1'},
         team                => 'Data Platform',
         require             => File[$plan_check_command, $plan_output_dir],
+    }
+
+    # s3-cluster-sync: compare or copy model storage objects between
+    # Thanos-Swift and the two independent DPE Ceph clusters (T445528).
+    # Reuses the EPP template and the cluster-name/config-file convention
+    # that profile::statistics::explorer::ml::model-upload already uses.
+    file { '/etc/s3cmd/cfg.d':
+        ensure => directory,
+        owner  => 'root',
+        group  => 'root',
+        mode   => '0550',
+    }
+
+    $s3_cluster_sync_clusters = {
+        # Keeps the pre-existing ml-team.cfg name, same as model-upload's
+        # CLUSTER_CONFIG_FILES, since this cluster is going away mid-term.
+        'ml-team' => {
+            'access_key' => $swift_access_key,
+            'secret_key' => $swift_secret_key,
+            'endpoint'   => $swift_endpoint,
+        },
+        'dpe-ceph-eqiad' => {
+            'access_key' => $ceph_eqiad_access_key,
+            'secret_key' => $ceph_eqiad_secret_key,
+            'endpoint'   => $ceph_eqiad_endpoint,
+        },
+        'dpe-ceph-codfw' => {
+            'access_key' => $ceph_codfw_access_key,
+            'secret_key' => $ceph_codfw_secret_key,
+            'endpoint'   => $ceph_codfw_endpoint,
+        },
+    }
+
+    $s3_cluster_sync_clusters.each |$cfg_name, $cluster_data| {
+        file { "/etc/s3cmd/cfg.d/${cfg_name}.cfg":
+            ensure    => file,
+            owner     => 'root',
+            group     => 'root',
+            mode      => '0440',
+            show_diff => false,
+            content   => epp('profile/statistics/explorer/ml/s3cfg.epp', $cluster_data),
+        }
+    }
+
+    file { '/usr/local/bin/s3-cluster-sync':
+        ensure => file,
+        source => 'puppet:///modules/profile/ceph/admin/s3-cluster-sync.py',
+        owner  => 'root',
+        group  => 'root',
+        mode   => '0555',
     }
 }
