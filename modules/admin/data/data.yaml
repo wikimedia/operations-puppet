@@ -6354,7 +6354,8 @@ users:
     email: yliou@wikimedia.org
     uid: 35756
     gid: 500
-    ssh_keys: []
+    ssh_keys:
+      - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIJeJfye5/zsFN6LPFou+k9P6B8nfsVz0VXT8b1tqDXSZAAAABHNzaDo= yubi_primary
     krb: present
   ceec:
     ensure: present
@@ -7414,7 +7415,8 @@ users:
     uid: 100566
     gid: 500
     krb: present
-    ssh_keys: []
+    ssh_keys:
+      - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIM8MpumUn7JZr9723LZgpxkoVy6wtyAoOoYZIDd8K3grAAAABHNzaDo= SSHAccess
   dkertesz:
     ensure: present
     uid: 103213
