@@ -5577,7 +5577,7 @@ users:
     email: ddesouza-ctr@wikimedia.org
     uid: 39452
     gid: 500
-    expiry_date: "2026-12-31"
+    expiry_date: "2027-06-30"
     expiry_contact: bgerdemann@wikimedia.org
     ssh_keys:
       - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIEzDRfbRkE0yP5whLYCyvL3p9PV3iqN+s60NZq9GvWvKAAAABHNzaDo=
