@@ -1637,7 +1637,7 @@ node /^wikikube-worker23([0-3][0-9]|[4-6][0-9]|7[0-4])\.codfw\./ {
 }
 
 # new codfw nodes T439428
-node /^wikikube-worker23(7[5-9]|8[0-2])\.codfw\./ {
+node /^wikikube-worker23(7[5-9]|8[0-3])\.codfw\./ {
     role(insetup::serviceops_ferm)
 }
 
