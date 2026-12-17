@@ -6,6 +6,8 @@ profile::monitoring::notifications_enabled: false
 profile::admin::groups:
   - codesearch-roots
 
+profile::codesearch::hound_gitconfig_path: '/etc/gitconfig'
+
 # no direct access to external code hosts in production, clone from these
 # via the webproxy. A repo on any other host fails to clone, add a new host
 # here only after a conscious decision, the goal is fewer of them, not more.
