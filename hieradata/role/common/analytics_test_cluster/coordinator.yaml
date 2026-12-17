@@ -321,4 +321,4 @@ profile::hadoop::spark3::event_log_dir: hdfs:///var/log/spark
 profile::hadoop::spark3::spark_yarn_history_address: spark-history-test.svc.eqiad.wmnet:30443
 profile::hadoop::spark35::spark_yarn_history_address: spark-history-test.svc.eqiad.wmnet:30443
 
-mariadb::package: wmf-mariadb106
+mariadb::package: wmf-mariadb1011
