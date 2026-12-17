@@ -6,7 +6,7 @@
 # @param omniauth_providers hash of providers to configure.  the key is the label
 # @param auto_sign_in_with automatically redirect to this provider
 # @param omniauth_identifier name of the omniauth client identifier
-# @omniauth_auto_link_saml_user automatically link SAML users with existing GitLab users if their email addresses match
+# @param omniauth_auto_link_saml_user automatically link SAML users with existing GitLab users if their email addresses match
 # @max_storage_concurrency The maximum number of projects to back up at the same time on each storage
 # @max_concurrency The maximum number of projects to back up at the same time. Should be to the number of logical CPUs.
 # @logrotate_frequency frequency to rotate the logs (daily, weekly, monthly, or yearly)
@@ -71,7 +71,7 @@ class gitlab (
     Optional[Gitlab::Omniauth_providers]    $auto_sign_in_with  = undef,
     Boolean           $letsencrypt_enable                       = false,
     String            $omniauth_identifier                      = 'gitlab_oidc',
-    Boolean           $omniauth_auto_link_saml_user             = true,
+    Boolean           $omniauth_auto_link_saml_user             = false,
     String                   $gitlab_settings_user              = 'gitlab-settings',
     Boolean                  $enable_configure_projects         = false,
     String                   $configure_projects_bot            = 'configure-projects-bot',

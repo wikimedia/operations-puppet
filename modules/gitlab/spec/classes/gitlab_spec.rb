@@ -24,6 +24,11 @@ describe 'gitlab' do
           }
         end
         it { is_expected.to compile.with_all_deps }
+        it 'disables omniauth auto-linking' do
+          is_expected.to contain_file('/etc/gitlab/gitlab.rb')
+            .with_content(/^gitlab_rails\['omniauth_auto_link_user'\] = false$/)
+            .with_content(/^gitlab_rails\['omniauth_auto_link_saml_user'\] = false$/)
+        end
       end
     end
   end

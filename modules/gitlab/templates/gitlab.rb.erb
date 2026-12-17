@@ -224,8 +224,10 @@ gitlab_rails['omniauth_sync_profile_attributes'] = <%= _to_ruby(@sync_profile_at
 
 gitlab_rails['omniauth_providers'] = <%= _to_ruby(@_omniauth_providers) %>
 
-# T320390: Make sure we autolink cas3 and oidc users
-gitlab_rails['omniauth_auto_link_user'] = ["cas3", "openid_connect"]
+# T320390: The CAS provider is gone. Users sign in by their OIDC identity.
+# To add an identity to an older account, see fix-auth-provider in
+# repos/releng/gitlab-settings.
+gitlab_rails['omniauth_auto_link_user'] = false
 gitlab_rails['omniauth_auto_link_saml_user'] = <%= @omniauth_auto_link_saml_user %>
 
 # To change other settings, see:
