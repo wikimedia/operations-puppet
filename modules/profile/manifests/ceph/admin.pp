@@ -240,6 +240,16 @@ class profile::ceph::admin (
     # Thanos-Swift and the two independent DPE Ceph clusters (T445528).
     # Reuses the EPP template and the cluster-name/config-file convention
     # that profile::statistics::explorer::ml::model-upload already uses.
+    # Unlike the stat boxes, ceph-admin hosts don't pull in
+    # profile::statistics::explorer::s3cfg, so /etc/s3cmd itself (not just
+    # cfg.d) needs to be created here too.
+    file { '/etc/s3cmd':
+        ensure => directory,
+        owner  => 'root',
+        group  => 'root',
+        mode   => '0755',
+    }
+
     file { '/etc/s3cmd/cfg.d':
         ensure => directory,
         owner  => 'root',
