@@ -32,6 +32,9 @@ class profile::gerrit(
     require ::profile::java
     require ::passwords::gerrit
 
+    # Set performance governor
+    class { 'cpufrequtils': }
+
     $fqdn       = $facts['networking']['fqdn']
     $is_replica = $fqdn != $active_host
 
