@@ -38,3 +38,6 @@ profile::idp::client::httpd::sites:
     proxied_as_https: true
 profile::contacts::role_contacts: ['Data Platform']
 profile::base::production::role_description: 'Matomo analytics server'
+
+# Override the bookworm default of wmf-mariadb106. See T409394
+mariadb::package: 'wmf-mariadb1011'
