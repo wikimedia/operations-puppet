@@ -81,6 +81,7 @@ class base::kernel(
             'pppoe',
             'kcm',
             'phonet',
+            'tls',
         ],
     }
 
