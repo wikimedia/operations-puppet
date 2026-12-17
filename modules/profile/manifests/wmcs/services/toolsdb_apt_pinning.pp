@@ -8,4 +8,5 @@ class profile::wmcs::services::toolsdb_apt_pinning (
     }
 
     apt::unattendedupgrades::exclude { 'wmf-mariadb106': }
+    apt::unattendedupgrades::exclude { 'wmf-mariadb1011': }
 }
