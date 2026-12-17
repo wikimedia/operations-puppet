@@ -16,3 +16,6 @@ profile::base::production::role_description: 'Backup analytics multiinstance dat
 
 # Use rclone to back up named S3 buckets to the local filesystem. See #T372908
 profile::ceph::backup::s3_local::ensure: present
+
+# Override the bookworm default of wmf-mariadb106. See T409394
+mariadb::package: 'wmf-mariadb1011'
