@@ -60,6 +60,16 @@
         Require expr %{HTTP_HOST} != '<%= @service_hostname %>'
     </Location>
 
+    # The OpenAPI schema is expensive to generate and DRF serves it to anonymous users.
+    # Its cache is keyed on the full URL, so any new query string forces a rebuild.
+    # On the public hostname, only allow requests carrying a "Token" (v1) API token. An invalid
+    # token gets a cheap 403 from DRF before the schema is built.
+    # TODO: This will need to be updated to "Bearer" after a Netbox 4.8 upgrade.
+    # This covers /api/schema/swagger-ui/ and /api/schema/redoc/ too, as they fetch /api/schema/.
+    <Location "/api/schema/">
+        Require expr %{HTTP_HOST} != '<%= @service_hostname %>' || %{HTTP:Authorization} =~ /^Token /i
+    </Location>
+
     <%- if @swift_auth_url -%>
     # Proxy swift image store temporary URLs.
     # FIXME update for other site(s) that frontend runs on once we figure out syncing.
