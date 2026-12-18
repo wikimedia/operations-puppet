@@ -8,6 +8,9 @@ profile::admin::groups:
 
 profile::codesearch::hound_gitconfig_path: '/etc/gitconfig'
 
+# read the config of repos to be indexed from the codesearch-config repo
+profile::codesearch::repos_from_config: true
+
 # no direct access to external code hosts in production, clone from these
 # via the webproxy. A repo on any other host fails to clone, add a new host
 # here only after a conscious decision, the goal is fewer of them, not more.
