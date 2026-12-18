@@ -7,7 +7,7 @@ profile::openstack::codfw1dev::cloudweb_hosts:
 
 # Horizon things
 profile::base::overlayfs: true
-profile::openstack::codfw1dev::horizon::docker_version: 2026-12-17-030205
+profile::openstack::codfw1dev::horizon::docker_version: 2026-12-18-221341
 profile::openstack::codfw1dev::horizon::port: 8084
 
 labsldapconfig:
