@@ -510,7 +510,7 @@ groups:
               catherinekelsey, mcollins, apdube, bliviero, echukwukere, mahmoud-abdelsattar, chudson,
               laurabarluzzi, monathierse, rscout, mbsantos, zsinger, aramirezwmf, lwatson, eniroomand,
               ilanberker, eamedina, mkrolik-wmf, kamila, jaleman-vdr-wmf, cklimas, anilk, volker-e, derenrich, hany, ashhan, segt,
-              dkertesz, cscott, ssastry, brookecamarda, daimona, mtozzi, gaiarajan, dhardy, dpislaru]
+              dkertesz, cscott, ssastry, brookecamarda, daimona, mtozzi, gaiarajan, dhardy, dpislaru, anilk]
 
     privileges: ['ALL = (analytics-privatedata) NOPASSWD: ALL']
     system_members: [analytics-search, analytics, analytics-privatedata, analytics-product,
@@ -7453,7 +7453,8 @@ users:
     email: akanji@wikimedia.org
     uid: 43320
     gid: 500
-    ssh_keys: []  # Added with no SSH access, for membership in analytics-privatedata-users
+    ssh_keys:
+      - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAINEj+1F8gFFeCQ5EpMcO9o3yM7A3tp+HbZwn8TB0hPc5AAAABHNzaDo= anilk-yubikey5-wmf-prod
   hany:
     ensure: present
     realname: Hany El Mokadem
