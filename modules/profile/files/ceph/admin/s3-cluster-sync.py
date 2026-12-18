@@ -127,6 +127,12 @@ def add_common_args(parser: argparse.ArgumentParser) -> None:
         default="",
         help="Optional prefix within the bucket, to limit the comparison/copy to one model",
     )
+    parser.add_argument(
+        "--progress",
+        "-p",
+        action="store_true",
+        help="Show rclone's live transfer/listing progress (useful for large directories)",
+    )
 
 
 def main() -> None:
@@ -179,7 +185,10 @@ def main() -> None:
     print(f"dst: {dst_config} ({dst_creds['endpoint']}) -> {dst_path}")
 
     if args.mode == "compare":
-        rc = run_rclone(["check", "--size-only", src_path, dst_path], env)
+        cmd = ["check", "--size-only", src_path, dst_path]
+        if args.progress:
+            cmd += ["--progress"]
+        rc = run_rclone(cmd, env)
         print("OK: no differences found" if rc == 0 else
               f"DIFFERENCES FOUND (rclone exit code {rc})")
         sys.exit(rc)
@@ -191,6 +200,8 @@ def main() -> None:
         cmd += ["--bwlimit", args.bwlimit]
     if args.dry_run:
         cmd += ["--dry-run"]
+    if args.progress:
+        cmd += ["--progress"]
     sys.exit(run_rclone(cmd, env))
 
 
