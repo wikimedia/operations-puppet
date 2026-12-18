@@ -22,6 +22,7 @@ profile::netbox::validators:
   - vpn.ikepolicy
   - vpn.ipsecproposal
   - vpn.ipsecpolicy
+  - circuits.circuit
 profile::netbox::ssl_provider: cfssl
 profile::netbox::http_proxy: "%{alias('http_proxy')}"
 profile::netbox::discovery_name: netbox.discovery.wmnet
