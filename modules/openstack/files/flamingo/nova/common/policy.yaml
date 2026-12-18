@@ -30,7 +30,6 @@
 #   - restrictive admin-only policies that disable features we don't
 #     use in wmcs
 #
-"os_compute_api:os-extended-server-attributes": ""
 "os_compute_api:os-aggregates:index": ""
 "os_compute_api:os-aggregates:show": ""
 "os_compute_api:os-hosts:list": ""
