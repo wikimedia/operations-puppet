@@ -7597,6 +7597,14 @@ users:
     gid: 500
     ssh_keys:
     - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIMfz7XHXTRKhSwelS4K/LkEwEald5gYXGb1a/BGjDlAIAAAABHNzaDo= yubikey
+  aghirelli:
+    ensure: present
+    realname: Alex Ghirelli
+    uid: 101380
+    gid: 500
+    email: aghirelli@wikimedia.org
+    ssh_keys:
+    - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAILKB2vgSbZCW+GvPRSVR+7rUobXBmJiyfSORQBAXAns6AAAABHNzaDo= wmf_production_deployment_token
 
 ldap_only_users:
   adavenport:
@@ -8391,10 +8399,6 @@ ldap_only_users:
     ensure: present
     realname: Barbara Martinez
     email: bmartinezcalvo@wikimedia.org
-  aghirelli:
-    ensure: present
-    realname: Alex Ghirelli
-    email: aghirelli@wikimedia.org
   martynranyard:
     ensure: present
     realname: Martyn Ranyard
