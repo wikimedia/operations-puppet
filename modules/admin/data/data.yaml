@@ -5156,7 +5156,8 @@ users:
     gid: 500
     uid: 41933
     email: ptiwary@wikimedia.org
-    ssh_keys: []
+    ssh_keys:
+      - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIL436H53Fi2twbv0aQaT2kb48KYnsEJDSfErNZLctCjeAAAABHNzaDo= yubikey public ssh key
     krb: present
   mnz:
     ensure: absent
