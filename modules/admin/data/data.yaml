@@ -240,7 +240,7 @@ groups:
               a-pizzata, seanleong-wmde, itamar, volker-e, otto, bearloga, akhatun, kareid, pham,
               alexsanford, emc-wmf, mpostoronca, dsantamaria, lerickson, rscout, ealbizzati,
               chlod, derenrich, cooltey, wrai, cklimas, dpislaru, lwatson, tsev, greyolson, dhardy, southparkfan, mazevedo,
-              mtozzi]
+              mtozzi, hartman]
     system_members: [mwbuilder, mwpresync, spiderpig, fundraising-data-uploader]
     privileges: ['ALL = (www-data,mwdeploy,scap,mwpresync,spiderpig,fundraising-data-uploader) NOPASSWD: ALL',
                  'ALL = NOPASSWD: /usr/sbin/apache2ctl',
@@ -7605,6 +7605,15 @@ users:
     email: aghirelli@wikimedia.org
     ssh_keys:
     - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAILKB2vgSbZCW+GvPRSVR+7rUobXBmJiyfSORQBAXAns6AAAABHNzaDo= wmf_production_deployment_token
+  hartman:
+    ensure: present
+    uid: 1261
+    gid: 500
+    realname: Derk-Jan Hartman
+    email: djhartman@wikimedia.org
+    ssh_keys:
+    - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIInWkWJtswbD6hre2v3zBYeJh7nDBt8QMjRoVB5qPpUPAAAABHNzaDo= yubi_red
+    - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIDxK2DLmIuJ+4sRedllMnHgRfAdXt7baGdQJ9VDZBimuAAAABHNzaDo= yubi_black
 
 ldap_only_users:
   adavenport:
@@ -8158,10 +8167,6 @@ ldap_only_users:
   sthart:
     ensure: absent
     realname: STHart
-  hartman:
-    ensure: present
-    realname: Derk-Jan Hartman
-    email: djhartman@wikimedia.org
   vyuen:
     ensure: absent
     realname: Vanessa Yuen
