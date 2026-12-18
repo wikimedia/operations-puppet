@@ -4175,7 +4175,8 @@ users:
     gid: 500
     name: jclark
     krb: present
-    ssh_keys: []
+    ssh_keys:
+      - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAILPcEgA4y6MPja0tiL0YeRDzx5n5Tsl+1oS8Y8LpWPjgAAAABHNzaDo= yubi_primary
   abi:
     ensure: present
     realname: Abijeet Patro
