@@ -5,6 +5,7 @@ class openstack::heat::rabbit(
     String[1] $password,
 ) {
     rabbitmq::user { $username:
-        ensure => absent,
+        ensure   => absent,
+        password => 'none',
     }
 }
