@@ -118,20 +118,6 @@ profile::wmcs::cloudlb::haproxy::config:
         # the current domain. This is not intended as an user-facing webhost.
         Content-Security-Policy: "default-src; font-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'"
 
-  heat-api:
-    type: http
-    firewall:
-      open_to_internet: "%{alias('profile::openstack::eqiad1::public_apis')}"
-    frontends:
-      - port: 28004
-        acme_chief_cert_name: "%{lookup('profile::wmcs::cloudlb::haproxy::acme_chief_cert_name')}"
-    backend:
-      port: "%{alias('profile::openstack::eqiad1::heat::api_bind_port')}"
-      servers: "%{alias('profile::openstack::eqiad1::openstack_control_nodes')}"
-    healthcheck:
-      method: GET
-      path: /
-
   magnum-api:
     type: http
     firewall:
