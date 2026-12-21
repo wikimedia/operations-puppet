@@ -22,6 +22,7 @@ enabled_backends = <%= @backend_name -%>
 # log_config_append is set. (boolean value)
 use_syslog = true
 
+image_conversion_dir = /srv/cinder/conversion
 
 # Syslog facility to receive log lines. This option is ignored if log_config_append is set. (string value)
 syslog_log_facility = LOG_LOCAL0
@@ -39,8 +40,6 @@ transport_url = rabbit://<%= @rabbitmq_nodes.map{ |rabbit_host| "#{@rabbit_user}
 
 # Common database settings
 <%= scope.call_function('template', ["openstack/#{@version}/common/database.erb"]) %>
-
-image_conversion_dir = /srv/cinder/conversion
 
 [nova]
 # Name of nova region to use. Useful if keystone manages more than one region. (string value)
