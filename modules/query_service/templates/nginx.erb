@@ -46,6 +46,11 @@ server {
         return 403;
     }
 
+    # Reject request paths that nginx and Jetty would resolve differently.
+    if ($request_uri ~* "^[^?]*(;|%3b|%23|%2f|//)") {
+        return 400;
+    }
+
     add_header X-Served-By <%= @facts["networking"]["hostname"] %> always;
 
     # etag in nginx are based on mtime, which is not guaranteed to be the same
@@ -115,7 +120,7 @@ server {
       add_header Access-Control-Allow-Origin $http_origin always;
       add_header Access-Control-Allow-Credentials true always;
     }
-    location /_logout {
+    location = /_logout {
       proxy_pass http://127.0.0.1:9999/oauth/logout;
       proxy_set_header Host $http_host;
       add_header Access-Control-Allow-Origin $http_origin always;
@@ -191,7 +196,7 @@ server {
         rewrite ^/bigdata/namespace/ /bigdata/namespace/$aliased/sparql last;
     }
 
-    location ~ ^/bigdata/(namespace/[a-zA-Z0-9_]+/sparql|assets) {
+    location ~ ^/bigdata/(namespace/[a-zA-Z0-9_]+/sparql$|assets/) {
 
         if (-f /var/lib/nginx/wdqs/data-reload) {
           add_header Content-Type text/html always;
