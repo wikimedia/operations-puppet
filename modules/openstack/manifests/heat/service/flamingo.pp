@@ -40,10 +40,7 @@ class openstack::heat::service::flamingo(
             notify    => Service['heat-api', 'heat-engine', 'heat-api-cfn'],
             require   => Package['heat-api', 'heat-engine', 'heat-api-cfn'];
         '/etc/heat/policy.yaml':
-            source  => 'puppet:///modules/openstack/flamingo/heat/policy.yaml',
-            owner   => 'root',
-            group   => 'root',
-            mode    => '0644',
+            ensure  => absent,
             notify  => Service['heat-api', 'heat-engine', 'heat-api-cfn'],
             require => Package['heat-api', 'heat-engine', 'heat-api-cfn'];
         '/etc/init.d/heat-api':
