@@ -139,20 +139,6 @@ profile::wmcs::cloudlb::haproxy::config:
       method: GET
       path: /
 
-  heat-api:
-    type: http
-    firewall:
-      open_to_internet: "%{alias('profile::openstack::codfw1dev::public_apis')}"
-    frontends:
-      - <<: *openstack_api
-        port: 28004
-    backend:
-      port: "%{alias('profile::openstack::codfw1dev::heat::api_bind_port')}"
-      servers: "%{alias('profile::openstack::codfw1dev::openstack_control_nodes')}"
-    healthcheck:
-      method: GET
-      path: /
-
   magnum-api:
     type: http
     firewall:
@@ -176,20 +162,6 @@ profile::wmcs::cloudlb::haproxy::config:
         port: 29876
     backend:
       port: "%{alias('profile::openstack::codfw1dev::octavia::api_bind_port')}"
-      servers: "%{alias('profile::openstack::codfw1dev::openstack_control_nodes')}"
-    healthcheck:
-      method: GET
-      path: /
-
-  cloudformation-api:
-    type: http
-    firewall:
-      open_to_internet: "%{alias('profile::openstack::codfw1dev::public_apis')}"
-    frontends:
-      - <<: *openstack_api
-        port: 28000
-    backend:
-      port: "%{alias('profile::openstack::codfw1dev::heat::cfn_api_bind_port')}"
       servers: "%{alias('profile::openstack::codfw1dev::openstack_control_nodes')}"
     healthcheck:
       method: GET
