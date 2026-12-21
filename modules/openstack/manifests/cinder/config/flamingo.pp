@@ -28,6 +28,13 @@ class openstack::cinder::config::flamingo(
         group  => 'cinder',
     }
 
+    # for file-conversion workspace
+    file { '/srv/cinder/':
+        ensure => directory,
+        owner  => 'cinder',
+        group  => 'cinder',
+    }
+
     # Subtemplates of cinder.conf are going to want to know what
     #  version this is
     $version = inline_template("<%= @title.split(':')[-1] -%>")
