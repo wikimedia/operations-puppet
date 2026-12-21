@@ -147,8 +147,6 @@ transport_url = rabbit://<%= @rabbitmq_nodes.map{ |rabbit_host| "#{@rabbit_user}
 
 <%= scope.call_function('template', ["openstack/#{@version}/common/database.erb"]) %>
 
-image_conversion_dir = /srv/cinder/conversion
-
 [healthcheck]
 
 #
