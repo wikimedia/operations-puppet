@@ -18,13 +18,13 @@ class openstack::heat::service::flamingo(
     String $domain_admin_pass,
 ) {
     package { 'heat-api':
-        ensure => 'present',
+        ensure => 'absent',
     }
     package { 'heat-api-cfn':
-        ensure => 'present',
+        ensure => 'absent',
     }
     package { 'heat-engine':
-        ensure => 'present',
+        ensure => 'absent',
     }
 
     $version = inline_template("<%= @title.split(':')[-1] -%>")
@@ -32,26 +32,12 @@ class openstack::heat::service::flamingo(
     $keystone_auth_project = 'service'
     file {
         '/etc/heat/heat.conf':
-            content   => template('openstack/flamingo/heat/heat.conf.erb'),
-            owner     => 'heat',
-            group     => 'heat',
-            mode      => '0440',
-            show_diff => false,
-            notify    => Service['heat-api', 'heat-engine', 'heat-api-cfn'],
-            require   => Package['heat-api', 'heat-engine', 'heat-api-cfn'];
+            ensure => absent;
         '/etc/heat/policy.yaml':
-            ensure  => absent,
-            notify  => Service['heat-api', 'heat-engine', 'heat-api-cfn'],
-            require => Package['heat-api', 'heat-engine', 'heat-api-cfn'];
+            ensure => absent;
         '/etc/init.d/heat-api':
-            owner   => 'root',
-            group   => 'root',
-            mode    => '0755',
-            content => template('openstack/flamingo/heat/heat-api.erb');
+            ensure => absent;
         '/etc/init.d/heat-api-cfn':
-            owner   => 'root',
-            group   => 'root',
-            mode    => '0755',
-            content => template('openstack/flamingo/heat/heat-api-cfn.erb');
+            ensure => absent;
     }
 }

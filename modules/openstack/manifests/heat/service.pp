@@ -36,15 +36,15 @@ class openstack::heat::service(
     }
 
     service { 'heat-api':
-        ensure  => running,
+        ensure  => stopped,
         require => Package['heat-api'],
     }
     service { 'heat-engine':
-        ensure  => running,
+        ensure  => stopped,
         require => Package['heat-engine'],
     }
     service { 'heat-api-cfn':
-        ensure  => running,
+        ensure  => stopped,
         require => Package['heat-api-cfn'],
     }
 }
