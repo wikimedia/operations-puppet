@@ -4104,6 +4104,7 @@ users:
     realname: Martin Urbanec
     ssh_keys:
       - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIK8+UK+B0WGKkTV9d1GloH/X1/UMPa7zELR+abKYtxnNAAAABHNzaDo= yubikey-usbc-main
+      - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAID3I0ECWeoaL0yPsFTciFoKxU7Isow+i7Ycy7Rjudv16AAAABHNzaDo= yubikey_usbc_spare
     uid: 13367
     email: murbanec@wikimedia.org
     krb: present
