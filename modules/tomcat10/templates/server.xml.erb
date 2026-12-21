@@ -126,9 +126,7 @@
         <!-- Access log processes all example.
              Documentation at: /docs/config/valve.html
         Note: The pattern used is equivalent to using pattern="common" -->
-        <%- unless @rewrite_rules.empty? -%>
         <Valve className="org.apache.catalina.valves.rewrite.RewriteValve" />
-        <%- end -%>
         <%- if @remote_ip_logging -%>
         <!-- Ensure that we log the remote client IP, and not the IP of the 
              Envoy proxy, see documentation at:
