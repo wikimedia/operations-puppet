@@ -8501,9 +8501,7 @@ ldap_only_users:
   jniren-ctr:
     ensure: present
     realname: Jonathan Niren
-    email: jniren-ctr@wikimedia.org
-    expiry_date: "2026-12-31"
-    expiry_contact: nnawaz@wikimedia.org
+    email: jniren@wikimedia.org
   lmedley-ctr:
     ensure: present
     realname: Laurice Medley
