@@ -91,5 +91,6 @@ class wikistats::updates (
     wikistats::job::import {
         'miraheze':  ensure => $ensure, weekday => 'Friday'; # https://phabricator.wikimedia.org/T153930
         'neoseeker': ensure => $ensure, weekday => 'Sunday'; # https://phabricator.wikimedia.org/T262113
+        'shoutwiki': ensure => $ensure, weekday => 'Wednesday'; # https://phabricator.wikimedia.org/T449802
     }
 }
