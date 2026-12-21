@@ -4910,7 +4910,8 @@ users:
     email: egardner@wikimedia.org
     uid: 20909
     gid: 500
-    ssh_keys: []
+    ssh_keys:
+      - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAINyaeeiqoCMGRtoayh0CGeacDC1xo6E3X5oDy64TiX8yAAAABHNzaDo= egardner-yubi-primary
   kaywong:
     ensure: absent
     gid: 500
