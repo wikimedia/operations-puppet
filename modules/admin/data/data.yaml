@@ -6500,6 +6500,7 @@ users:
     ssh_keys:
       - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIGE+LXzvP8n4KGRJmFhycvfy6QIU6ca9q+SzM8nmcdiZAAAABHNzaDo= Yubikey-USB-A
       - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIBYiZaqYqDccJOreGZ8MqhNIqHEM1pKUwYCaqNbD7H1VAAAABHNzaDo= key-main
+      - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIB2YrguDSWkKER4mOoRg0DIElhWVGND+PZmGFsp8QecEAAAABHNzaDo= okey
   mszabo:
     ensure: absent
     gid: 500
