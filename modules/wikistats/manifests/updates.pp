@@ -52,7 +52,7 @@ class wikistats::updates (
         'mw' : ensure => $ensure, hour => 19;               # MediaWikis
         'sw' : ensure => $ensure, hour => 20;               # Shoutwikis
         'ro' : ensure => $ensure, hour => 21;               # Rodovid
-        'ga' : ensure => $ensure, hour => 22;               # Gamepedias
+        'ga' : ensure => 'absent', hour => 22;              # Gamepedias, moved to Fandom T377549
         'gp' : ensure => $ensure, hour => 23;               # Gyaanipedias
         'w3' : ensure => $ensure, hour => 23;               # W3C
     }
@@ -82,7 +82,7 @@ class wikistats::updates (
         'ro' : ensure => $ensure, table => 'rodovid',       minute => 1;
         'sw' : ensure => $ensure, table => 'shoutwiki',     minute => 36;
         'w3' : ensure => $ensure, table => 'w3cwikis',      minute => 27;
-        'ga' : ensure => $ensure, table => 'gamepedias',    minute => 29;
+        'ga' : ensure => 'absent', table => 'gamepedias',   minute => 29;
         'sf' : ensure => $ensure, table => 'sourceforge',   minute => 24;
         'mh' : ensure => $ensure, table => 'miraheze',      minute => 6;
     }
