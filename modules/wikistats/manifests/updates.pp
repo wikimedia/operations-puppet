@@ -28,7 +28,7 @@ class wikistats::updates (
     # fetch new wiki data
     wikistats::job::update {
         'wp' : ensure => $ensure, hour => 0;                # Wikipedias
-        'si' : ensure => $ensure, hour => 7;                # Wikisite
+        'si' : ensure => 'absent', hour => 7;               # Wikisite, gone T111592
         'wt' : ensure => $ensure, hour => 1;                # Wiktionaries
         'ws' : ensure => $ensure, hour => 2;                # Wikisources
         'wn' : ensure => $ensure, hour => 3;                # Wikinews
@@ -76,7 +76,7 @@ class wikistats::updates (
         'un' : ensure => $ensure, table => 'uncyclomedia',  minute => 43;
         'wf' : ensure => $ensure, table => 'wikifur',       minute => 45;
         'an' : ensure => $ensure, table => 'anarchopedias', minute => 47;
-        'si' : ensure => $ensure, table => 'wikisite',      minute => 51;
+        'si' : ensure => 'absent', table => 'wikisite',     minute => 51;
         'ne' : ensure => $ensure, table => 'neoseeker',     minute => 53;
         'wv' : ensure => $ensure, table => 'wikiversity',   minute => 34;
         'ro' : ensure => $ensure, table => 'rodovid',       minute => 1;
