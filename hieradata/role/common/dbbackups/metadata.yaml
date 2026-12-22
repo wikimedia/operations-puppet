@@ -8,3 +8,7 @@ profile::dbbackups::mydumper::statistics: 'profile/dbbackups/statistics.ini.erb'
 profile::dbbackups::mydumper::stats_host: db1213.eqiad.wmnet
 profile::dbbackups::mydumper::stats_db: dbbackups
 profile::dbbackups::mydumper::stats_ca: '/etc/ssl/certs/wmf-ca-certificates.crt'
+
+# Keep the dbprovs on the newest minor of their MariaDB package so they can
+# always prepare snapshots from sources (prepare minor must be >= source minor)
+profile::mariadb::packages_wmf::ensure: latest

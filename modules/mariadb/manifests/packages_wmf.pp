@@ -4,9 +4,15 @@
 
 class mariadb::packages_wmf (
     String[1] $package,
+    Enum['installed', 'latest'] $ensure = 'installed',
 ) {
+    # 'latest' only upgrades within this package, so within its major version
+    # (e.g. wmf-mariadb1011 -> 10.11.x); a new major is a new package name.
+    package { $package:
+        ensure => $ensure,
+    }
+
     stdlib::ensure_packages([
-        $package,
         'percona-toolkit',
         'grc',
     ])
