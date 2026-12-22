@@ -203,6 +203,11 @@ kubernetes::clusters:
         - wikikube-worker1164.eqiad.wmnet
         - wikikube-worker1165.eqiad.wmnet
         # This space intentionally left blank - new hosts start at 1240 (T369743), below reserved for renames
+        - wikikube-worker1240.eqiad.wmnet
+        - wikikube-worker1241.eqiad.wmnet
+        - wikikube-worker1242.eqiad.wmnet
+        - wikikube-worker1243.eqiad.wmnet
+        - wikikube-worker1244.eqiad.wmnet
         - wikikube-worker1245.eqiad.wmnet
         - wikikube-worker1246.eqiad.wmnet
         - wikikube-worker1247.eqiad.wmnet
