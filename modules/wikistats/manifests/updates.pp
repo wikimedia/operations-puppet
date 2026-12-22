@@ -55,6 +55,7 @@ class wikistats::updates (
         'ga' : ensure => 'absent', hour => 22;              # Gamepedias, moved to Fandom T377549
         'gp' : ensure => $ensure, hour => 23;               # Gyaanipedias
         'w3' : ensure => $ensure, hour => 23;               # W3C
+        'gg' : ensure => $ensure, hour => 22;               # wiki.gg T441509
     }
 
     # dump xml data
@@ -85,6 +86,7 @@ class wikistats::updates (
         'ga' : ensure => 'absent', table => 'gamepedias',   minute => 29;
         'sf' : ensure => $ensure, table => 'sourceforge',   minute => 24;
         'mh' : ensure => $ensure, table => 'miraheze',      minute => 6;
+        'gg' : ensure => $ensure, table => 'wikigg',        minute => 49;
     }
 
     # imports (fetching lists of wikis itself)
@@ -93,5 +95,6 @@ class wikistats::updates (
         'neoseeker': ensure => $ensure, weekday => 'Sunday'; # https://phabricator.wikimedia.org/T262113
         'shoutwiki': ensure => $ensure, weekday => 'Wednesday'; # https://phabricator.wikimedia.org/T449802
         'wikimedia': ensure => $ensure, weekday => 'Tuesday'; # https://phabricator.wikimedia.org/T345235
+        'wikigg':    ensure => $ensure, weekday => 'Thursday'; # https://phabricator.wikimedia.org/T441509
     }
 }
