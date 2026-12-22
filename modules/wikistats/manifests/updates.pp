@@ -92,5 +92,6 @@ class wikistats::updates (
         'miraheze':  ensure => $ensure, weekday => 'Friday'; # https://phabricator.wikimedia.org/T153930
         'neoseeker': ensure => $ensure, weekday => 'Sunday'; # https://phabricator.wikimedia.org/T262113
         'shoutwiki': ensure => $ensure, weekday => 'Wednesday'; # https://phabricator.wikimedia.org/T449802
+        'wikimedia': ensure => $ensure, weekday => 'Tuesday'; # https://phabricator.wikimedia.org/T345235
     }
 }
