@@ -1060,7 +1060,7 @@ groups:
               bearloga, brouberol, btullis, catherinekelsey, dr0ptp4kt, ebysans,
               fab, gkyziridis, gmodena, htriedman, javiermonton, kcvelaga, kevinbazira, kharlan,
               lerickson, mforns, milimetric, ozge, pfischer, ryankemper, tchin, trueg,
-              wmf-ldlulisa, xcollazo, mtozzi]
+              wmf-ldlulisa, xcollazo, mtozzi, gaiarajan]
   analytics-wikidata-users:
     gid: 952
     description: Group owning wikidata-related data in HDFS
