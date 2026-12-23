@@ -2,16 +2,20 @@
 # @summary dnsdist's recursive resolver and its configuration
 #
 # @param name
-#   name of the backend recursor. required.
+#   name of the backend recursor
 #
 # @param ip
-#   IP address the recursor listens on. required.
+#   IP address the recursor listens on
 #
 # @param port
-#   port the recursor listens on. required.
+#   port the recursor listens on
+#
+# @param sockets
+#   number of sockets to use for the backend resolver
 
 type Dnsdist::Resolver = Struct[{
-    name => String,
-    ip   => Stdlib::IP::Address::Nosubnet,
-    port => Stdlib::Port,
+    name    => String,
+    ip      => Stdlib::IP::Address::Nosubnet,
+    port    => Stdlib::Port,
+    sockets => Integer[1],
 }]

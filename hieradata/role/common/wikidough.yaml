@@ -8,6 +8,7 @@ profile::wikidough::dnsdist::resolver:
   name: 'resolver-1'
   ip: 127.0.0.1
   port: 53
+  sockets: 4
 
 profile::wikidough::dnsdist::tls_common:
   cert_chain_path: '/etc/acmecerts/wikidough/live/ec-prime256v1.chained.crt'
