@@ -1,5 +1,4 @@
 # dbproxy2008
-# Testing Debian Trixie
 # m5
 profile::mariadb::proxy::master::primary_name: 'db2235'
 profile::mariadb::proxy::master::primary_addr: '10.192.31.7:3306'
