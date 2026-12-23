@@ -234,6 +234,9 @@ profile::trafficserver::backend::mapping_rules:
       target: http://ores-legacy.wikimedia.org
       replacement: https://ores-legacy.discovery.wmnet:31443
     - type: map
+      target: http://parsoid-rt-tests.wikimedia.org
+      replacement: https://testreduce.discovery.wmnet
+    - type: map
       target: http://people.wikimedia.org
       replacement: https://peopleweb.discovery.wmnet
     - type: map
