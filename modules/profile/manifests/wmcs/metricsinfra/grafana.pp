@@ -14,27 +14,30 @@ class profile::wmcs::metricsinfra::grafana (
   class { 'profile::grafana':
     enable_cas       => true,
     config           => {
-      'auth'           => {
+      'auth'            => {
         disable_login_form   => true,
         disable_signout_menu => true,
       },
-      'auth.anonymous' => {
+      'auth.anonymous'  => {
         enabled  => true,
         org_name => 'Wikimedia Cloud Services',
       },
-      'auth.basic'     => {
+      'auth.basic'      => {
         enabled => true,
       },
-      'auth.proxy'     => {
+      'auth.proxy'      => {
         enabled     => true,
         header_name => 'X-CAS-uid',
       },
-      'database'       => {
+      'database'        => {
         type     => 'mysql',
         host     => $mysql_hostname,
         name     => $mysql_database,
         user     => $mysql_username,
         password => $mysql_password,
+      },
+      'feature_toggles' => {
+        'sqlExpressions' => false,
       },
     },
     logo_file_source => 'puppet:///modules/profile/grafana/logo/wmcs-logo.svg',
