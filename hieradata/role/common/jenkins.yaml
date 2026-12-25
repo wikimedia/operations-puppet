@@ -36,6 +36,11 @@ profile::tlsproxy::envoy::cfssl_options:
 profile::tlsproxy::envoy::sni_support: "no"
 profile::tlsproxy::envoy::tls_port: 1443
 profile::tlsproxy::envoy::cfssl_label: 'discovery2026'
+profile::tlsproxy::envoy::firewall_src_sets:
+  - CACHES
+profile::tlsproxy::envoy::firewall_srange:
+  - 'contint1002.wikimedia.org'
+  - 'contint2002.wikimedia.org'
 
 # Docker requires the overlay / overlayFS kernel module
 profile::base::overlayfs: true
