@@ -1,0 +1,65 @@
+# This host has 64 GB of RAM, half that of an-druid100[3-5], but runs the same
+# Druid daemons. With the role's sizing, heavy query load (notably Turnilo
+# queries against webrequest_sampled_live) can exhaust its memory, leaving the
+# host unresponsive until the kernel OOM killer takes out the historical.
+# These overrides take about 8 GB off the historical's ceiling and cap the
+# number of indexing tasks (peons) that can run here.
+#
+# Hiera does not deep-merge these hashes, so each one below is a full copy of
+# the role's value from hieradata/role/common/druid/analytics/worker.yaml with
+# only the commented keys changed. Keep them in step with the role.
+
+profile::druid::historical::properties:
+  druid.emitter: composing
+  druid.emitter.composing.emitters: ["logging","http"]
+  druid.emitter.http.recipientBaseUrl: "http://127.0.0.1:8000/"
+  druid.processing.buffer.sizeBytes: 268435456 # 1024 * 1024 * 256
+  # Set numMergeBuffers to use v2 groupBy engine
+  druid.processing.numMergeBuffers: 10
+  # Override: the profile would otherwise set this to the core count (48).
+  # 32 reduces the processing buffers by 4 GB of direct memory. Setting it
+  # here stops the profile from calculating -XX:MaxDirectMemorySize, so that
+  # is set explicitly in the env below.
+  druid.processing.numThreads: 32
+  # 20 Druid http client threads * 5 brokers + 10
+  # The value 20 is the lowest among all the node hw types.
+  # We need to pick the lowest since each historical needs to be able
+  # to sustain, at worst, the maximum amount of concurrent reqs from all
+  # brokers plus a safe margin.
+  druid.server.http.numThreads: 110
+  druid.server.maxSize: 3628388371660 # 3.3 TB
+  druid.segmentCache.locations: '[{"path":"/srv/druid/segment-cache","maxSize"\:3628388371660}]'
+  # https://druid.apache.org/docs/latest/querying/caching.html#query-caching-on-historicals
+  # For clusters of 5+ nodes it is recommended to enable segment query caching on Historicals
+  # and not on brokers.
+  # If you change any of these, please also remember to adjust (if needed) the related
+  # settings for Brokers.
+  druid.historical.cache.useCache: true
+  druid.historical.cache.populateCache: true
+  # Override: halved from 4 GB. The cache lives on the heap, so this keeps the
+  # old generation headroom for everything else the same with the smaller heap.
+  druid.cache.sizeInBytes: 2147483648 # 2 GB
+  # Sane value to abort a query that takes more than 10s to complete
+  druid.server.http.defaultQueryTimeout: 10000
+  druid.monitoring.monitors: ["org.apache.druid.server.metrics.HistoricalMetricsMonitor", "org.apache.druid.server.metrics.QueryCountStatsMonitor", "org.apache.druid.client.cache.CacheMonitor"]
+
+profile::druid::historical::env:
+  # Override: heap 24g -> 20g and young generation 12g -> 10g.
+  DRUID_HEAP_OPTS: "-Xmx20g"
+  # MaxDirectMemorySize = buffer.sizeBytes * (numThreads + numMergeBuffers + 1)
+  #                     = 268435456 * (32 + 10 + 1) = 11542724608 (10.75 GB)
+  DRUID_EXTRA_JVM_OPTS: "-XX:NewSize=10g -XX:MaxNewSize=10g -XX:MaxDirectMemorySize=11542724608 -XX:+UseG1GC -XX:+ExitOnOutOfMemoryError -Djava.io.tmpdir=/srv/druid/tmp"
+
+profile::druid::middlemanager::properties:
+  druid.emitter: composing
+  druid.emitter.composing.emitters: ["logging","http"]
+  druid.emitter.http.recipientBaseUrl: "http://127.0.0.1:8000/"
+  druid.worker.ip: "%{facts.networking.fqdn}"
+  # Override: lowered from 12. Each peon can use about 4 GB (2 GB heap plus
+  # direct memory), so this caps the peons at about 16 GB. With the default
+  # equalDistribution strategy, new tasks go to the larger hosts first.
+  druid.worker.capacity: 4
+  druid.processing.numThreads: 3
+  druid.processing.buffer.sizeBytes: 356515840
+  druid.server.http.numThreads: 20
+  druid.indexer.runner.javaOpts: "-server -Xmx2g -XX:+UseG1GC -XX:MaxGCPauseMillis=100 -Dhadoop.mapreduce.job.classloader=true"

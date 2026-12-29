@@ -143,6 +143,9 @@ profile::druid::coordinator::env:
 
 # --- Druid Historical
 profile::druid::historical::monitoring_enabled: true
+# Restart the historical via systemd if it dies (e.g. OOM kill or
+# -XX:+ExitOnOutOfMemoryError) instead of waiting for the next Puppet run.
+profile::druid::historical::restart_on_failure: true
 profile::druid::historical::properties:
   druid.emitter: composing
   druid.emitter.composing.emitters: ["logging","http"]
@@ -173,7 +176,7 @@ profile::druid::historical::env:
   DRUID_HEAP_OPTS: "-Xmx24g"
   # Note -XX:MaxDirectMemorySize is calculated in the profile together with druid.processing.numThreads
   # basing the calculation on the number of available cores on the host.
-  DRUID_EXTRA_JVM_OPTS: "-XX:NewSize=12g -XX:MaxNewSize=12g -XX:+UseG1GC -Djava.io.tmpdir=/srv/druid/tmp"
+  DRUID_EXTRA_JVM_OPTS: "-XX:NewSize=12g -XX:MaxNewSize=12g -XX:+UseG1GC -XX:+ExitOnOutOfMemoryError -Djava.io.tmpdir=/srv/druid/tmp"
 
 
 # --- Druid MiddleManager

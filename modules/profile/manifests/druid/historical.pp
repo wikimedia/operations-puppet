@@ -7,6 +7,7 @@ class profile::druid::historical(
     Boolean $daemon_autoreload               = lookup('profile::druid::daemons_autoreload', {'default_value' => true}),
     Optional[Array[String]] $firewall_access = lookup('profile::druid::firewall_access'),
     Boolean $monitoring_enabled              = lookup('profile::druid::historical::monitoring_enabled', {'default_value' => false}),
+    Boolean $restart_on_failure              = lookup('profile::druid::historical::restart_on_failure', {'default_value' => false}),
 ) {
 
     require ::profile::druid::common
@@ -59,6 +60,27 @@ class profile::druid::historical(
         env              => stdlib::merge($env, $druid_extra_env_var),
         should_subscribe => $daemon_autoreload,
         logger_prefix    => $class_prefix,
+    }
+
+    # Have systemd restart the historical if it dies, for example when it is
+    # killed by the kernel OOM killer or exits because of
+    # -XX:+ExitOnOutOfMemoryError, rather than waiting for the next Puppet run.
+    # The start limit stops a crash loop. Once it is reached, Puppet starts
+    # the service again on a later run, after the interval has passed.
+    $restart_override = @(OVERRIDE)
+        [Unit]
+        StartLimitIntervalSec=30min
+        StartLimitBurst=3
+
+        [Service]
+        Restart=on-failure
+        RestartSec=30s
+        | OVERRIDE
+
+    systemd::override { 'restart-on-failure':
+        ensure  => stdlib::ensure($restart_on_failure),
+        unit    => 'druid-historical',
+        content => $restart_override,
     }
 
     firewall::service { 'druid-historical':
